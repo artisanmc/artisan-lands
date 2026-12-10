@@ -67,7 +67,7 @@ import java.util.logging.Level;
  */
 public final class LandsPlugin extends JavaPlugin {
 
-    /** Lowest Artisan API this plugin compiles against: database, translations in the module's folder, system menus. */
+    /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.0.0";
 
     /** The namespace of the tables ({@code artisan_lands_*} by default) and of the messages. */
