@@ -1,0 +1,20 @@
+{
+  "maxFileLines": 400,
+  "maxFolderFiles": 25,
+  "exclude": [
+    "(^|/)src/test/",
+    "\\.test\\.(ts|tsx|mjs)$",
+    "(^|/)tests?/",
+    "(^|/)vendor/",
+    "\\.d\\.(ts|mts)$"
+  ],
+  "files": {
+    "src/main/java/fr/iban/lands/LandsPlugin.java": 552,
+    "src/main/java/fr/iban/lands/commands/LandCommand.java": 553,
+    "src/main/java/fr/iban/lands/menu/LandMenuData.java": 477,
+    "src/main/java/fr/iban/lands/service/LandRepositoryImpl.java": 600,
+    "src/main/java/fr/iban/lands/storage/SqlStorage.java": 618,
+    "src/main/java/fr/iban/lands/utils/Cuboid.java": 734
+  },
+  "folders": {}
+}
