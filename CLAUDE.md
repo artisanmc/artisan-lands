@@ -22,7 +22,13 @@ for files and folders, and are rules to follow for the rest:
 - Before adding to a big file, ask where the new code belongs. A new file in a package named
   after what it does is the default; `utils` and the root package are not places to drop it.
 - A test lives in the same package as the class it tests.
-- Names say what a thing is in ordinary words. A comment says why, in a sentence a newcomer
-  understands without opening another document.
+- One class, one job (single responsibility), named after that job with the usual words:
+  `…Service` (rules), `…Repository` (storage), `…Registry` (what is in memory), `…Factory`,
+  `…Mapper`, `…Listener`, `…Command`. Many small classes are better than one large one.
+- The code reads without comments: names say what a thing is in ordinary words
+  (`previewValues`, not `tried`), and a block that needs explaining becomes a function with a name.
+  No comment that repeats the code. A comment is kept only for a reason the code cannot show
+  (a thread rule, a quirk of the Minecraft client, a compatibility constraint), in one plain
+  sentence. Javadoc stays on the public API that add-ons call.
 - The map of the code is `ARCHITECTURE.md`: keep it to one page and update it when a package or a
   Gradle module is added, moved or removed.
