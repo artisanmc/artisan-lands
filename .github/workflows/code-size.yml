@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   sizes:
-    runs-on: [self-hosted, vps]
+    runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v5
