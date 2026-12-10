@@ -25,6 +25,10 @@ for files and folders, and are rules to follow for the rest:
 - Before adding to a big file, ask where the new code belongs. A new file in a package named
   after what it does is the default; `utils` and the root package are not places to drop it.
 - A test lives in the same package as the class it tests.
+- A test's name says what is expected, in the words of whoever sees it (`settings the owner
+  edited survive the update`, not `migrate returns false`): the tests are where the expected
+  behaviour is written, because they fail when it stops being true. The test of a pure helper
+  keeps the helper's own terms.
 - One class, one job, named after that job with the usual words: `…Service` (rules),
   `…Repository` (storage), `…Registry` (what is in memory), `…Factory`, `…Mapper`, `…Listener`,
   `…Command`. A class is split when it has several reasons to change: the reader then opens only
