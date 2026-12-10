@@ -38,7 +38,10 @@ for files and folders, and are rules to follow for the rest:
   to read, the reason wins over the rule: say so in the pull request.
 - The code reads without comments: names say what a thing is in ordinary words
   (`previewValues`, not `tried`), and a block that needs explaining becomes a function with a name.
-  No comment that repeats the code. A reason the code cannot show goes where it is read once:
+  No comment that repeats the code. A comment says what holds now,
+  never what changed or when: that history is in git (a version number raised: the reason goes in
+  the commit message).
+  A reason the code cannot show goes where it is read once:
   a rule that holds in many places (threads, what a module may import) is written in this file
   or in the invariants, never repeated in comments; a reason that holds at one place only (a
   quirk of the Minecraft client at this packet) is one plain sentence there, and a test that
