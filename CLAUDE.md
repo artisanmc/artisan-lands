@@ -27,8 +27,10 @@ for files and folders, and are rules to follow for the rest:
   `…Mapper`, `…Listener`, `…Command`. Many small classes are better than one large one.
 - The code reads without comments: names say what a thing is in ordinary words
   (`previewValues`, not `tried`), and a block that needs explaining becomes a function with a name.
-  No comment that repeats the code. A comment is kept only for a reason the code cannot show
-  (a thread rule, a quirk of the Minecraft client, a compatibility constraint), in one plain
-  sentence. Javadoc stays on the public API that add-ons call.
+  No comment that repeats the code. A reason the code cannot show goes where it is read once:
+  a rule that holds in many places (threads, what a module may import) is written in this file
+  or in the invariants, never repeated in comments; a reason that holds at one place only (a
+  quirk of the Minecraft client at this packet) is one plain sentence there, and a test that
+  fails when it is broken where one can be written. Javadoc stays on the public API that add-ons call.
 - The map of the code is `ARCHITECTURE.md`: keep it to one page and update it when a package or a
   Gradle module is added, moved or removed.
