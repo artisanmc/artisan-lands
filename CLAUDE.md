@@ -19,12 +19,23 @@ for files and folders, and are rules to follow for the rest:
 - A function has at most **80 lines**, a React component at most **200**. One exported component
   per file; a sub-component of more than 50 lines gets its own file.
 - A class takes at most **10 constructor parameters**. More means it does several jobs: split it.
+- A class receives what it needs through its constructor: its dependencies are read in one place
+  and a test can replace them. It does not fetch them from the plugin. No interface for a class
+  with a single implementation, unless it sits at a module boundary or a test needs a fake.
 - Before adding to a big file, ask where the new code belongs. A new file in a package named
   after what it does is the default; `utils` and the root package are not places to drop it.
 - A test lives in the same package as the class it tests.
-- One class, one job (single responsibility), named after that job with the usual words:
-  `…Service` (rules), `…Repository` (storage), `…Registry` (what is in memory), `…Factory`,
-  `…Mapper`, `…Listener`, `…Command`. Many small classes are better than one large one.
+- One class, one job, named after that job with the usual words: `…Service` (rules),
+  `…Repository` (storage), `…Registry` (what is in memory), `…Factory`, `…Mapper`, `…Listener`,
+  `…Command`. A class is split when it has several reasons to change: the reader then opens only
+  the part that matters. A split has gone too far when following one action means opening more
+  than three files, or when a class of under twenty lines only passes a call along.
+- An abstraction (interface, base class, factory) is created at the second real case, never for
+  an imagined one: three similar lines are easier to read than an early abstraction. When the
+  same `when`/`switch` on a type comes back in three functions or more, one implementation per
+  variant behind an interface reads better; a single `when` on a sealed type stays as it is.
+- These rules exist so that a human can read the code. Where applying one makes the code harder
+  to read, the reason wins over the rule: say so in the pull request.
 - The code reads without comments: names say what a thing is in ordinary words
   (`previewValues`, not `tried`), and a block that needs explaining becomes a function with a name.
   No comment that repeats the code. A reason the code cannot show goes where it is read once:
