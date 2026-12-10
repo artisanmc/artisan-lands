@@ -1,0 +1,32 @@
+name: Code size
+
+# File and folder size limits (CLAUDE.md, "Code size and readability"). The list of what is
+# over the limits today, tools/code-size/code-size.json, may only shrink.
+on:
+  pull_request:
+    paths:
+      - "**/*.kt"
+      - "**/*.java"
+      - "**/*.ts"
+      - "**/*.tsx"
+      - "**/*.mjs"
+      - tools/code-size/**
+      - .github/workflows/code-size.yml
+
+permissions:
+  contents: read
+
+concurrency:
+  group: code-size-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sizes:
+    runs-on: [self-hosted, vps]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - run: node tools/code-size/check-sizes.mjs
