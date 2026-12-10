@@ -26,7 +26,10 @@ donc Warps et MSBoosts tournent sans recompilation.
 
 - chaque push sur `main` publie le snapshot (`2.0.0-SNAPSHOT`) dans `/snapshots` ;
 - un tag `v<version>` (`git tag -a v2.0.0 -m "notes"`) publie `<version>` dans `/releases` et met
-  `ArtisanLands-<version>.jar` sur une Release GitHub brouillon, à publier à la main.
+  `ArtisanLands-<version>.jar` sur une Release GitHub brouillon, à publier à la main ;
+- chaque push met aussi le jar sur le site (`/modules/lands/versions/`, module en brouillon : admins
+  seuls), `main` en `<version>-dev.<run>`, un tag en version stable (`.github/publish-on-site.sh`,
+  secret `RELEASE_TOKEN`).
 
 Pour compiler contre ArtisanLands (Warps, MSBoosts) :
 
