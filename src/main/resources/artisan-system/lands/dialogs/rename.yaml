@@ -3,23 +3,43 @@ schema: dialog/v1
 title:
   en: "Rename the land"
   fr: "Renommer le territoire"
+  es: "Renombrar el terreno"
+  pt: "Renomear o terreno"
+  de: "Das Grundstück umbenennen"
+  ru: "Переименовать участок"
+  pl: "Zmień nazwę działki"
 body:
   - type: text
     text:
       en: "<gray>Current name: <white>{current}"
       fr: "<gray>Nom actuel : <white>{current}"
+      es: "<gray>Nombre actual: <white>{current}"
+      pt: "<gray>Nome atual: <white>{current}"
+      de: "<gray>Aktueller Name: <white>{current}"
+      ru: "<gray>Текущее название: <white>{current}"
+      pl: "<gray>Obecna nazwa: <white>{current}"
 inputs:
   - id: name
     type: text
     label:
       en: "New name (16 characters at most, no spaces)"
       fr: "Nouveau nom (16 caractères au plus, sans espace)"
+      es: "Nuevo nombre (16 caracteres como máximo, sin espacios)"
+      pt: "Novo nome (no máximo 16 caracteres, sem espaços)"
+      de: "Neuer Name (höchstens 16 Zeichen, keine Leerzeichen)"
+      ru: "Новое название (не более 16 символов, без пробелов)"
+      pl: "Nowa nazwa (najwyżej 16 znaków, bez spacji)"
     max_length: 16
 buttons:
   - id: rename
     label:
       en: "<green>Rename"
       fr: "<green>Renommer"
+      es: "<green>Renombrar"
+      pt: "<green>Renomear"
+      de: "<green>Umbenennen"
+      ru: "<green>Переименовать"
+      pl: "<green>Zmień nazwę"
     actions:
       - lands:rename: { land: "{land}", name: "{name}" }
       - open_previous_menu
@@ -27,5 +47,10 @@ buttons:
     label:
       en: "<gray>Cancel"
       fr: "<gray>Annuler"
+      es: "<gray>Cancelar"
+      pt: "<gray>Cancelar"
+      de: "<gray>Abbrechen"
+      ru: "<gray>Отмена"
+      pl: "<gray>Anuluj"
     actions:
       - open_previous_menu

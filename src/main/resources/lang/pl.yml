@@ -1,0 +1,291 @@
+# ArtisanLands messages (MiniMessage). Each <name> is replaced by its value, as plain text.
+# A player's language file is read first, then the default language's (config.yml).
+disabled: "<red>Działki nie są włączone na tym serwerze."
+player_unknown: "<red>Gracz <player> nigdy nie grał na tym serwerze."
+no_permission_here: "<red>Nie możesz tego robić na tej działce."
+menu:
+  unavailable: "<red>To menu jest niedostępne. Powiadom administratora."
+
+land:
+  wilderness: "Dzicz"
+  not_found: "<red>Działka <name> nie istnieje."
+  created: "<green>Utworzono działkę <name>."
+  renamed: "<green>Zmieniono nazwę działki."
+  deleted: "<red>Usunięto działkę <name>."
+  none: "<red>Nie masz żadnej działki. Utwórz ją komendą /land create [nazwa]"
+  cannot_manage: "<red>Nie możesz zarządzać tą działką."
+  name:
+    too_long: "<red>Nazwa działki ma najwyżej 16 znaków."
+    spaces: "<red>Nazwa działki nie może zawierać spacji."
+    empty: "<red>Nadaj działce nazwę."
+    taken: "<red>Masz już działkę o tej nazwie."
+
+guild:
+  disabled: "<red>Działki gildii nie są włączone na tym serwerze."
+  not_admin: "<red>Tylko administrator gildii może otworzyć to menu."
+  owner: "Gildia - <guild>"
+
+claim:
+  done: "<green><bold>Chunk zajęty."
+  taken: "<red><bold>Ten chunk jest już zajęty."
+  none_left: "<red>Nie masz już wolnych claimów."
+  progress: "<green>Zajmowanie chunków... (<done>/<total>) [<percent>%]"
+  selection_done: "<green><bold>Zaznaczenie jest teraz chronione."
+unclaim:
+  done: "<green><bold>Chunk zwolniony."
+  not_yours: "<red><bold>Ten chunk nie jest twój!"
+  forced: "<green>Claim został usunięty."
+
+claims:
+  not_enough: "<red>Nie masz wystarczająco claimów."
+  given: "<green>Dałeś <amount> claimów graczowi <player>."
+  given_offline: "<green>Dałeś <amount> claimów."
+  received: "<green>Otrzymałeś <amount> claimów od <player>."
+
+limits:
+  increased: "<gray>Limit claimów gracza <dark_gray><player></dark_gray> zwiększony o <dark_gray><amount>"
+  decreased: "<gray>Limit claimów gracza <dark_gray><player></dark_gray> zmniejszony o <dark_gray><amount>"
+  show: "<gray>Limit claimów gracza <dark_gray><player></dark_gray>: <dark_gray><amount>"
+  invalid_amount: "<red>Liczba claimów musi wynosić co najmniej 1."
+
+ban:
+  self: "<red>Nie możesz zbanować samego siebie!"
+  already: "<red>Ten gracz jest już zbanowany."
+  done: "<green>Gracz został zbanowany."
+  notify: "<red><player> zbanował cię na działce <land>."
+  unknown_player: "<red>Gracz <player> nigdy nie grał na tym serwerze."
+  enter_denied: "<red>Nie możesz wejść na tę działkę: właściciel cię zbanował."
+unban:
+  not_banned: "<red>Ten gracz nie jest zbanowany."
+  done: "<green>Gracz został odbanowany."
+  notify: "<green><player> odbanował cię na działce <land>."
+
+trust:
+  unknown_player: "<red>Gracz <player> nigdy nie grał na tym serwerze."
+
+link:
+  self: "<red>Działki nie można połączyć z nią samą."
+
+kick:
+  done: "<green>Gracz został wyrzucony."
+  notify: "<red>Wyrzucono cię z działki gracza <player>."
+  denied: "<red>Nie możesz wyrzucić tego gracza z działki, na której stoi."
+  self: "<red>Nie możesz zrobić tego samemu sobie..."
+
+bypass:
+  "on": "<dark_gray><bold>Bypass: <green>Wł."
+  "off": "<dark_gray><bold>Bypass: <red>Wył."
+seeclaims:
+  "on": "<green>Granice claimów widoczne."
+  "off": "<red>Granice claimów ukryte."
+
+create:
+  usage: "<gray>/land create [nazwa]"
+  cooldown: "<red>Poczekaj jeszcze <seconds> s, zanim utworzysz kolejną działkę."
+
+enter:
+  # Action bar when changing land. <from_owner> and <to_owner>: " ☗ owner" or nothing.
+  bar: "<bold><#F57C00><from><#FFA726><from_owner> <dark_gray>➜ <#AFB42B><to><#D4E157><to_owner>"
+
+flag:
+  silent_mobs:
+    sublands: "<red>To ustawienie nie działa na poddziałkach."
+    changing: "<green>Zmienianie mobów..."
+    silent: "<green>Moby na działce są teraz ciche."
+    noisy: "<green>Moby na działce znowu wydają dźwięki."
+
+portal:
+  cancelled: "<red>Portal nie został utworzony: znalazłby się na działce, na której nie możesz stawiać bloków."
+  nether_roof: "<red>Ten portal stoi na dachu Netheru poza działką: zniszczy się za <minutes> min. Zajmij ten obszar, aby go zachować."
+
+map:
+  land: "<dark_green>Działka: <land>"
+  owner_you: "<dark_green>Właściciel: ty"
+  land_other: "<#B95608>Działka: <land>"
+  owner: "<#B95608>Właściciel: <owner>"
+  guild_land: "<dark_green>Działka gildii: <land>"
+  guild_land_other: "<#B95608>Działka gildii: <land>"
+  guild_owner: "<#B95608>Właściciel: gildia <guild>"
+  click_claim: "<gray>(kliknij, aby zająć)"
+  click_unclaim: "<gray>(kliknij, aby zwolnić)"
+
+selection:
+  start: "<dark_green><bold>Zaznaczanie obszaru."
+  quit: "<red>Wyszedłeś z trybu zaznaczania."
+  pos1: "<green><bold>Ustawiono pozycję 1."
+  pos2: "<green><bold>Ustawiono pozycję 2."
+  contains: "<green><bold>Twoje zaznaczenie obejmuje <count> chunków."
+  verifying: "<green><bold>Sprawdzanie zaznaczenia..."
+  pos1_missing: "<red><bold>Pozycja 1 nie jest jeszcze ustawiona!"
+  pos2_missing: "<red><bold>Pozycja 2 nie jest jeszcze ustawiona!"
+  both_missing: "<red><bold>Najpierw ustaw obie pozycje!"
+  too_big: "<red><bold>Zaznaczenie jest za duże!"
+  foreign_chunks: "<red><bold>Zaznaczenie zawiera chunki zajęte przez inną działkę niż <land>."
+  nothing_to_claim: "<red><bold>W zaznaczeniu nie ma chunków do zajęcia."
+  too_many: "<red><bold>Próbujesz zająć <count> chunków, a zostało ci tylko <remaining>."
+  nothing_to_unclaim: "<red><bold>W zaznaczeniu nie ma chunków do zwolnienia."
+  unclaimed: "<green><bold>Zaznaczenie zostało zwolnione."
+  invalid: "<red><bold>To nie jest słowo kluczowe zaznaczania."
+  # The keywords can be clicked (or typed in the chat). They stay the same in every language.
+  help: "<yellow><bold>Słowa kluczowe zaznaczania (najedź i kliknij): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Kliknij, aby ustawić pozycję 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Kliknij, aby ustawić pozycję 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat claim'><hover:show_text:'<green>Kliknij, aby zająć zaznaczenie'><green><bold>claim</hover></click><yellow><bold>, <click:run_command:'/sayinchat unclaim'><hover:show_text:'<green>Kliknij, aby zwolnić zaznaczenie'><red><bold>unclaim</hover></click><yellow><bold> i <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Kliknij, aby wyjść z trybu zaznaczania'><red><bold>quit</hover></click><yellow><bold>."
+  help_admin: "<yellow><bold>Admin: <click:run_command:'/sayinchat forceunclaim'><hover:show_text:'<green>Zwolnij WSZYSTKIE chunki zaznaczenia'><red><bold>forceunclaim</hover></click>"
+  cuboid:
+    warning: "<red><bold>Uwaga: poddziałka musi leżeć wewnątrz twojej działki, aby działać."
+    saved: "<green><bold>Zaznaczenie zostało zapisane."
+    outside: "<red><bold>Zaznaczenie musi leżeć wewnątrz działki <land>."
+    help: "<yellow><bold>Słowa kluczowe zaznaczania (najedź i kliknij): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Kliknij, aby ustawić pozycję 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Kliknij, aby ustawić pozycję 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat sauvegarder'><hover:show_text:'<green>Kliknij, aby zapisać obszar'><green><bold>sauvegarder</hover></click><yellow><bold> i <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Kliknij, aby wyjść z trybu zaznaczania'><red><bold>quit</hover></click><yellow><bold>."
+
+help:
+  text: |-
+    <#fbeba7>Twoje działki chronisz poniższymi komendami.
+
+    <#fbeba7>- <click:suggest_command:'/lands'><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/lands</hover></click> - Otwiera menu twoich działek.
+    <#fbeba7>- <click:suggest_command:'/land claim '><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/land claim [działka]</hover></click> - Przypisuje chunk, w którym stoisz, do wybranej działki lub do twojej pierwszej działki.
+    <#fbeba7>- <click:suggest_command:'/land unclaim'><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/land unclaim</hover></click> - Usuwa chunk, w którym stoisz, z twoich działek.
+    <#fbeba7>- <click:suggest_command:'/land map '><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/land map [działka]</hover></click> - Pokazuje mapę okolicznych działek. Zajmuje lub zwalnia, gdy wybrano działkę.
+    <#fbeba7>- <click:suggest_command:'/land kick '><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/land kick [gracz]</hover></click> - Odsyła na spawn gracza stojącego na twojej działce.
+    <#fbeba7>- <click:suggest_command:'/land seeclaims'><hover:show_text:'<gray>Kliknij, aby wpisać komendę'><#B95608>/land seeclaims</hover></click> - Pokazuje granice claimów.
+
+    <#fbeba7><#B95608>Chunki</#B95608> mają <#B95608>16x256x16 bloków</#B95608>; naciśnij <#B95608>F3+G</#B95608>, aby je zobaczyć.
+
+admin:
+  setspawn: "<green>Ustawiono punkt spawnu."
+  debug:
+    "on": "<white>Tryb debugowania: <green>Wł."
+    "off": "<white>Tryb debugowania: <red>Wył."
+    detail: |-
+      <white><action>:
+       globalTrust: <global>
+       selfTrust: <self>
+       guildTrust: <guild>
+       bypass: <bypass>
+  chunkinfo:
+    header: "<gold><bold>Chunk X:<x> Z:<z>"
+    type: "<dark_gray>Typ: <white><type>"
+    land: "<dark_gray>Działka: <white><land>"
+    claimed_at: "<dark_gray>Zajęty: <white><date>"
+    none: "<red>Ten chunk nie jest zajęty."
+  default_world_land: "<red>Domyślną działką świata <world> jest teraz <land>."
+  effect:
+    unknown: "<red>Nie ma takiego efektu."
+    added: "<green>Dodano efekt."
+    removed: "<green>Usunięto efekt."
+    list_header: "<gold>Efekty działki <land>:"
+    list_line: "<dark_gray>- <white><effect> <amplifier>"
+  command:
+    added: "<green>Dodano komendę."
+    removed: "<green>Usunięto komendę."
+    invalid_id: "<red>Id działki lub komendy jest nieprawidłowe."
+    not_found: "<red>Nie ma takiej komendy."
+    list_header: "<gold>Komendy przy wejściu na działkę <land>:"
+    list_line: "<dark_gray>- <white><command> <dark_gray><console></dark_gray> <red><bold><click:run_command:'/land admin command remove <land_id> <command_id>'><hover:show_text:'<gray>Kliknij, aby usunąć tę komendę'>[Usuń]</hover></click>"
+    console: "[Konsola]"
+
+guildclaims:
+  not_in_guild: "<red>Nie należysz do gildii."
+  no_permission: "<red>Nie możesz używać tej komendy."
+  not_allowed: "<red>Nie należysz do gildii lub nie możesz zarządzać jej claimami."
+  prices_missing: "<red>Błąd: w konfiguracji brakuje cen claimów."
+  invalid_amount: "<red>Podaj prawidłową liczbę claimów do kupienia."
+  info:
+    header: |-
+      <gold>--- Ceny claimów gildii ---
+      <gray>Liczba claimów | Cena
+      <gray>---------------------------------
+    range_between: "od <min> do <max>"
+    range_from: "<min> i więcej"
+    line: "<green><range> <gray>-> <yellow><price>"
+    footer: |-
+      <yellow>---------------------------------
+      <gold>▶ Twoja gildia ◀
+      <aqua>Użyte claimy: <white><count> <gray>/ <white><max>
+      <aqua>Pozostałe claimy: <green><remaining>
+      <yellow>---------------------------------
+      <gray>Aby kupić claimy, użyj:
+      <green>/guildclaims buy [liczba]
+  dialog:
+    title: "<gold>Potwierdź zakup claimów"
+    amount: "<gray>Claimy do kupienia: <white><amount>"
+    cost: "<gray>Łączny koszt: <yellow><cost> $"
+    current: "<gray>Obecne claimy: <white><current>"
+    new: "<gray>Nowe claimy: <green><new>"
+    question: "<aqua>Potwierdzić ten zakup?"
+    confirm: "<#AEFFC1>✓ Potwierdź"
+    confirm_tooltip: "Kup <amount> claimów za <cost> $"
+    cancel: "<#FFA0B1>✗ Anuluj"
+    cancel_tooltip: "Anuluj zakup"
+  not_enough_money: "<red>Twoja gildia nie ma wystarczająco pieniędzy: potrzeba <cost> $."
+  bank_reason: "Zakup claimów"
+  bought: |-
+    <green>Claimy kupione!
+    <green>Twoja gildia kupiła <white><amount></white> dodatkowych claimów za <yellow><cost></yellow> $.
+    <green>Nowy limit claimów: <white><max>
+
+# Labels of a land's permissions (permission menus).
+permissions:
+  all: "Wszystko"
+  block_break: "Niszczenie bloków"
+  block_place: "Stawianie bloków"
+  open_container: "Otwieranie pojemników (skrzynie, piece, lejki...)"
+  bucket_empty: "Opróżnianie wiader"
+  bucket_fill: "Napełnianie wiader"
+  use: "Używanie drzwi, klap, przekaźników..."
+  passive_kill: "Bicie pokojowych stworzeń"
+  tagged_kill: "Zabijanie nazwanych stworzeń"
+  set_warp: "Ustawianie warpu na twojej działce"
+  set_home: "Ustawianie domu na twojej działce"
+  shop_create: "Tworzenie sklepu w twoim warpie"
+  shop_open: "Otwieranie sklepów w twoim warpie"
+  use_bed: "Używanie łóżek"
+  use_respawn_anchor: "Używanie kotwic odrodzenia"
+  use_anvil: "Używanie kowadeł"
+  entity_interact: "Interakcja ze stworzeniami (np. osadnikami)"
+  lectern_take: "Branie/kładzenie książek na pulpitach"
+  lectern_read: "Czytanie książek na pulpitach"
+  brewing_stand_interact: "Używanie statywów alchemicznych"
+  physical_interact: "Interakcje fizyczne (płyty naciskowe, potykacze...)"
+  flower_pot_interact: "Interakcja z doniczkami"
+  chiseled_bookshelf_interact: "Interakcja z rzeźbionymi biblioteczkami"
+  use_spawn_egg: "Używanie jaj spawnujących"
+  fertilize: "Nawożenie"
+  dragon_egg_interact: "Interakcja ze smoczymi jajami"
+  drop: "Wyrzucanie przedmiotów"
+  leash: "Prowadzenie zwierząt na smyczy"
+  armor_stand_interact: "Interakcja ze stojakami na zbroję"
+  frost_walk: "Tworzenie lodu Mroźnym Krokiem"
+  chorus_teleport: "Teleportacja przez zjedzenie owocu refrenu"
+  ender_pearl_teleport: "Teleportacja perłami Kresu"
+  cauldron_fill_empty: "Napełnianie/opróżnianie kotłów"
+  vehicle_place_break: "Stawianie/niszczenie pojazdów (łodzie, wagoniki)"
+  change_beacon_effect: "Zmiana efektu magicznej latarni"
+  sign_edit: "Edycja tabliczek"
+  shelf_interact: "Interakcja z półkami"
+
+permission_groups:
+  building: "Budowanie/niszczenie"
+  containers: "Pojemniki"
+  plugins: "Akcje pluginów"
+  use: "Drzwi/redstone"
+  interact: "Interakcje"
+  teleport: "Teleportacja"
+
+# Labels of a land's settings (flags).
+flags:
+  invincible: "Gracze nie otrzymują obrażeń"
+  pvp: "PvP"
+  auto_replant: "Uprawy same się odsadzają"
+  doors_autoclose: "Drzwi same się zamykają"
+  no_mob_spawning: "Moby się nie pojawiają"
+  silent_enter_quit: "Bez wiadomości przy wejściu/wyjściu"
+  invisible: "Gracze w środku są niewidzialni"
+  instant_teleport: "Bez opóźnienia teleportacji z tej działki"
+  nether_roof_portal_decay: "Niszczy po czasie portale zapalone na dachu Netheru"
+  explosions: "Eksplozje"
+  block_damages_by_entity: "Stworzenia niszczą bloki (endermany, withery...)"
+  pressure_plate_by_entity: "Stworzenia uruchamiają płyty naciskowe"
+  tripwire_by_entity: "Stworzenia uruchamiają potykacze"
+  farmland_grief: "Pole uprawne można zadeptać"
+  fire: "Ogień zadaje obrażenia i się rozprzestrzenia"
+  silent_mobs: "Moby na działce są ciche"
+  liquid_spread: "Ciecze spoza działki wpływają do środka"
+  shop_money_to_guild_bank: "Pieniądze ze sklepów trafiają do banku gildii"

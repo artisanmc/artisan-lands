@@ -1,0 +1,291 @@
+# ArtisanLands messages (MiniMessage). Each <name> is replaced by its value, as plain text.
+# A player's language file is read first, then the default language's (config.yml).
+disabled: "<red>Участки не включены на этом сервере."
+player_unknown: "<red>Игрок <player> никогда не играл на этом сервере."
+no_permission_here: "<red>Вам нельзя делать это на этом участке."
+menu:
+  unavailable: "<red>Это меню недоступно. Сообщите администратору."
+
+land:
+  wilderness: "Дикая местность"
+  not_found: "<red>Участка <name> не существует."
+  created: "<green>Участок <name> создан."
+  renamed: "<green>Участок переименован."
+  deleted: "<red>Участок <name> удалён."
+  none: "<red>У вас нет участков. Создайте участок командой /land create [название]"
+  cannot_manage: "<red>Вы не можете управлять этим участком."
+  name:
+    too_long: "<red>Название участка не длиннее 16 символов."
+    spaces: "<red>Название участка не может содержать пробелы."
+    empty: "<red>Дайте участку название."
+    taken: "<red>У вас уже есть участок с таким названием."
+
+guild:
+  disabled: "<red>Участки гильдий не включены на этом сервере."
+  not_admin: "<red>Открыть это меню может только администратор гильдии."
+  owner: "Гильдия - <guild>"
+
+claim:
+  done: "<green><bold>Чанк запривачен."
+  taken: "<red><bold>Этот чанк уже запривачен."
+  none_left: "<red>У вас не осталось приватов."
+  progress: "<green>Приват чанков... (<done>/<total>) [<percent>%]"
+  selection_done: "<green><bold>Выделенная область теперь защищена."
+unclaim:
+  done: "<green><bold>Приват чанка снят."
+  not_yours: "<red><bold>Этот чанк не ваш!"
+  forced: "<green>Приват удалён."
+
+claims:
+  not_enough: "<red>У вас недостаточно приватов."
+  given: "<green>Вы передали <amount> приватов игроку <player>."
+  given_offline: "<green>Вы передали <amount> приватов."
+  received: "<green>Вы получили <amount> приватов от <player>."
+
+limits:
+  increased: "<gray>Лимит приватов <dark_gray><player></dark_gray> увеличен на <dark_gray><amount>"
+  decreased: "<gray>Лимит приватов <dark_gray><player></dark_gray> уменьшен на <dark_gray><amount>"
+  show: "<gray>Лимит приватов <dark_gray><player></dark_gray>: <dark_gray><amount>"
+  invalid_amount: "<red>Число приватов должно быть не меньше 1."
+
+ban:
+  self: "<red>Нельзя забанить самого себя!"
+  already: "<red>Этот игрок уже забанен."
+  done: "<green>Игрок забанен."
+  notify: "<red><player> забанил вас на участке <land>."
+  unknown_player: "<red>Игрок <player> никогда не играл на этом сервере."
+  enter_denied: "<red>Вы не можете войти на этот участок: владелец вас забанил."
+unban:
+  not_banned: "<red>Этот игрок не забанен."
+  done: "<green>Игрок разбанен."
+  notify: "<green><player> разбанил вас на участке <land>."
+
+trust:
+  unknown_player: "<red>Игрок <player> никогда не играл на этом сервере."
+
+link:
+  self: "<red>Участок нельзя связать с самим собой."
+
+kick:
+  done: "<green>Игрок выгнан."
+  notify: "<red>Вас выгнали с участка игрока <player>."
+  denied: "<red>Вам нельзя выгнать этого игрока с участка, на котором он находится."
+  self: "<red>Нельзя сделать это с самим собой..."
+
+bypass:
+  "on": "<dark_gray><bold>Обход: <green>Вкл"
+  "off": "<dark_gray><bold>Обход: <red>Выкл"
+seeclaims:
+  "on": "<green>Границы приватов показаны."
+  "off": "<red>Границы приватов скрыты."
+
+create:
+  usage: "<gray>/land create [название]"
+  cooldown: "<red>Подождите ещё <seconds> сек., прежде чем создать другой участок."
+
+enter:
+  # Action bar when changing land. <from_owner> and <to_owner>: " ☗ owner" or nothing.
+  bar: "<bold><#F57C00><from><#FFA726><from_owner> <dark_gray>➜ <#AFB42B><to><#D4E157><to_owner>"
+
+flag:
+  silent_mobs:
+    sublands: "<red>Этот параметр не поддерживается на подучастках."
+    changing: "<green>Изменение мобов..."
+    silent: "<green>Мобы участка теперь беззвучны."
+    noisy: "<green>Мобы участка снова издают звуки."
+
+portal:
+  cancelled: "<red>Портал не создан: он оказался бы в привате, где вам нельзя ставить блоки."
+  nether_roof: "<red>Этот портал на крыше Незера вне привата: он сломается через <minutes> мин. Заприватьте область, чтобы сохранить его."
+
+map:
+  land: "<dark_green>Участок: <land>"
+  owner_you: "<dark_green>Владелец: вы"
+  land_other: "<#B95608>Участок: <land>"
+  owner: "<#B95608>Владелец: <owner>"
+  guild_land: "<dark_green>Участок гильдии: <land>"
+  guild_land_other: "<#B95608>Участок гильдии: <land>"
+  guild_owner: "<#B95608>Владелец: гильдия <guild>"
+  click_claim: "<gray>(нажмите, чтобы заприватить)"
+  click_unclaim: "<gray>(нажмите, чтобы снять приват)"
+
+selection:
+  start: "<dark_green><bold>Выделение области."
+  quit: "<red>Вы вышли из режима выделения."
+  pos1: "<green><bold>Позиция 1 установлена."
+  pos2: "<green><bold>Позиция 2 установлена."
+  contains: "<green><bold>В выделении <count> чанков."
+  verifying: "<green><bold>Проверка выделения..."
+  pos1_missing: "<red><bold>Позиция 1 ещё не установлена!"
+  pos2_missing: "<red><bold>Позиция 2 ещё не установлена!"
+  both_missing: "<red><bold>Сначала установите обе позиции!"
+  too_big: "<red><bold>Выделение слишком большое!"
+  foreign_chunks: "<red><bold>В выделении есть чанки, заприваченные другим участком, а не <land>."
+  nothing_to_claim: "<red><bold>В выделении нет чанков для привата."
+  too_many: "<red><bold>Вы пытаетесь заприватить <count> чанков, но у вас осталось только <remaining>."
+  nothing_to_unclaim: "<red><bold>В выделении нет чанков для снятия привата."
+  unclaimed: "<green><bold>Приват с выделения снят."
+  invalid: "<red><bold>Это не ключевое слово выделения."
+  # The keywords can be clicked (or typed in the chat). They stay the same in every language.
+  help: "<yellow><bold>Ключевые слова выделения (наведите и нажмите): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Нажмите, чтобы установить позицию 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Нажмите, чтобы установить позицию 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat claim'><hover:show_text:'<green>Нажмите, чтобы заприватить выделение'><green><bold>claim</hover></click><yellow><bold>, <click:run_command:'/sayinchat unclaim'><hover:show_text:'<green>Нажмите, чтобы снять приват с выделения'><red><bold>unclaim</hover></click><yellow><bold> и <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Нажмите, чтобы выйти из режима выделения'><red><bold>quit</hover></click><yellow><bold>."
+  help_admin: "<yellow><bold>Админ: <click:run_command:'/sayinchat forceunclaim'><hover:show_text:'<green>Снять приват со ВСЕХ чанков выделения'><red><bold>forceunclaim</hover></click>"
+  cuboid:
+    warning: "<red><bold>Внимание: подучасток должен быть внутри вашего участка, иначе он не работает."
+    saved: "<green><bold>Выделение сохранено."
+    outside: "<red><bold>Выделение должно быть внутри участка <land>."
+    help: "<yellow><bold>Ключевые слова выделения (наведите и нажмите): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Нажмите, чтобы установить позицию 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Нажмите, чтобы установить позицию 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat sauvegarder'><hover:show_text:'<green>Нажмите, чтобы сохранить область'><green><bold>sauvegarder</hover></click><yellow><bold> и <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Нажмите, чтобы выйти из режима выделения'><red><bold>quit</hover></click><yellow><bold>."
+
+help:
+  text: |-
+    <#fbeba7>Ваши участки защищаются командами ниже.
+
+    <#fbeba7>- <click:suggest_command:'/lands'><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/lands</hover></click> - Открывает меню ваших участков.
+    <#fbeba7>- <click:suggest_command:'/land claim '><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/land claim [участок]</hover></click> - Отдаёт чанк, в котором вы стоите, выбранному участку или вашему первому участку.
+    <#fbeba7>- <click:suggest_command:'/land unclaim'><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/land unclaim</hover></click> - Убирает чанк, в котором вы стоите, из ваших участков.
+    <#fbeba7>- <click:suggest_command:'/land map '><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/land map [участок]</hover></click> - Показывает карту участков вокруг. Приватит или снимает приват, если выбран участок.
+    <#fbeba7>- <click:suggest_command:'/land kick '><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/land kick [игрок]</hover></click> - Отправляет на спавн игрока, стоящего на вашем участке.
+    <#fbeba7>- <click:suggest_command:'/land seeclaims'><hover:show_text:'<gray>Нажмите, чтобы ввести команду'><#B95608>/land seeclaims</hover></click> - Показывает границы приватов.
+
+    <#fbeba7><#B95608>Чанки</#B95608> имеют размер <#B95608>16x256x16 блоков</#B95608>; нажмите <#B95608>F3+G</#B95608>, чтобы их увидеть.
+
+admin:
+  setspawn: "<green>Точка спавна установлена."
+  debug:
+    "on": "<white>Режим отладки: <green>Вкл"
+    "off": "<white>Режим отладки: <red>Выкл"
+    detail: |-
+      <white><action>:
+       globalTrust: <global>
+       selfTrust: <self>
+       guildTrust: <guild>
+       bypass: <bypass>
+  chunkinfo:
+    header: "<gold><bold>Чанк X:<x> Z:<z>"
+    type: "<dark_gray>Тип: <white><type>"
+    land: "<dark_gray>Участок: <white><land>"
+    claimed_at: "<dark_gray>Запривачен: <white><date>"
+    none: "<red>Этот чанк не запривачен."
+  default_world_land: "<red>Участок по умолчанию мира <world> теперь <land>."
+  effect:
+    unknown: "<red>Такого эффекта нет."
+    added: "<green>Эффект добавлен."
+    removed: "<green>Эффект удалён."
+    list_header: "<gold>Эффекты участка <land>:"
+    list_line: "<dark_gray>- <white><effect> <amplifier>"
+  command:
+    added: "<green>Команда добавлена."
+    removed: "<green>Команда удалена."
+    invalid_id: "<red>Неверный id участка или команды."
+    not_found: "<red>Такой команды нет."
+    list_header: "<gold>Команды при входе на участок <land>:"
+    list_line: "<dark_gray>- <white><command> <dark_gray><console></dark_gray> <red><bold><click:run_command:'/land admin command remove <land_id> <command_id>'><hover:show_text:'<gray>Нажмите, чтобы удалить эту команду'>[Удалить]</hover></click>"
+    console: "[Консоль]"
+
+guildclaims:
+  not_in_guild: "<red>Вы не состоите в гильдии."
+  no_permission: "<red>Вам нельзя использовать эту команду."
+  not_allowed: "<red>Вы не в гильдии или не можете управлять её приватами."
+  prices_missing: "<red>Ошибка: в конфигурации нет цен на приваты."
+  invalid_amount: "<red>Укажите правильное число приватов для покупки."
+  info:
+    header: |-
+      <gold>--- Цены на приваты гильдии ---
+      <gray>Число приватов | Цена
+      <gray>---------------------------------
+    range_between: "от <min> до <max>"
+    range_from: "от <min> и больше"
+    line: "<green><range> <gray>-> <yellow><price>"
+    footer: |-
+      <yellow>---------------------------------
+      <gold>▶ Ваша гильдия ◀
+      <aqua>Использовано приватов: <white><count> <gray>/ <white><max>
+      <aqua>Осталось приватов: <green><remaining>
+      <yellow>---------------------------------
+      <gray>Чтобы купить приваты, используйте:
+      <green>/guildclaims buy [количество]
+  dialog:
+    title: "<gold>Подтвердите покупку приватов"
+    amount: "<gray>Приватов к покупке: <white><amount>"
+    cost: "<gray>Общая стоимость: <yellow><cost> $"
+    current: "<gray>Текущие приваты: <white><current>"
+    new: "<gray>Новые приваты: <green><new>"
+    question: "<aqua>Подтвердить покупку?"
+    confirm: "<#AEFFC1>✓ Подтвердить"
+    confirm_tooltip: "Купить <amount> приватов за <cost> $"
+    cancel: "<#FFA0B1>✗ Отмена"
+    cancel_tooltip: "Отменить покупку"
+  not_enough_money: "<red>У вашей гильдии недостаточно денег: нужно <cost> $."
+  bank_reason: "Покупка приватов"
+  bought: |-
+    <green>Приваты куплены!
+    <green>Ваша гильдия купила ещё <white><amount></white> приватов за <yellow><cost></yellow> $.
+    <green>Новый лимит приватов: <white><max>
+
+# Labels of a land's permissions (permission menus).
+permissions:
+  all: "Всё"
+  block_break: "Ломать блоки"
+  block_place: "Ставить блоки"
+  open_container: "Открывать хранилища (сундуки, печи, воронки...)"
+  bucket_empty: "Выливать вёдра"
+  bucket_fill: "Наполнять вёдра"
+  use: "Использовать двери, люки, повторители..."
+  passive_kill: "Бить мирных существ"
+  tagged_kill: "Убивать существ с именем"
+  set_warp: "Ставить варп в вашем привате"
+  set_home: "Ставить дом в вашем привате"
+  shop_create: "Создавать магазин в вашем варпе"
+  shop_open: "Открывать магазины в вашем варпе"
+  use_bed: "Использовать кровати"
+  use_respawn_anchor: "Использовать якоря возрождения"
+  use_anvil: "Использовать наковальни"
+  entity_interact: "Взаимодействовать с существами (например, жителями)"
+  lectern_take: "Брать/класть книги на кафедры"
+  lectern_read: "Читать книги на кафедрах"
+  brewing_stand_interact: "Использовать варочные стойки"
+  physical_interact: "Физические действия (нажимные плиты, натяжные струны...)"
+  flower_pot_interact: "Взаимодействовать с цветочными горшками"
+  chiseled_bookshelf_interact: "Взаимодействовать с резными книжными полками"
+  use_spawn_egg: "Использовать яйца призыва"
+  fertilize: "Удобрять"
+  dragon_egg_interact: "Взаимодействовать с яйцами дракона"
+  drop: "Выбрасывать предметы"
+  leash: "Привязывать животных поводком"
+  armor_stand_interact: "Взаимодействовать со стойками для брони"
+  frost_walk: "Создавать лёд Ледоходом"
+  chorus_teleport: "Телепортироваться, съев плод хоруса"
+  ender_pearl_teleport: "Телепортироваться жемчугом Края"
+  cauldron_fill_empty: "Наполнять/опустошать котлы"
+  vehicle_place_break: "Ставить/ломать транспорт (лодки, вагонетки)"
+  change_beacon_effect: "Менять эффект маяка"
+  sign_edit: "Редактировать таблички"
+  shelf_interact: "Взаимодействовать с полками"
+
+permission_groups:
+  building: "Строительство/разрушение"
+  containers: "Хранилища"
+  plugins: "Действия плагинов"
+  use: "Двери/редстоун"
+  interact: "Взаимодействия"
+  teleport: "Телепортация"
+
+# Labels of a land's settings (flags).
+flags:
+  invincible: "Игроки не получают урон"
+  pvp: "PvP"
+  auto_replant: "Посевы пересаживаются сами"
+  doors_autoclose: "Двери закрываются сами"
+  no_mob_spawning: "Мобы не появляются"
+  silent_enter_quit: "Нет сообщения при входе/выходе"
+  invisible: "Игроки внутри невидимы"
+  instant_teleport: "Без задержки телепорта с этого участка"
+  nether_roof_portal_decay: "Ломает через время порталы, зажжённые на крыше Незера"
+  explosions: "Взрывы"
+  block_damages_by_entity: "Существа повреждают блоки (эндермены, иссушители...)"
+  pressure_plate_by_entity: "Существа нажимают нажимные плиты"
+  tripwire_by_entity: "Существа задевают натяжные струны"
+  farmland_grief: "Пашню можно вытоптать"
+  fire: "Огонь наносит урон и распространяется"
+  silent_mobs: "Мобы участка беззвучны"
+  liquid_spread: "Жидкости снаружи привата затекают внутрь"
+  shop_money_to_guild_bank: "Деньги магазинов идут в банк гильдии"

@@ -1,0 +1,291 @@
+# ArtisanLands messages (MiniMessage). Each <name> is replaced by its value, as plain text.
+# A player's language file is read first, then the default language's (config.yml).
+disabled: "<red>Os terrenos não estão ativados neste servidor."
+player_unknown: "<red>O jogador <player> nunca jogou neste servidor."
+no_permission_here: "<red>Você não tem permissão para fazer isso neste terreno."
+menu:
+  unavailable: "<red>Este menu não está disponível. Avise um administrador."
+
+land:
+  wilderness: "Natureza selvagem"
+  not_found: "<red>O terreno <name> não existe."
+  created: "<green>O terreno <name> foi criado."
+  renamed: "<green>O terreno foi renomeado."
+  deleted: "<red>O terreno <name> foi excluído."
+  none: "<red>Você não tem nenhum terreno. Crie um com /land create [nome]"
+  cannot_manage: "<red>Você não pode gerenciar este terreno."
+  name:
+    too_long: "<red>O nome de um terreno tem no máximo 16 caracteres."
+    spaces: "<red>O nome de um terreno não pode ter espaços."
+    empty: "<red>Dê um nome ao terreno."
+    taken: "<red>Você já tem um terreno com esse nome."
+
+guild:
+  disabled: "<red>Os terrenos de guilda não estão ativados neste servidor."
+  not_admin: "<red>Só um administrador da guilda pode abrir este menu."
+  owner: "Guilda - <guild>"
+
+claim:
+  done: "<green><bold>Chunk protegido."
+  taken: "<red><bold>Este chunk já está protegido."
+  none_left: "<red>Você não tem mais proteções disponíveis."
+  progress: "<green>Protegendo chunks... (<done>/<total>) [<percent>%]"
+  selection_done: "<green><bold>A seleção agora está protegida."
+unclaim:
+  done: "<green><bold>Chunk liberado."
+  not_yours: "<red><bold>Este chunk não é seu!"
+  forced: "<green>A proteção foi removida."
+
+claims:
+  not_enough: "<red>Você não tem proteções suficientes."
+  given: "<green>Você deu <amount> proteções para <player>."
+  given_offline: "<green>Você deu <amount> proteções."
+  received: "<green>Você recebeu <amount> proteções de <player>."
+
+limits:
+  increased: "<gray>Limite de proteções de <dark_gray><player></dark_gray> aumentado em <dark_gray><amount>"
+  decreased: "<gray>Limite de proteções de <dark_gray><player></dark_gray> reduzido em <dark_gray><amount>"
+  show: "<gray>Limite de proteções de <dark_gray><player></dark_gray>: <dark_gray><amount>"
+  invalid_amount: "<red>O número de proteções deve ser pelo menos 1."
+
+ban:
+  self: "<red>Você não pode banir a si mesmo!"
+  already: "<red>Este jogador já está banido."
+  done: "<green>O jogador foi banido."
+  notify: "<red>Você foi banido do terreno <land> por <player>."
+  unknown_player: "<red>O jogador <player> nunca jogou neste servidor."
+  enter_denied: "<red>Você não pode entrar neste terreno: o dono baniu você."
+unban:
+  not_banned: "<red>Este jogador não está banido."
+  done: "<green>O banimento do jogador foi removido."
+  notify: "<green><player> removeu seu banimento do terreno <land>."
+
+trust:
+  unknown_player: "<red>O jogador <player> nunca jogou neste servidor."
+
+link:
+  self: "<red>Um terreno não pode ser vinculado a si mesmo."
+
+kick:
+  done: "<green>O jogador foi expulso."
+  notify: "<red>Você foi expulso do terreno de <player>."
+  denied: "<red>Você não tem permissão para expulsar este jogador do terreno onde ele está."
+  self: "<red>Você não pode fazer isso consigo mesmo..."
+
+bypass:
+  "on": "<dark_gray><bold>Bypass: <green>Ativado"
+  "off": "<dark_gray><bold>Bypass: <red>Desativado"
+seeclaims:
+  "on": "<green>Bordas das proteções visíveis."
+  "off": "<red>Bordas das proteções ocultas."
+
+create:
+  usage: "<gray>/land create [nome]"
+  cooldown: "<red>Espere mais <seconds> segundos antes de criar outro terreno."
+
+enter:
+  # Action bar when changing land. <from_owner> and <to_owner>: " ☗ owner" or nothing.
+  bar: "<bold><#F57C00><from><#FFA726><from_owner> <dark_gray>➜ <#AFB42B><to><#D4E157><to_owner>"
+
+flag:
+  silent_mobs:
+    sublands: "<red>Esta opção não funciona em subterrenos."
+    changing: "<green>Alterando as criaturas..."
+    silent: "<green>As criaturas do terreno agora estão silenciosas."
+    noisy: "<green>As criaturas do terreno agora fazem barulho."
+
+portal:
+  cancelled: "<red>O portal não foi criado: ele ficaria em um terreno onde você não pode colocar blocos."
+  nether_roof: "<red>Este portal está no teto do Nether fora de um terreno: ele vai quebrar em <minutes> minutos. Proteja a área para mantê-lo."
+
+map:
+  land: "<dark_green>Terreno: <land>"
+  owner_you: "<dark_green>Dono: você"
+  land_other: "<#B95608>Terreno: <land>"
+  owner: "<#B95608>Dono: <owner>"
+  guild_land: "<dark_green>Terreno da guilda: <land>"
+  guild_land_other: "<#B95608>Terreno da guilda: <land>"
+  guild_owner: "<#B95608>Dono: guilda <guild>"
+  click_claim: "<gray>(clique para proteger)"
+  click_unclaim: "<gray>(clique para liberar)"
+
+selection:
+  start: "<dark_green><bold>Selecionando uma área."
+  quit: "<red>Você saiu do modo de seleção."
+  pos1: "<green><bold>Posição 1 definida."
+  pos2: "<green><bold>Posição 2 definida."
+  contains: "<green><bold>Sua seleção contém <count> chunks."
+  verifying: "<green><bold>Verificando a seleção..."
+  pos1_missing: "<red><bold>A posição 1 ainda não foi definida!"
+  pos2_missing: "<red><bold>A posição 2 ainda não foi definida!"
+  both_missing: "<red><bold>Defina as duas posições primeiro!"
+  too_big: "<red><bold>A seleção é grande demais!"
+  foreign_chunks: "<red><bold>A seleção contém chunks protegidos por outro terreno que não <land>."
+  nothing_to_claim: "<red><bold>Não há nenhum chunk para proteger na seleção."
+  too_many: "<red><bold>Você está tentando proteger <count> chunks, mas só restam <remaining>."
+  nothing_to_unclaim: "<red><bold>Não há nenhum chunk para liberar na seleção."
+  unclaimed: "<green><bold>A seleção foi liberada."
+  invalid: "<red><bold>Essa não é uma palavra-chave de seleção."
+  # The keywords can be clicked (or typed in the chat). They stay the same in every language.
+  help: "<yellow><bold>Palavras-chave de seleção (passe o mouse e clique): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Clique para definir a posição 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Clique para definir a posição 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat claim'><hover:show_text:'<green>Clique para proteger a seleção'><green><bold>claim</hover></click><yellow><bold>, <click:run_command:'/sayinchat unclaim'><hover:show_text:'<green>Clique para liberar a seleção'><red><bold>unclaim</hover></click><yellow><bold> e <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Clique para sair do modo de seleção'><red><bold>quit</hover></click><yellow><bold>."
+  help_admin: "<yellow><bold>Admin: <click:run_command:'/sayinchat forceunclaim'><hover:show_text:'<green>Liberar TODOS os chunks da seleção'><red><bold>forceunclaim</hover></click>"
+  cuboid:
+    warning: "<red><bold>Atenção: o subterreno precisa estar dentro do seu terreno para funcionar."
+    saved: "<green><bold>A seleção foi salva."
+    outside: "<red><bold>A seleção precisa estar dentro do terreno <land>."
+    help: "<yellow><bold>Palavras-chave de seleção (passe o mouse e clique): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Clique para definir a posição 1'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Clique para definir a posição 2'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat sauvegarder'><hover:show_text:'<green>Clique para salvar a área'><green><bold>sauvegarder</hover></click><yellow><bold> e <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Clique para sair do modo de seleção'><red><bold>quit</hover></click><yellow><bold>."
+
+help:
+  text: |-
+    <#fbeba7>Seus terrenos são protegidos com os comandos abaixo.
+
+    <#fbeba7>- <click:suggest_command:'/lands'><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/lands</hover></click> - Abre o menu dos seus terrenos.
+    <#fbeba7>- <click:suggest_command:'/land claim '><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/land claim [terreno]</hover></click> - Dá o chunk onde você está ao terreno escolhido, ou ao seu primeiro terreno.
+    <#fbeba7>- <click:suggest_command:'/land unclaim'><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/land unclaim</hover></click> - Remove dos seus terrenos o chunk onde você está.
+    <#fbeba7>- <click:suggest_command:'/land map '><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/land map [terreno]</hover></click> - Mostra um mapa dos terrenos ao redor. Protege ou libera quando um terreno é escolhido.
+    <#fbeba7>- <click:suggest_command:'/land kick '><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/land kick [jogador]</hover></click> - Manda para o spawn um jogador que está no seu terreno.
+    <#fbeba7>- <click:suggest_command:'/land seeclaims'><hover:show_text:'<gray>Clique para digitar o comando'><#B95608>/land seeclaims</hover></click> - Mostra as bordas das proteções.
+
+    <#fbeba7>Os <#B95608>chunks</#B95608> têm <#B95608>16x256x16 blocos</#B95608>; aperte <#B95608>F3+G</#B95608> para vê-los.
+
+admin:
+  setspawn: "<green>Ponto de spawn definido."
+  debug:
+    "on": "<white>Modo de depuração: <green>Ativado"
+    "off": "<white>Modo de depuração: <red>Desativado"
+    detail: |-
+      <white><action>:
+       globalTrust: <global>
+       selfTrust: <self>
+       guildTrust: <guild>
+       bypass: <bypass>
+  chunkinfo:
+    header: "<gold><bold>Chunk X:<x> Z:<z>"
+    type: "<dark_gray>Tipo: <white><type>"
+    land: "<dark_gray>Terreno: <white><land>"
+    claimed_at: "<dark_gray>Protegido em: <white><date>"
+    none: "<red>Este chunk não está protegido."
+  default_world_land: "<red>O terreno padrão do mundo <world> agora é <land>."
+  effect:
+    unknown: "<red>Esse efeito não existe."
+    added: "<green>Efeito adicionado."
+    removed: "<green>Efeito removido."
+    list_header: "<gold>Efeitos do terreno <land>:"
+    list_line: "<dark_gray>- <white><effect> <amplifier>"
+  command:
+    added: "<green>Comando adicionado."
+    removed: "<green>Comando removido."
+    invalid_id: "<red>O id do terreno ou do comando não é válido."
+    not_found: "<red>Esse comando não existe."
+    list_header: "<gold>Comandos de entrada do terreno <land>:"
+    list_line: "<dark_gray>- <white><command> <dark_gray><console></dark_gray> <red><bold><click:run_command:'/land admin command remove <land_id> <command_id>'><hover:show_text:'<gray>Clique para remover este comando'>[Remover]</hover></click>"
+    console: "[Console]"
+
+guildclaims:
+  not_in_guild: "<red>Você não está em uma guilda."
+  no_permission: "<red>Você não tem permissão para usar este comando."
+  not_allowed: "<red>Você não está em uma guilda ou não pode gerenciar as proteções dela."
+  prices_missing: "<red>Erro: os preços das proteções não estão na configuração."
+  invalid_amount: "<red>Informe um número válido de proteções para comprar."
+  info:
+    header: |-
+      <gold>--- Preços das proteções de guilda ---
+      <gray>Número de proteções | Preço
+      <gray>---------------------------------
+    range_between: "<min> a <max>"
+    range_from: "<min> ou mais"
+    line: "<green><range> <gray>-> <yellow><price>"
+    footer: |-
+      <yellow>---------------------------------
+      <gold>▶ Sua guilda ◀
+      <aqua>Proteções usadas: <white><count> <gray>/ <white><max>
+      <aqua>Proteções restantes: <green><remaining>
+      <yellow>---------------------------------
+      <gray>Para comprar proteções, use:
+      <green>/guildclaims buy [quantidade]
+  dialog:
+    title: "<gold>Confirmar a compra de proteções"
+    amount: "<gray>Proteções a comprar: <white><amount>"
+    cost: "<gray>Custo total: <yellow><cost> $"
+    current: "<gray>Proteções atuais: <white><current>"
+    new: "<gray>Novas proteções: <green><new>"
+    question: "<aqua>Confirmar esta compra?"
+    confirm: "<#AEFFC1>✓ Confirmar"
+    confirm_tooltip: "Comprar <amount> proteções por <cost> $"
+    cancel: "<#FFA0B1>✗ Cancelar"
+    cancel_tooltip: "Cancelar a compra"
+  not_enough_money: "<red>Sua guilda não tem dinheiro suficiente: são necessários <cost> $."
+  bank_reason: "Compra de proteções"
+  bought: |-
+    <green>Proteções compradas!
+    <green>Sua guilda comprou mais <white><amount></white> proteções por <yellow><cost></yellow> $.
+    <green>Novo limite de proteções: <white><max>
+
+# Labels of a land's permissions (permission menus).
+permissions:
+  all: "Tudo"
+  block_break: "Quebrar blocos"
+  block_place: "Colocar blocos"
+  open_container: "Abrir contêineres (baús, fornalhas, funis...)"
+  bucket_empty: "Esvaziar baldes"
+  bucket_fill: "Encher baldes"
+  use: "Usar portas, alçapões, repetidores..."
+  passive_kill: "Bater em entidades passivas"
+  tagged_kill: "Matar entidades com nome"
+  set_warp: "Definir um warp no seu terreno"
+  set_home: "Definir uma home no seu terreno"
+  shop_create: "Criar uma loja no seu warp"
+  shop_open: "Abrir as lojas do seu warp"
+  use_bed: "Usar camas"
+  use_respawn_anchor: "Usar âncoras de renascimento"
+  use_anvil: "Usar bigornas"
+  entity_interact: "Interagir com entidades (ex.: aldeões)"
+  lectern_take: "Pegar/colocar livros em atris"
+  lectern_read: "Ler livros em atris"
+  brewing_stand_interact: "Usar suportes de poções"
+  physical_interact: "Interações físicas (placas de pressão, armadilhas de fio...)"
+  flower_pot_interact: "Interagir com vasos de flores"
+  chiseled_bookshelf_interact: "Interagir com estantes talhadas"
+  use_spawn_egg: "Usar ovos geradores"
+  fertilize: "Fertilizar"
+  dragon_egg_interact: "Interagir com ovos de dragão"
+  drop: "Soltar itens"
+  leash: "Prender animais com laço"
+  armor_stand_interact: "Interagir com suportes de armadura"
+  frost_walk: "Criar gelo com Passos Gélidos"
+  chorus_teleport: "Teleportar comendo frutas do coro"
+  ender_pearl_teleport: "Teleportar com pérolas do ender"
+  cauldron_fill_empty: "Encher/esvaziar caldeirões"
+  vehicle_place_break: "Colocar/quebrar veículos (barcos, carrinhos)"
+  change_beacon_effect: "Mudar o efeito de um sinalizador"
+  sign_edit: "Editar placas"
+  shelf_interact: "Interagir com prateleiras"
+
+permission_groups:
+  building: "Construir/quebrar"
+  containers: "Contêineres"
+  plugins: "Ações de plugins"
+  use: "Portas/redstone"
+  interact: "Interações"
+  teleport: "Teleporte"
+
+# Labels of a land's settings (flags).
+flags:
+  invincible: "Os jogadores não sofrem dano"
+  pvp: "PvP"
+  auto_replant: "As plantações se replantam sozinhas"
+  doors_autoclose: "As portas se fecham sozinhas"
+  no_mob_spawning: "Criaturas não aparecem"
+  silent_enter_quit: "Sem mensagem ao entrar/sair"
+  invisible: "Os jogadores dentro ficam invisíveis"
+  instant_teleport: "Sem espera de teleporte a partir deste terreno"
+  nether_roof_portal_decay: "Quebra após um tempo os portais acesos no teto do Nether"
+  explosions: "Explosões"
+  block_damages_by_entity: "Entidades danificam blocos (endermen, withers...)"
+  pressure_plate_by_entity: "Entidades ativam placas de pressão"
+  tripwire_by_entity: "Entidades ativam armadilhas de fio"
+  farmland_grief: "A terra arada pode ser pisoteada"
+  fire: "O fogo causa dano e se espalha"
+  silent_mobs: "As criaturas do terreno ficam silenciosas"
+  liquid_spread: "Líquidos de fora do terreno entram"
+  shop_money_to_guild_bank: "O dinheiro das lojas vai para o banco da guilda"

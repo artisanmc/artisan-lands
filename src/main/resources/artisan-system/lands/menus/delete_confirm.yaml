@@ -5,6 +5,11 @@ title:
     value:
       en: '<red>Deletion confirmation'
       fr: '<red>Confirmation de suppression'
+      es: "<red>Confirmar eliminación"
+      pt: "<red>Confirmar exclusão"
+      de: "<red>Löschen bestätigen"
+      ru: "<red>Подтверждение удаления"
+      pl: "<red>Potwierdzenie usunięcia"
 size: 27
 inputs:
   - name: land
@@ -22,6 +27,11 @@ elements:
     title:
       en: "<dark_green><bold>CONFIRM"
       fr: "<dark_green><bold>CONFIRMER"
+      es: "<dark_green><bold>CONFIRMAR"
+      pt: "<dark_green><bold>CONFIRMAR"
+      de: "<dark_green><bold>BESTÄTIGEN"
+      ru: "<dark_green><bold>ПОДТВЕРДИТЬ"
+      pl: "<dark_green><bold>POTWIERDŹ"
     click:
       left:
         - lands:delete: { land: "{land}" }
@@ -33,6 +43,11 @@ elements:
         title:
           en: "<dark_green><bold>CONFIRM"
           fr: "<dark_green><bold>CONFIRMER"
+          es: "<dark_green><bold>CONFIRMAR"
+          pt: "<dark_green><bold>CONFIRMAR"
+          de: "<dark_green><bold>BESTÄTIGEN"
+          ru: "<dark_green><bold>ПОДТВЕРДИТЬ"
+          pl: "<dark_green><bold>POTWIERDŹ"
         click:
           left:
             - lands:delete: { land: "{land}" }
@@ -43,17 +58,32 @@ elements:
     title:
       en: "<yellow>Delete the land {info[0].name}?"
       fr: "<yellow>Voulez-vous supprimer le territoire {info[0].name} ?"
+      es: "<yellow>¿Eliminar el terreno {info[0].name}?"
+      pt: "<yellow>Excluir o terreno {info[0].name}?"
+      de: "<yellow>Das Grundstück {info[0].name} löschen?"
+      ru: "<yellow>Удалить участок {info[0].name}?"
+      pl: "<yellow>Usunąć działkę {info[0].name}?"
     lore:
       en:
         - "<red>Its chunks, permissions and bans are lost."
       fr:
         - "<red>Ses tronçons, permissions et bannissements sont perdus."
+      es: ["<red>Se pierden sus chunks, permisos y baneos."]
+      pt: ["<red>Seus chunks, permissões e banimentos serão perdidos."]
+      de: ["<red>Seine Chunks, Berechtigungen und Bans gehen verloren."]
+      ru: ["<red>Его чанки, права и баны будут потеряны."]
+      pl: ["<red>Jej chunki, uprawnienia i bany przepadną."]
   - id: cancel
     positions: "5-8,14-17,23-26"
     material: RED_STAINED_GLASS_PANE
     title:
       en: "<dark_red><bold>CANCEL"
       fr: "<dark_red><bold>ANNULER"
+      es: "<dark_red><bold>CANCELAR"
+      pt: "<dark_red><bold>CANCELAR"
+      de: "<dark_red><bold>ABBRECHEN"
+      ru: "<dark_red><bold>ОТМЕНА"
+      pl: "<dark_red><bold>ANULUJ"
     click:
       left:
         - close_menu
@@ -64,6 +94,11 @@ elements:
         title:
           en: "<dark_red><bold>CANCEL"
           fr: "<dark_red><bold>ANNULER"
+          es: "<dark_red><bold>CANCELAR"
+          pt: "<dark_red><bold>CANCELAR"
+          de: "<dark_red><bold>ABBRECHEN"
+          ru: "<dark_red><bold>ОТМЕНА"
+          pl: "<dark_red><bold>ANULUJ"
         click:
           left:
             - open_previous_menu

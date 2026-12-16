@@ -5,6 +5,11 @@ title:
     value:
       en: '<dark_green>{who[0].kind == "global" ? "Global permissions" : (who[0].kind == "guild" ? "Guild permissions" : "Permissions of " + who[0].name)}'
       fr: '<dark_green>{who[0].kind == "global" ? "Permissions globales" : (who[0].kind == "guild" ? "Permissions de la guilde" : "Permissions de " + who[0].name)}'
+      es: "<dark_green>{who[0].kind == \"global\" ? \"Permisos globales\" : (who[0].kind == \"guild\" ? \"Permisos del gremio\" : \"Permisos de \" + who[0].name)}"
+      pt: "<dark_green>{who[0].kind == \"global\" ? \"Permissões globais\" : (who[0].kind == \"guild\" ? \"Permissões da guilda\" : \"Permissões de \" + who[0].name)}"
+      de: "<dark_green>{who[0].kind == \"global\" ? \"Globale Berechtigungen\" : (who[0].kind == \"guild\" ? \"Gildenberechtigungen\" : \"Berechtigungen von \" + who[0].name)}"
+      ru: "<dark_green>{who[0].kind == \"global\" ? \"Общие права\" : (who[0].kind == \"guild\" ? \"Права гильдии\" : \"Права \" + who[0].name)}"
+      pl: "<dark_green>{who[0].kind == \"global\" ? \"Uprawnienia ogólne\" : (who[0].kind == \"guild\" ? \"Uprawnienia gildii\" : \"Uprawnienia gracza \" + who[0].name)}"
 size: 36
 inputs:
   - name: land
@@ -40,6 +45,11 @@ elements:
         title:
           en: "<dark_green><bold>Global permissions"
           fr: "<dark_green><bold>Permissions globales"
+          es: "<dark_green><bold>Permisos globales"
+          pt: "<dark_green><bold>Permissões globais"
+          de: "<dark_green><bold>Globale Berechtigungen"
+          ru: "<dark_green><bold>Общие права"
+          pl: "<dark_green><bold>Uprawnienia ogólne"
       - if:
           - expression: 'w.kind == "guild"'
         material: PLAYER_HEAD
@@ -47,6 +57,11 @@ elements:
         title:
           en: "<dark_green><bold>Guild permissions"
           fr: "<dark_green><bold>Permissions de guilde"
+          es: "<dark_green><bold>Permisos del gremio"
+          pt: "<dark_green><bold>Permissões da guilda"
+          de: "<dark_green><bold>Gildenberechtigungen"
+          ru: "<dark_green><bold>Права гильдии"
+          pl: "<dark_green><bold>Uprawnienia gildii"
   - id: permissions
     positions: "10-16,19-25"
     iterates: { source: permissions, alias: p }
@@ -57,6 +72,11 @@ elements:
         - "<aqua>[Click] <white>grant"
       fr:
         - "<aqua>[Clic] <white>accorder"
+      es: ["<aqua>[Clic] <white>conceder"]
+      pt: ["<aqua>[Clique] <white>conceder"]
+      de: ["<aqua>[Klick] <white>gewähren"]
+      ru: ["<aqua>[Клик] <white>выдать"]
+      pl: ["<aqua>[Klik] <white>nadaj"]
     click:
       left:
         - lands:toggle_permission: { land: "{land}", target: "{target}", permission: "{p.key}" }
@@ -73,6 +93,11 @@ elements:
           fr:
             - "{p.summary}"
             - "<aqua>[Clic] <white>voir les permissions"
+          es: ["{p.summary}", "<aqua>[Clic] <white>ver los permisos"]
+          pt: ["{p.summary}", "<aqua>[Clique] <white>ver as permissões"]
+          de: ["{p.summary}", "<aqua>[Klick] <white>Berechtigungen ansehen"]
+          ru: ["{p.summary}", "<aqua>[Клик] <white>посмотреть права"]
+          pl: ["{p.summary}", "<aqua>[Klik] <white>zobacz uprawnienia"]
         click:
           left:
             - open_menu: { menu_id: trust_edit, context: { land: "{land}", target: "{target}", group: "{p.key}" } }
@@ -85,6 +110,11 @@ elements:
             - "<aqua>[Click] <white>revoke"
           fr:
             - "<aqua>[Clic] <white>retirer"
+          es: ["<aqua>[Clic] <white>retirar"]
+          pt: ["<aqua>[Clique] <white>revogar"]
+          de: ["<aqua>[Klick] <white>entziehen"]
+          ru: ["<aqua>[Клик] <white>отозвать"]
+          pl: ["<aqua>[Klik] <white>odbierz"]
         click:
           left:
             - lands:toggle_permission: { land: "{land}", target: "{target}", permission: "{p.key}" }
@@ -97,6 +127,11 @@ elements:
     title:
       en: "<green>Previous"
       fr: "<green>Précédent"
+      es: "<green>Anterior"
+      pt: "<green>Anterior"
+      de: "<green>Zurück"
+      ru: "<green>Назад"
+      pl: "<green>Poprzednia"
     click:
       left:
         - pagination_prev: permissions
@@ -108,6 +143,11 @@ elements:
     title:
       en: "<green>Next"
       fr: "<green>Suivant"
+      es: "<green>Siguiente"
+      pt: "<green>Próximo"
+      de: "<green>Weiter"
+      ru: "<green>Далее"
+      pl: "<green>Następna"
     click:
       left:
         - pagination_next: permissions
@@ -117,11 +157,21 @@ elements:
     title:
       en: "<dark_red>Back"
       fr: "<dark_red>Retour"
+      es: "<dark_red>Volver"
+      pt: "<dark_red>Voltar"
+      de: "<dark_red>Zurück"
+      ru: "<dark_red>Назад"
+      pl: "<dark_red>Wróć"
     lore:
       en:
         - "<red>Go back to the previous menu"
       fr:
         - "<red>Retourner au menu précédent"
+      es: ["<red>Volver al menú anterior"]
+      pt: ["<red>Voltar ao menu anterior"]
+      de: ["<red>Zum vorherigen Menü zurück"]
+      ru: ["<red>Вернуться в предыдущее меню"]
+      pl: ["<red>Wróć do poprzedniego menu"]
     click:
       left:
         - open_previous_menu
