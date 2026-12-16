@@ -3,18 +3,33 @@ schema: dialog/v1
 title:
   en: "Ban a player"
   fr: "Bannir un joueur"
+  es: "Banear a un jugador"
+  pt: "Banir um jogador"
+  de: "Einen Spieler bannen"
+  ru: "Забанить игрока"
+  pl: "Zbanuj gracza"
 inputs:
   - id: name
     type: text
     label:
       en: "Player name"
       fr: "Nom du joueur"
+      es: "Nombre del jugador"
+      pt: "Nome do jogador"
+      de: "Spielername"
+      ru: "Имя игрока"
+      pl: "Nick gracza"
     max_length: 16
 buttons:
   - id: ban
     label:
       en: "<red>Ban"
       fr: "<red>Bannir"
+      es: "<red>Banear"
+      pt: "<red>Banir"
+      de: "<red>Bannen"
+      ru: "<red>Забанить"
+      pl: "<red>Zbanuj"
     actions:
       - lands:ban: { land: "{land}", player: "{name}" }
       - open_previous_menu
@@ -22,5 +37,10 @@ buttons:
     label:
       en: "<gray>Cancel"
       fr: "<gray>Annuler"
+      es: "<gray>Cancelar"
+      pt: "<gray>Cancelar"
+      de: "<gray>Abbrechen"
+      ru: "<gray>Отмена"
+      pl: "<gray>Anuluj"
     actions:
       - open_previous_menu

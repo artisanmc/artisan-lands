@@ -1,0 +1,291 @@
+# ArtisanLands messages (MiniMessage). Each <name> is replaced by its value, as plain text.
+# A player's language file is read first, then the default language's (config.yml).
+disabled: "<red>Grundstücke sind auf diesem Server nicht aktiviert."
+player_unknown: "<red>Der Spieler <player> hat noch nie auf diesem Server gespielt."
+no_permission_here: "<red>Das darfst du auf diesem Grundstück nicht."
+menu:
+  unavailable: "<red>Dieses Menü ist nicht verfügbar. Sag einem Administrator Bescheid."
+
+land:
+  wilderness: "Wildnis"
+  not_found: "<red>Das Grundstück <name> existiert nicht."
+  created: "<green>Das Grundstück <name> wurde erstellt."
+  renamed: "<green>Das Grundstück wurde umbenannt."
+  deleted: "<red>Das Grundstück <name> wurde gelöscht."
+  none: "<red>Du hast kein Grundstück. Erstelle eines mit /land create [Name]"
+  cannot_manage: "<red>Du kannst dieses Grundstück nicht verwalten."
+  name:
+    too_long: "<red>Der Name eines Grundstücks hat höchstens 16 Zeichen."
+    spaces: "<red>Der Name eines Grundstücks darf keine Leerzeichen enthalten."
+    empty: "<red>Gib dem Grundstück einen Namen."
+    taken: "<red>Du hast bereits ein Grundstück mit diesem Namen."
+
+guild:
+  disabled: "<red>Gildengrundstücke sind auf diesem Server nicht aktiviert."
+  not_admin: "<red>Nur ein Gildenadministrator kann dieses Menü öffnen."
+  owner: "Gilde - <guild>"
+
+claim:
+  done: "<green><bold>Chunk beansprucht."
+  taken: "<red><bold>Dieser Chunk ist bereits beansprucht."
+  none_left: "<red>Du hast keine Claims mehr übrig."
+  progress: "<green>Chunks werden beansprucht... (<done>/<total>) [<percent>%]"
+  selection_done: "<green><bold>Die Auswahl ist jetzt geschützt."
+unclaim:
+  done: "<green><bold>Chunk freigegeben."
+  not_yours: "<red><bold>Dieser Chunk gehört dir nicht!"
+  forced: "<green>Der Claim wurde entfernt."
+
+claims:
+  not_enough: "<red>Du hast nicht genug Claims."
+  given: "<green>Du hast <player> <amount> Claims gegeben."
+  given_offline: "<green>Du hast <amount> Claims vergeben."
+  received: "<green>Du hast <amount> Claims von <player> erhalten."
+
+limits:
+  increased: "<gray>Claim-Limit von <dark_gray><player></dark_gray> erhöht um <dark_gray><amount>"
+  decreased: "<gray>Claim-Limit von <dark_gray><player></dark_gray> gesenkt um <dark_gray><amount>"
+  show: "<gray>Claim-Limit von <dark_gray><player></dark_gray>: <dark_gray><amount>"
+  invalid_amount: "<red>Die Anzahl der Claims muss mindestens 1 sein."
+
+ban:
+  self: "<red>Du kannst dich nicht selbst bannen!"
+  already: "<red>Dieser Spieler ist bereits gebannt."
+  done: "<green>Der Spieler wurde gebannt."
+  notify: "<red><player> hat dich vom Grundstück <land> gebannt."
+  unknown_player: "<red>Der Spieler <player> hat noch nie auf diesem Server gespielt."
+  enter_denied: "<red>Du kannst dieses Grundstück nicht betreten: Der Besitzer hat dich gebannt."
+unban:
+  not_banned: "<red>Dieser Spieler ist nicht gebannt."
+  done: "<green>Der Bann des Spielers wurde aufgehoben."
+  notify: "<green><player> hat deinen Bann vom Grundstück <land> aufgehoben."
+
+trust:
+  unknown_player: "<red>Der Spieler <player> hat noch nie auf diesem Server gespielt."
+
+link:
+  self: "<red>Ein Grundstück kann nicht mit sich selbst verknüpft werden."
+
+kick:
+  done: "<green>Der Spieler wurde hinausgeworfen."
+  notify: "<red>Du wurdest vom Grundstück von <player> geworfen."
+  denied: "<red>Du darfst diesen Spieler nicht von dem Grundstück werfen, auf dem er steht."
+  self: "<red>Das kannst du nicht mit dir selbst machen..."
+
+bypass:
+  "on": "<dark_gray><bold>Bypass: <green>An"
+  "off": "<dark_gray><bold>Bypass: <red>Aus"
+seeclaims:
+  "on": "<green>Claim-Grenzen werden angezeigt."
+  "off": "<red>Claim-Grenzen ausgeblendet."
+
+create:
+  usage: "<gray>/land create [Name]"
+  cooldown: "<red>Warte noch <seconds> Sekunden, bevor du ein weiteres Grundstück erstellst."
+
+enter:
+  # Action bar when changing land. <from_owner> and <to_owner>: " ☗ owner" or nothing.
+  bar: "<bold><#F57C00><from><#FFA726><from_owner> <dark_gray>➜ <#AFB42B><to><#D4E157><to_owner>"
+
+flag:
+  silent_mobs:
+    sublands: "<red>Diese Einstellung wird auf Untergrundstücken nicht unterstützt."
+    changing: "<green>Die Mobs werden geändert..."
+    silent: "<green>Die Mobs des Grundstücks sind jetzt stumm."
+    noisy: "<green>Die Mobs des Grundstücks sind jetzt wieder hörbar."
+
+portal:
+  cancelled: "<red>Das Portal wurde nicht erstellt: Es läge in einem Claim, in dem du keine Blöcke setzen darfst."
+  nether_roof: "<red>Dieses Portal steht auf dem Netherdach außerhalb eines Claims: Es bricht in <minutes> Minuten. Beanspruche den Bereich, um es zu behalten."
+
+map:
+  land: "<dark_green>Grundstück: <land>"
+  owner_you: "<dark_green>Besitzer: du"
+  land_other: "<#B95608>Grundstück: <land>"
+  owner: "<#B95608>Besitzer: <owner>"
+  guild_land: "<dark_green>Gildengrundstück: <land>"
+  guild_land_other: "<#B95608>Gildengrundstück: <land>"
+  guild_owner: "<#B95608>Besitzer: Gilde <guild>"
+  click_claim: "<gray>(klicken zum Beanspruchen)"
+  click_unclaim: "<gray>(klicken zum Freigeben)"
+
+selection:
+  start: "<dark_green><bold>Bereich wird ausgewählt."
+  quit: "<red>Du hast den Auswahlmodus verlassen."
+  pos1: "<green><bold>Position 1 gesetzt."
+  pos2: "<green><bold>Position 2 gesetzt."
+  contains: "<green><bold>Deine Auswahl umfasst <count> Chunks."
+  verifying: "<green><bold>Auswahl wird geprüft..."
+  pos1_missing: "<red><bold>Position 1 ist noch nicht gesetzt!"
+  pos2_missing: "<red><bold>Position 2 ist noch nicht gesetzt!"
+  both_missing: "<red><bold>Setze zuerst beide Positionen!"
+  too_big: "<red><bold>Die Auswahl ist zu groß!"
+  foreign_chunks: "<red><bold>Die Auswahl enthält Chunks, die von einem anderen Grundstück als <land> beansprucht sind."
+  nothing_to_claim: "<red><bold>In der Auswahl gibt es keinen Chunk zu beanspruchen."
+  too_many: "<red><bold>Du versuchst <count> Chunks zu beanspruchen, hast aber nur noch <remaining> übrig."
+  nothing_to_unclaim: "<red><bold>In der Auswahl gibt es keinen Chunk freizugeben."
+  unclaimed: "<green><bold>Die Auswahl wurde freigegeben."
+  invalid: "<red><bold>Das ist kein Auswahl-Schlüsselwort."
+  # The keywords can be clicked (or typed in the chat). They stay the same in every language.
+  help: "<yellow><bold>Auswahl-Schlüsselwörter (darüberfahren und klicken): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Klicken, um Position 1 zu setzen'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Klicken, um Position 2 zu setzen'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat claim'><hover:show_text:'<green>Klicken, um die Auswahl zu beanspruchen'><green><bold>claim</hover></click><yellow><bold>, <click:run_command:'/sayinchat unclaim'><hover:show_text:'<green>Klicken, um die Auswahl freizugeben'><red><bold>unclaim</hover></click><yellow><bold> und <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Klicken, um den Auswahlmodus zu verlassen'><red><bold>quit</hover></click><yellow><bold>."
+  help_admin: "<yellow><bold>Admin: <click:run_command:'/sayinchat forceunclaim'><hover:show_text:'<green>JEDEN Chunk der Auswahl freigeben'><red><bold>forceunclaim</hover></click>"
+  cuboid:
+    warning: "<red><bold>Achtung: Das Untergrundstück muss innerhalb deines Grundstücks liegen, um zu funktionieren."
+    saved: "<green><bold>Die Auswahl wurde gespeichert."
+    outside: "<red><bold>Die Auswahl muss innerhalb des Grundstücks <land> liegen."
+    help: "<yellow><bold>Auswahl-Schlüsselwörter (darüberfahren und klicken): <click:run_command:'/sayinchat pos1'><hover:show_text:'<green>Klicken, um Position 1 zu setzen'><gold><bold>pos1</hover></click><yellow><bold>, <click:run_command:'/sayinchat pos2'><hover:show_text:'<green>Klicken, um Position 2 zu setzen'><gold><bold>pos2</hover></click><yellow><bold>, <click:run_command:'/sayinchat sauvegarder'><hover:show_text:'<green>Klicken, um den Bereich zu speichern'><green><bold>sauvegarder</hover></click><yellow><bold> und <click:run_command:'/sayinchat quit'><hover:show_text:'<green>Klicken, um den Auswahlmodus zu verlassen'><red><bold>quit</hover></click><yellow><bold>."
+
+help:
+  text: |-
+    <#fbeba7>Deine Grundstücke schützt du mit den folgenden Befehlen.
+
+    <#fbeba7>- <click:suggest_command:'/lands'><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/lands</hover></click> - Öffnet das Menü deiner Grundstücke.
+    <#fbeba7>- <click:suggest_command:'/land claim '><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/land claim [Grundstück]</hover></click> - Gibt den Chunk, in dem du stehst, dem gewählten Grundstück oder deinem ersten Grundstück.
+    <#fbeba7>- <click:suggest_command:'/land unclaim'><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/land unclaim</hover></click> - Entfernt den Chunk, in dem du stehst, aus deinen Grundstücken.
+    <#fbeba7>- <click:suggest_command:'/land map '><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/land map [Grundstück]</hover></click> - Zeigt eine Karte der Grundstücke in der Nähe. Beansprucht oder gibt frei, wenn ein Grundstück gewählt ist.
+    <#fbeba7>- <click:suggest_command:'/land kick '><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/land kick [Spieler]</hover></click> - Schickt einen Spieler auf deinem Grundstück zurück zum Spawn.
+    <#fbeba7>- <click:suggest_command:'/land seeclaims'><hover:show_text:'<gray>Klicken, um den Befehl einzugeben'><#B95608>/land seeclaims</hover></click> - Zeigt die Grenzen der Claims.
+
+    <#fbeba7><#B95608>Chunks</#B95608> sind <#B95608>16x256x16 Blöcke</#B95608> groß; drücke <#B95608>F3+G</#B95608>, um sie zu sehen.
+
+admin:
+  setspawn: "<green>Spawnpunkt gesetzt."
+  debug:
+    "on": "<white>Debug-Modus: <green>An"
+    "off": "<white>Debug-Modus: <red>Aus"
+    detail: |-
+      <white><action>:
+       globalTrust: <global>
+       selfTrust: <self>
+       guildTrust: <guild>
+       bypass: <bypass>
+  chunkinfo:
+    header: "<gold><bold>Chunk X:<x> Z:<z>"
+    type: "<dark_gray>Typ: <white><type>"
+    land: "<dark_gray>Grundstück: <white><land>"
+    claimed_at: "<dark_gray>Beansprucht am: <white><date>"
+    none: "<red>Dieser Chunk ist nicht beansprucht."
+  default_world_land: "<red>Das Standardgrundstück der Welt <world> ist jetzt <land>."
+  effect:
+    unknown: "<red>Diesen Effekt gibt es nicht."
+    added: "<green>Effekt hinzugefügt."
+    removed: "<green>Effekt entfernt."
+    list_header: "<gold>Effekte des Grundstücks <land>:"
+    list_line: "<dark_gray>- <white><effect> <amplifier>"
+  command:
+    added: "<green>Befehl hinzugefügt."
+    removed: "<green>Befehl entfernt."
+    invalid_id: "<red>Die ID des Grundstücks oder des Befehls ist ungültig."
+    not_found: "<red>Diesen Befehl gibt es nicht."
+    list_header: "<gold>Betretensbefehle des Grundstücks <land>:"
+    list_line: "<dark_gray>- <white><command> <dark_gray><console></dark_gray> <red><bold><click:run_command:'/land admin command remove <land_id> <command_id>'><hover:show_text:'<gray>Klicken, um diesen Befehl zu entfernen'>[Entfernen]</hover></click>"
+    console: "[Konsole]"
+
+guildclaims:
+  not_in_guild: "<red>Du bist in keiner Gilde."
+  no_permission: "<red>Du darfst diesen Befehl nicht verwenden."
+  not_allowed: "<red>Du bist in keiner Gilde oder darfst ihre Claims nicht verwalten."
+  prices_missing: "<red>Fehler: Die Claim-Preise fehlen in der Konfiguration."
+  invalid_amount: "<red>Gib eine gültige Anzahl an Claims zum Kaufen an."
+  info:
+    header: |-
+      <gold>--- Preise für Gilden-Claims ---
+      <gray>Anzahl Claims | Preis
+      <gray>---------------------------------
+    range_between: "<min> bis <max>"
+    range_from: "ab <min>"
+    line: "<green><range> <gray>-> <yellow><price>"
+    footer: |-
+      <yellow>---------------------------------
+      <gold>▶ Deine Gilde ◀
+      <aqua>Genutzte Claims: <white><count> <gray>/ <white><max>
+      <aqua>Übrige Claims: <green><remaining>
+      <yellow>---------------------------------
+      <gray>Um Claims zu kaufen, nutze:
+      <green>/guildclaims buy [Anzahl]
+  dialog:
+    title: "<gold>Kauf von Claims bestätigen"
+    amount: "<gray>Zu kaufende Claims: <white><amount>"
+    cost: "<gray>Gesamtkosten: <yellow><cost> $"
+    current: "<gray>Aktuelle Claims: <white><current>"
+    new: "<gray>Neue Claims: <green><new>"
+    question: "<aqua>Diesen Kauf bestätigen?"
+    confirm: "<#AEFFC1>✓ Bestätigen"
+    confirm_tooltip: "<amount> Claims für <cost> $ kaufen"
+    cancel: "<#FFA0B1>✗ Abbrechen"
+    cancel_tooltip: "Den Kauf abbrechen"
+  not_enough_money: "<red>Deine Gilde hat nicht genug Geld: <cost> $ benötigt."
+  bank_reason: "Kauf von Claims"
+  bought: |-
+    <green>Claims gekauft!
+    <green>Deine Gilde hat <white><amount></white> weitere Claims für <yellow><cost></yellow> $ gekauft.
+    <green>Neues Claim-Limit: <white><max>
+
+# Labels of a land's permissions (permission menus).
+permissions:
+  all: "Alles"
+  block_break: "Blöcke abbauen"
+  block_place: "Blöcke platzieren"
+  open_container: "Behälter öffnen (Truhen, Öfen, Trichter...)"
+  bucket_empty: "Eimer leeren"
+  bucket_fill: "Eimer füllen"
+  use: "Türen, Falltüren, Verstärker... benutzen"
+  passive_kill: "Friedliche Wesen schlagen"
+  tagged_kill: "Benannte Wesen töten"
+  set_warp: "Einen Warp in deinem Claim setzen"
+  set_home: "Ein Zuhause in deinem Claim setzen"
+  shop_create: "Einen Shop in deinem Warp erstellen"
+  shop_open: "Die Shops in deinem Warp öffnen"
+  use_bed: "Betten benutzen"
+  use_respawn_anchor: "Seelenanker benutzen"
+  use_anvil: "Ambosse benutzen"
+  entity_interact: "Mit Wesen interagieren (z. B. Dorfbewohnern)"
+  lectern_take: "Bücher von Lesepulten nehmen/darauflegen"
+  lectern_read: "Bücher auf Lesepulten lesen"
+  brewing_stand_interact: "Braustände benutzen"
+  physical_interact: "Physische Interaktionen (Druckplatten, Stolperdrähte...)"
+  flower_pot_interact: "Mit Blumentöpfen interagieren"
+  chiseled_bookshelf_interact: "Mit gemeißelten Bücherregalen interagieren"
+  use_spawn_egg: "Spawn-Eier benutzen"
+  fertilize: "Düngen"
+  dragon_egg_interact: "Mit Dracheneiern interagieren"
+  drop: "Gegenstände fallen lassen"
+  leash: "Tiere anleinen"
+  armor_stand_interact: "Mit Rüstungsständern interagieren"
+  frost_walk: "Eis mit Frostläufer erzeugen"
+  chorus_teleport: "Durch Essen von Chorusfrüchten teleportieren"
+  ender_pearl_teleport: "Mit Enderperlen teleportieren"
+  cauldron_fill_empty: "Kessel füllen/leeren"
+  vehicle_place_break: "Fahrzeuge platzieren/abbauen (Boote, Loren)"
+  change_beacon_effect: "Den Effekt eines Leuchtfeuers ändern"
+  sign_edit: "Schilder bearbeiten"
+  shelf_interact: "Mit Regalen interagieren"
+
+permission_groups:
+  building: "Bauen/Abbauen"
+  containers: "Behälter"
+  plugins: "Plugin-Aktionen"
+  use: "Türen/Redstone"
+  interact: "Interaktionen"
+  teleport: "Teleportation"
+
+# Labels of a land's settings (flags).
+flags:
+  invincible: "Spieler nehmen keinen Schaden"
+  pvp: "PvP"
+  auto_replant: "Pflanzen säen sich selbst neu"
+  doors_autoclose: "Türen schließen sich selbst"
+  no_mob_spawning: "Keine Mobs spawnen"
+  silent_enter_quit: "Keine Nachricht beim Betreten/Verlassen"
+  invisible: "Spieler darin sind unsichtbar"
+  instant_teleport: "Keine Teleport-Verzögerung von diesem Grundstück aus"
+  nether_roof_portal_decay: "Zerstört auf dem Netherdach entzündete Portale nach einer Weile"
+  explosions: "Explosionen"
+  block_damages_by_entity: "Wesen beschädigen Blöcke (Endermen, Wither...)"
+  pressure_plate_by_entity: "Wesen lösen Druckplatten aus"
+  tripwire_by_entity: "Wesen lösen Stolperdrähte aus"
+  farmland_grief: "Ackerboden kann zertrampelt werden"
+  fire: "Feuer verursacht Schaden und breitet sich aus"
+  silent_mobs: "Die Mobs des Grundstücks sind stumm"
+  liquid_spread: "Flüssigkeiten von außerhalb fließen hinein"
+  shop_money_to_guild_bank: "Shop-Einnahmen gehen in die Gildenbank"

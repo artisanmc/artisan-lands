@@ -6,6 +6,11 @@ title:
     value:
       en: '<dark_green><bold>{scope == "sublands" ? "Sub-lands of " + parent_info[0].name : (scope == "guild" ? "Guild lands:" : (scope == "system" ? "System lands:" : "Your lands:"))}'
       fr: '<dark_green><bold>{scope == "sublands" ? "Sous-territoires de " + parent_info[0].name : (scope == "guild" ? "Territoires guilde :" : (scope == "system" ? "Territoires système:" : "Vos territoires :"))}'
+      es: "<dark_green><bold>{scope == \"sublands\" ? \"Subterrenos de \" + parent_info[0].name : (scope == \"guild\" ? \"Terrenos del gremio:\" : (scope == \"system\" ? \"Terrenos del sistema:\" : \"Tus terrenos:\"))}"
+      pt: "<dark_green><bold>{scope == \"sublands\" ? \"Subterrenos de \" + parent_info[0].name : (scope == \"guild\" ? \"Terrenos da guilda:\" : (scope == \"system\" ? \"Terrenos do sistema:\" : \"Seus terrenos:\"))}"
+      de: "<dark_green><bold>{scope == \"sublands\" ? \"Untergrundstücke von \" + parent_info[0].name : (scope == \"guild\" ? \"Gildengrundstücke:\" : (scope == \"system\" ? \"Systemgrundstücke:\" : \"Deine Grundstücke:\"))}"
+      ru: "<dark_green><bold>{scope == \"sublands\" ? \"Подучастки \" + parent_info[0].name : (scope == \"guild\" ? \"Участки гильдии:\" : (scope == \"system\" ? \"Системные участки:\" : \"Ваши участки:\"))}"
+      pl: "<dark_green><bold>{scope == \"sublands\" ? \"Poddziałki \" + parent_info[0].name : (scope == \"guild\" ? \"Działki gildii:\" : (scope == \"system\" ? \"Działki systemowe:\" : \"Twoje działki:\"))}"
 size: 36
 inputs:
   - name: scope
@@ -52,6 +57,11 @@ elements:
         - "<white>Tronçons : {l.chunks}"
         - "<white>Joueurs trust : {l.trusts}"
         - "<white>Bannissements : {l.bans}"
+      es: ["<green>Clic izquierdo para gestionar este terreno.", "<red>Clic derecho para eliminarlo.", "", "<white>Chunks: {l.chunks}", "<white>Jugadores de confianza: {l.trusts}", "<white>Baneos: {l.bans}"]
+      pt: ["<green>Clique esquerdo para gerenciar este terreno.", "<red>Clique direito para excluí-lo.", "", "<white>Chunks: {l.chunks}", "<white>Jogadores confiáveis: {l.trusts}", "<white>Banimentos: {l.bans}"]
+      de: ["<green>Linksklick, um dieses Grundstück zu verwalten.", "<red>Rechtsklick, um es zu löschen.", "", "<white>Chunks: {l.chunks}", "<white>Vertraute Spieler: {l.trusts}", "<white>Bans: {l.bans}"]
+      ru: ["<green>ЛКМ, чтобы управлять этим участком.", "<red>ПКМ, чтобы удалить его.", "", "<white>Чанки: {l.chunks}", "<white>Доверенные игроки: {l.trusts}", "<white>Баны: {l.bans}"]
+      pl: ["<green>LPM, aby zarządzać tą działką.", "<red>PPM, aby ją usunąć.", "", "<white>Chunki: {l.chunks}", "<white>Zaufani gracze: {l.trusts}", "<white>Bany: {l.bans}"]
     click:
       left:
         - open_menu: { menu_id: manage, context: { land: "{l.id}" } }
@@ -65,11 +75,21 @@ elements:
     title:
       en: "<dark_green>Information"
       fr: "<dark_green>Informations"
+      es: "<dark_green>Información"
+      pt: "<dark_green>Informações"
+      de: "<dark_green>Informationen"
+      ru: "<dark_green>Информация"
+      pl: "<dark_green>Informacje"
     lore:
       en:
         - "<white><bold>Chunks used: <green>{m.used}/{m.max}"
       fr:
         - "<white><bold>Tronçons utilisés : <green>{m.used}/{m.max}"
+      es: ["<white><bold>Chunks usados: <green>{m.used}/{m.max}"]
+      pt: ["<white><bold>Chunks usados: <green>{m.used}/{m.max}"]
+      de: ["<white><bold>Benutzte Chunks: <green>{m.used}/{m.max}"]
+      ru: ["<white><bold>Использовано чанков: <green>{m.used}/{m.max}"]
+      pl: ["<white><bold>Użyte chunki: <green>{m.used}/{m.max}"]
     states:
       - if:
           - expression: 'm.guild == "true"'
@@ -78,6 +98,11 @@ elements:
         title:
           en: "<dark_green>Information"
           fr: "<dark_green>Informations"
+          es: "<dark_green>Información"
+          pt: "<dark_green>Informações"
+          de: "<dark_green>Informationen"
+          ru: "<dark_green>Информация"
+          pl: "<dark_green>Informacje"
         lore:
           en:
             - "<white><bold>Chunks used: <green>{m.used}/{m.max}"
@@ -87,6 +112,11 @@ elements:
             - "<white><bold>Tronçons utilisés : <green>{m.used}/{m.max}"
             - "<gray>Pour acheter des claims de guilde,"
             - "<gray>utilisez la commande /guildclaims"
+          es: ["<white><bold>Chunks usados: <green>{m.used}/{m.max}", "<gray>Para comprar chunks de gremio,", "<gray>usa /guildclaims"]
+          pt: ["<white><bold>Chunks usados: <green>{m.used}/{m.max}", "<gray>Para comprar chunks de guilda,", "<gray>use /guildclaims"]
+          de: ["<white><bold>Benutzte Chunks: <green>{m.used}/{m.max}", "<gray>Um Gilden-Chunks zu kaufen,", "<gray>nutze /guildclaims"]
+          ru: ["<white><bold>Использовано чанков: <green>{m.used}/{m.max}", "<gray>Чтобы купить чанки гильдии,", "<gray>используйте /guildclaims"]
+          pl: ["<white><bold>Użyte chunki: <green>{m.used}/{m.max}", "<gray>Aby kupić chunki gildii,", "<gray>użyj /guildclaims"]
   - id: previous
     positions: "30"
     if:
@@ -95,6 +125,11 @@ elements:
     title:
       en: "<green>Previous"
       fr: "<green>Précédent"
+      es: "<green>Anterior"
+      pt: "<green>Anterior"
+      de: "<green>Zurück"
+      ru: "<green>Назад"
+      pl: "<green>Poprzednia"
     click:
       left:
         - pagination_prev: lands
@@ -106,6 +141,11 @@ elements:
     title:
       en: "<green>Next"
       fr: "<green>Suivant"
+      es: "<green>Siguiente"
+      pt: "<green>Próximo"
+      de: "<green>Weiter"
+      ru: "<green>Далее"
+      pl: "<green>Następna"
     click:
       left:
         - pagination_next: lands
@@ -115,6 +155,11 @@ elements:
     title:
       en: "<dark_red>Close"
       fr: "<dark_red>Fermer"
+      es: "<dark_red>Cerrar"
+      pt: "<dark_red>Fechar"
+      de: "<dark_red>Schließen"
+      ru: "<dark_red>Закрыть"
+      pl: "<dark_red>Zamknij"
     click:
       left:
         - close_menu
@@ -125,11 +170,21 @@ elements:
         title:
           en: "<dark_red>Back"
           fr: "<dark_red>Retour"
+          es: "<dark_red>Volver"
+          pt: "<dark_red>Voltar"
+          de: "<dark_red>Zurück"
+          ru: "<dark_red>Назад"
+          pl: "<dark_red>Wróć"
         lore:
           en:
             - "<red>Go back to the previous menu"
           fr:
             - "<red>Retourner au menu précédent"
+          es: ["<red>Volver al menú anterior"]
+          pt: ["<red>Voltar ao menu anterior"]
+          de: ["<red>Zum vorherigen Menü zurück"]
+          ru: ["<red>Вернуться в предыдущее меню"]
+          pl: ["<red>Wróć do poprzedniego menu"]
         click:
           left:
             - open_previous_menu
@@ -140,11 +195,21 @@ elements:
     title:
       en: "<dark_green>Create"
       fr: "<dark_green>Créer"
+      es: "<dark_green>Crear"
+      pt: "<dark_green>Criar"
+      de: "<dark_green>Erstellen"
+      ru: "<dark_green>Создать"
+      pl: "<dark_green>Utwórz"
     lore:
       en:
         - "<green>Create a new land."
       fr:
         - "<green>Permet de créer un nouveau territoire"
+      es: ["<green>Crear un nuevo terreno."]
+      pt: ["<green>Criar um novo terreno."]
+      de: ["<green>Ein neues Grundstück erstellen."]
+      ru: ["<green>Создать новый участок."]
+      pl: ["<green>Utwórz nową działkę."]
     click:
       left:
         - open_dialog: { dialog_id: create, context: { scope: "{scope}", owner: "{owner}", parent: "{parent}" } }
