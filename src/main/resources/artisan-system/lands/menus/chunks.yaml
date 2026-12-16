@@ -4,6 +4,11 @@ title:
     value:
       en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks'
       fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>tronçons'
+      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks"
+      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks"
+      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Chunks"
+      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>чанки"
+      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunki"
 size: 36
 inputs:
   - name: land
@@ -28,6 +33,11 @@ elements:
     title:
       en: "<dark_green><bold>Chunk"
       fr: "<dark_green><bold>Tronçon"
+      es: "<dark_green><bold>Chunk"
+      pt: "<dark_green><bold>Chunk"
+      de: "<dark_green><bold>Chunk"
+      ru: "<dark_green><bold>Чанк"
+      pl: "<dark_green><bold>Chunk"
     lore:
       en:
         - "<white>Server: <green><bold>{c.server}"
@@ -41,6 +51,11 @@ elements:
         - "<white>Coordonnées (en chunk) : X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}"
         - "<white>Coordonnées (en bloc) : X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}"
         - "<red>Cliquez pour supprimer."
+      es: ["<white>Servidor: <green><bold>{c.server}", "<white>Mundo: <green><bold>{c.world}", "<white>Coordenadas del chunk: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}", "<white>Coordenadas de bloque: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}", "<red>Haz clic para quitarlo."]
+      pt: ["<white>Servidor: <green><bold>{c.server}", "<white>Mundo: <green><bold>{c.world}", "<white>Coordenadas do chunk: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}", "<white>Coordenadas de bloco: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}", "<red>Clique para remover."]
+      de: ["<white>Server: <green><bold>{c.server}", "<white>Welt: <green><bold>{c.world}", "<white>Chunk-Koordinaten: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}", "<white>Block-Koordinaten: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}", "<red>Klicken zum Entfernen."]
+      ru: ["<white>Сервер: <green><bold>{c.server}", "<white>Мир: <green><bold>{c.world}", "<white>Координаты чанка: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}", "<white>Координаты блока: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}", "<red>Нажмите, чтобы убрать."]
+      pl: ["<white>Serwer: <green><bold>{c.server}", "<white>Świat: <green><bold>{c.world}", "<white>Współrzędne chunka: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}", "<white>Współrzędne bloku: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}", "<red>Kliknij, aby usunąć."]
     click:
       left:
         - lands:unclaim_chunk: { land: "{land}", world: "{c.world}", x: "{c.x}", z: "{c.z}" }
@@ -56,6 +71,11 @@ elements:
     title:
       en: "<green>Previous"
       fr: "<green>Précédent"
+      es: "<green>Anterior"
+      pt: "<green>Anterior"
+      de: "<green>Zurück"
+      ru: "<green>Назад"
+      pl: "<green>Poprzednia"
     click:
       left:
         - pagination_prev: chunks
@@ -67,6 +87,11 @@ elements:
     title:
       en: "<green>Next"
       fr: "<green>Suivant"
+      es: "<green>Siguiente"
+      pt: "<green>Próximo"
+      de: "<green>Weiter"
+      ru: "<green>Далее"
+      pl: "<green>Następna"
     click:
       left:
         - pagination_next: chunks
@@ -76,11 +101,21 @@ elements:
     title:
       en: "<dark_red>Back"
       fr: "<dark_red>Retour"
+      es: "<dark_red>Volver"
+      pt: "<dark_red>Voltar"
+      de: "<dark_red>Zurück"
+      ru: "<dark_red>Назад"
+      pl: "<dark_red>Wróć"
     lore:
       en:
         - "<red>Go back to the previous menu"
       fr:
         - "<red>Retourner au menu précédent"
+      es: ["<red>Volver al menú anterior"]
+      pt: ["<red>Voltar ao menu anterior"]
+      de: ["<red>Zum vorherigen Menü zurück"]
+      ru: ["<red>Вернуться в предыдущее меню"]
+      pl: ["<red>Wróć do poprzedniego menu"]
     click:
       left:
         - open_previous_menu

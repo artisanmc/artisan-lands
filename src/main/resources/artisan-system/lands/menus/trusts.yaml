@@ -4,6 +4,11 @@ title:
     value:
       en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permissions'
       fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permissions'
+      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permisos"
+      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permissões"
+      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Berechtigungen"
+      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>права"
+      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>uprawnienia"
 size: 36
 inputs:
   - name: land
@@ -33,6 +38,11 @@ elements:
       fr:
         - "<green>Clic gauche pour éditer"
         - "<red>Clic droit pour supprimer"
+      es: ["<green>Clic izquierdo para editar", "<red>Clic derecho para quitar"]
+      pt: ["<green>Clique esquerdo para editar", "<red>Clique direito para remover"]
+      de: ["<green>Linksklick zum Bearbeiten", "<red>Rechtsklick zum Entfernen"]
+      ru: ["<green>ЛКМ — изменить", "<red>ПКМ — убрать"]
+      pl: ["<green>LPM, aby edytować", "<red>PPM, aby usunąć"]
     click:
       left:
         - open_menu: { menu_id: trust_edit, context: { land: "{land}", target: "{t.id}", group: "" } }
@@ -47,6 +57,11 @@ elements:
     title:
       en: "<dark_green>Global permissions"
       fr: "<dark_green>Permissions globales"
+      es: "<dark_green>Permisos globales"
+      pt: "<dark_green>Permissões globais"
+      de: "<dark_green>Globale Berechtigungen"
+      ru: "<dark_green>Общие права"
+      pl: "<dark_green>Uprawnienia ogólne"
     lore:
       en:
         - "<green>Permissions given"
@@ -54,6 +69,11 @@ elements:
       fr:
         - "<green>Permet de définir des permissions"
         - "<green>qui seront appliquées à tout le monde."
+      es: ["<green>Permisos dados", "<green>a todo el mundo."]
+      pt: ["<green>Permissões dadas", "<green>a todo mundo."]
+      de: ["<green>Berechtigungen, die alle", "<green>Spieler erhalten."]
+      ru: ["<green>Права, выданные", "<green>всем."]
+      pl: ["<green>Uprawnienia nadane", "<green>wszystkim."]
     click:
       left:
         - open_menu: { menu_id: trust_edit, context: { land: "{land}", target: "global", group: "" } }
@@ -67,6 +87,11 @@ elements:
     title:
       en: "<dark_green>Guild permissions"
       fr: "<dark_green>Permissions de guilde"
+      es: "<dark_green>Permisos del gremio"
+      pt: "<dark_green>Permissões da guilda"
+      de: "<dark_green>Gildenberechtigungen"
+      ru: "<dark_green>Права гильдии"
+      pl: "<dark_green>Uprawnienia gildii"
     lore:
       en:
         - "<green>Permissions of the members"
@@ -74,6 +99,11 @@ elements:
       fr:
         - "<green>Permet de définir les permissions"
         - "<green>des membres de votre guilde."
+      es: ["<green>Permisos de los miembros", "<green>de tu gremio."]
+      pt: ["<green>Permissões dos membros", "<green>da sua guilda."]
+      de: ["<green>Berechtigungen der Mitglieder", "<green>deiner Gilde."]
+      ru: ["<green>Права участников", "<green>вашей гильдии."]
+      pl: ["<green>Uprawnienia członków", "<green>twojej gildii."]
     click:
       left:
         - open_menu: { menu_id: trust_edit, context: { land: "{land}", target: "guild", group: "" } }
@@ -85,6 +115,11 @@ elements:
     title:
       en: "<green>Previous"
       fr: "<green>Précédent"
+      es: "<green>Anterior"
+      pt: "<green>Anterior"
+      de: "<green>Zurück"
+      ru: "<green>Назад"
+      pl: "<green>Poprzednia"
     click:
       left:
         - pagination_prev: trusts
@@ -96,6 +131,11 @@ elements:
     title:
       en: "<green>Next"
       fr: "<green>Suivant"
+      es: "<green>Siguiente"
+      pt: "<green>Próximo"
+      de: "<green>Weiter"
+      ru: "<green>Далее"
+      pl: "<green>Następna"
     click:
       left:
         - pagination_next: trusts
@@ -105,11 +145,21 @@ elements:
     title:
       en: "<dark_red>Back"
       fr: "<dark_red>Retour"
+      es: "<dark_red>Volver"
+      pt: "<dark_red>Voltar"
+      de: "<dark_red>Zurück"
+      ru: "<dark_red>Назад"
+      pl: "<dark_red>Wróć"
     lore:
       en:
         - "<red>Go back to the previous menu"
       fr:
         - "<red>Retourner au menu précédent"
+      es: ["<red>Volver al menú anterior"]
+      pt: ["<red>Voltar ao menu anterior"]
+      de: ["<red>Zum vorherigen Menü zurück"]
+      ru: ["<red>Вернуться в предыдущее меню"]
+      pl: ["<red>Wróć do poprzedniego menu"]
     click:
       left:
         - open_previous_menu
@@ -121,11 +171,21 @@ elements:
     title:
       en: "<dark_green>Add"
       fr: "<dark_green>Ajouter"
+      es: "<dark_green>Añadir"
+      pt: "<dark_green>Adicionar"
+      de: "<dark_green>Hinzufügen"
+      ru: "<dark_green>Добавить"
+      pl: "<dark_green>Dodaj"
     lore:
       en:
         - "<green>Add a player to edit their permissions."
       fr:
         - "<green>Permet d'ajouter un joueur pour éditer ses permissions."
+      es: ["<green>Añade un jugador para editar sus permisos."]
+      pt: ["<green>Adicione um jogador para editar as permissões dele."]
+      de: ["<green>Füge einen Spieler hinzu, um seine Berechtigungen zu bearbeiten."]
+      ru: ["<green>Добавьте игрока, чтобы изменить его права."]
+      pl: ["<green>Dodaj gracza, aby edytować jego uprawnienia."]
     click:
       left:
         - open_dialog: { dialog_id: trust_add, context: { land: "{land}" } }

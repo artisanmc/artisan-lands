@@ -5,6 +5,11 @@ title:
     value:
       en: '<dark_green>Select a land:'
       fr: '<dark_green>Sélectionnez un territoire :'
+      es: "<dark_green>Elige un terreno:"
+      pt: "<dark_green>Escolha um terreno:"
+      de: "<dark_green>Wähle ein Grundstück:"
+      ru: "<dark_green>Выберите участок:"
+      pl: "<dark_green>Wybierz działkę:"
 size: 36
 inputs:
   - name: land
@@ -30,6 +35,11 @@ elements:
         - "<green>Click to link with this land."
       fr:
         - "<green>Cliquez pour sélectionner ce territoire"
+      es: ["<green>Haz clic para vincular con este terreno."]
+      pt: ["<green>Clique para vincular a este terreno."]
+      de: ["<green>Klicken, um mit diesem Grundstück zu verknüpfen."]
+      ru: ["<green>Нажмите, чтобы связать с этим участком."]
+      pl: ["<green>Kliknij, aby połączyć z tą działką."]
     click:
       left:
         - lands:link: { land: "{land}", type: "{type}", with: "{c.id}" }
@@ -42,6 +52,11 @@ elements:
     title:
       en: "<green>Previous"
       fr: "<green>Précédent"
+      es: "<green>Anterior"
+      pt: "<green>Anterior"
+      de: "<green>Zurück"
+      ru: "<green>Назад"
+      pl: "<green>Poprzednia"
     click:
       left:
         - pagination_prev: candidates
@@ -53,6 +68,11 @@ elements:
     title:
       en: "<green>Next"
       fr: "<green>Suivant"
+      es: "<green>Siguiente"
+      pt: "<green>Próximo"
+      de: "<green>Weiter"
+      ru: "<green>Далее"
+      pl: "<green>Następna"
     click:
       left:
         - pagination_next: candidates
@@ -62,11 +82,21 @@ elements:
     title:
       en: "<dark_red>Cancel"
       fr: "<dark_red>Annuler"
+      es: "<dark_red>Cancelar"
+      pt: "<dark_red>Cancelar"
+      de: "<dark_red>Abbrechen"
+      ru: "<dark_red>Отмена"
+      pl: "<dark_red>Anuluj"
     lore:
       en:
         - "<red>Go back to the previous menu"
       fr:
         - "<red>Retourner au menu précédent"
+      es: ["<red>Volver al menú anterior"]
+      pt: ["<red>Voltar ao menu anterior"]
+      de: ["<red>Zum vorherigen Menü zurück"]
+      ru: ["<red>Вернуться в предыдущее меню"]
+      pl: ["<red>Wróć do poprzedniego menu"]
     click:
       left:
         - open_previous_menu
