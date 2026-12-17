@@ -1,46 +1,18 @@
 schema: dialog/v1
 # Opened by lands:bans with land.
-title:
-  en: "Ban a player"
-  fr: "Bannir un joueur"
-  es: "Banear a un jugador"
-  pt: "Banir um jogador"
-  de: "Einen Spieler bannen"
-  ru: "Забанить игрока"
-  pl: "Zbanuj gracza"
+title: "{i18n:lands.ban_add.title}"
 inputs:
   - id: name
     type: text
-    label:
-      en: "Player name"
-      fr: "Nom du joueur"
-      es: "Nombre del jugador"
-      pt: "Nome do jogador"
-      de: "Spielername"
-      ru: "Имя игрока"
-      pl: "Nick gracza"
+    label: "{i18n:lands.common.player_name}"
     max_length: 16
 buttons:
   - id: ban
-    label:
-      en: "<red>Ban"
-      fr: "<red>Bannir"
-      es: "<red>Banear"
-      pt: "<red>Banir"
-      de: "<red>Bannen"
-      ru: "<red>Забанить"
-      pl: "<red>Zbanuj"
+    label: "{i18n:lands.ban_add.buttons.ban.label}"
     actions:
       - lands:ban: { land: "{land}", player: "{name}" }
       - open_previous_menu
   - id: cancel
-    label:
-      en: "<gray>Cancel"
-      fr: "<gray>Annuler"
-      es: "<gray>Cancelar"
-      pt: "<gray>Cancelar"
-      de: "<gray>Abbrechen"
-      ru: "<gray>Отмена"
-      pl: "<gray>Anuluj"
+    label: "{i18n:lands.common.cancel}"
     actions:
       - open_previous_menu

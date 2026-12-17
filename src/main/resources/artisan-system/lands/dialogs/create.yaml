@@ -1,46 +1,18 @@
 schema: dialog/v1
 # Opened by lands:main with its scope, owner and parent.
-title:
-  en: "Create a land"
-  fr: "Créer un territoire"
-  es: "Crear un terreno"
-  pt: "Criar um terreno"
-  de: "Ein Grundstück erstellen"
-  ru: "Создать участок"
-  pl: "Utwórz działkę"
+title: "{i18n:lands.create.title}"
 inputs:
   - id: name
     type: text
-    label:
-      en: "Name (16 characters at most, no spaces)"
-      fr: "Nom (16 caractères au plus, sans espace)"
-      es: "Nombre (16 caracteres como máximo, sin espacios)"
-      pt: "Nome (no máximo 16 caracteres, sem espaços)"
-      de: "Name (höchstens 16 Zeichen, keine Leerzeichen)"
-      ru: "Название (не более 16 символов, без пробелов)"
-      pl: "Nazwa (najwyżej 16 znaków, bez spacji)"
+    label: "{i18n:lands.create.inputs.name.label}"
     max_length: 16
 buttons:
   - id: create
-    label:
-      en: "<green>Create"
-      fr: "<green>Créer"
-      es: "<green>Crear"
-      pt: "<green>Criar"
-      de: "<green>Erstellen"
-      ru: "<green>Создать"
-      pl: "<green>Utwórz"
+    label: "{i18n:lands.create.buttons.create.label}"
     actions:
       - lands:create: { scope: "{scope}", owner: "{owner}", parent: "{parent}", name: "{name}" }
       - open_previous_menu
   - id: cancel
-    label:
-      en: "<gray>Cancel"
-      fr: "<gray>Annuler"
-      es: "<gray>Cancelar"
-      pt: "<gray>Cancelar"
-      de: "<gray>Abbrechen"
-      ru: "<gray>Отмена"
-      pl: "<gray>Anuluj"
+    label: "{i18n:lands.common.cancel}"
     actions:
       - open_previous_menu

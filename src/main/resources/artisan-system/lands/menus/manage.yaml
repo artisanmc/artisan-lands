@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: '<dark_green><bold>{info[0].name}'
-      fr: '<dark_green><bold>{info[0].name}'
-      es: "<dark_green><bold>{info[0].name}"
-      pt: "<dark_green><bold>{info[0].name}"
-      de: "<dark_green><bold>{info[0].name}"
-      ru: "<dark_green><bold>{info[0].name}"
-      pl: "<dark_green><bold>{info[0].name}"
+    value: "{i18n:lands.manage.title}"
 size: 36
 inputs:
   - name: land
@@ -28,44 +21,15 @@ elements:
     material: PLAYER_HEAD
     head: "hdb:24064"
     title: "<dark_green><bold>{l.name}"
-    lore:
-      en:
-        - "<white>Chunks: {l.chunks}"
-        - "<white>Trusted players: {l.trusts}"
-        - "<white>Bans: {l.bans}"
-      fr:
-        - "<white>Tronçons : {l.chunks}"
-        - "<white>Joueurs trust : {l.trusts}"
-        - "<white>Bannissements : {l.bans}"
-      es: ["<white>Chunks: {l.chunks}", "<white>Jugadores de confianza: {l.trusts}", "<white>Baneos: {l.bans}"]
-      pt: ["<white>Chunks: {l.chunks}", "<white>Jogadores confiáveis: {l.trusts}", "<white>Banimentos: {l.bans}"]
-      de: ["<white>Chunks: {l.chunks}", "<white>Vertraute Spieler: {l.trusts}", "<white>Bans: {l.bans}"]
-      ru: ["<white>Чанки: {l.chunks}", "<white>Доверенные игроки: {l.trusts}", "<white>Баны: {l.bans}"]
-      pl: ["<white>Chunki: {l.chunks}", "<white>Zaufani gracze: {l.trusts}", "<white>Bany: {l.bans}"]
+    lore: "{i18n:lands.manage.land.lore}"
   # A land's chunks; for a sub-land, its area.
   - id: claims
     positions: "10"
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:775"
-    title:
-      en: "<dark_green>Protected chunks"
-      fr: "<dark_green>Tronçons protégés"
-      es: "<dark_green>Chunks protegidos"
-      pt: "<dark_green>Chunks protegidos"
-      de: "<dark_green>Geschützte Chunks"
-      ru: "<dark_green>Защищённые чанки"
-      pl: "<dark_green>Chronione chunki"
-    lore:
-      en:
-        - "<green>Manage the chunks this land includes."
-      fr:
-        - "<green>Permet de gérer les tronçons que le territoire inclut."
-      es: ["<green>Gestionar los chunks que incluye este terreno."]
-      pt: ["<green>Gerenciar os chunks que este terreno inclui."]
-      de: ["<green>Die Chunks dieses Grundstücks verwalten."]
-      ru: ["<green>Управлять чанками этого участка."]
-      pl: ["<green>Zarządzaj chunkami tej działki."]
+    title: "{i18n:lands.manage.claims.title}"
+    lore: "{i18n:lands.manage.claims.lore}"
     click:
       left:
         - open_menu: { menu_id: claims, context: { land: "{land}" } }
@@ -74,32 +38,8 @@ elements:
           - expression: 'l.area_set == "true"'
         material: PLAYER_HEAD
         head: "hdb:775"
-        title:
-          en: "<dark_green>Protected area:"
-          fr: "<dark_green>Zone protégée :"
-          es: "<dark_green>Zona protegida:"
-          pt: "<dark_green>Área protegida:"
-          de: "<dark_green>Geschützter Bereich:"
-          ru: "<dark_green>Защищённая область:"
-          pl: "<dark_green>Chroniony obszar:"
-        lore:
-          en:
-            - "<gray>Server: {l.area_server}"
-            - "<gray>World: x: {l.area_world}"
-            - "<gray>Position 1: {l.area_pos1}"
-            - "<gray>Position 2: {l.area_pos2}"
-            - "<green>Click to define the area again."
-          fr:
-            - "<gray>Serveur : {l.area_server}"
-            - "<gray>Monde : x: {l.area_world}"
-            - "<gray>Position 1 : {l.area_pos1}"
-            - "<gray>Position 2 : {l.area_pos2}"
-            - "<green>Cliquez pour redéfinir la zone protégée."
-          es: ["<gray>Servidor: {l.area_server}", "<gray>Mundo: x: {l.area_world}", "<gray>Posición 1: {l.area_pos1}", "<gray>Posición 2: {l.area_pos2}", "<green>Haz clic para volver a definir la zona."]
-          pt: ["<gray>Servidor: {l.area_server}", "<gray>Mundo: x: {l.area_world}", "<gray>Posição 1: {l.area_pos1}", "<gray>Posição 2: {l.area_pos2}", "<green>Clique para definir a área de novo."]
-          de: ["<gray>Server: {l.area_server}", "<gray>Welt: x: {l.area_world}", "<gray>Position 1: {l.area_pos1}", "<gray>Position 2: {l.area_pos2}", "<green>Klicken, um den Bereich neu festzulegen."]
-          ru: ["<gray>Сервер: {l.area_server}", "<gray>Мир: x: {l.area_world}", "<gray>Позиция 1: {l.area_pos1}", "<gray>Позиция 2: {l.area_pos2}", "<green>Нажмите, чтобы задать область заново."]
-          pl: ["<gray>Serwer: {l.area_server}", "<gray>Świat: x: {l.area_world}", "<gray>Pozycja 1: {l.area_pos1}", "<gray>Pozycja 2: {l.area_pos2}", "<green>Kliknij, aby ponownie wyznaczyć obszar."]
+        title: "{i18n:lands.manage.claims.states.0.title}"
+        lore: "{i18n:lands.manage.claims.states.0.lore}"
         click:
           left:
             - close_menu
@@ -108,26 +48,8 @@ elements:
           - expression: 'l.area_elsewhere == "true"'
         material: PLAYER_HEAD
         head: "hdb:775"
-        title:
-          en: "<dark_green>Protected area:"
-          fr: "<dark_green>Zone protégée :"
-          es: "<dark_green>Zona protegida:"
-          pt: "<dark_green>Área protegida:"
-          de: "<dark_green>Geschützter Bereich:"
-          ru: "<dark_green>Защищённая область:"
-          pl: "<dark_green>Chroniony obszar:"
-        lore:
-          en:
-            - "<red>Defined on the server {l.area_server}"
-            - "<green>Click to define the area here."
-          fr:
-            - "<red>Défini sur le serveur : {l.area_server}"
-            - "<green>Cliquez pour définir la zone protégée."
-          es: ["<red>Definida en el servidor {l.area_server}", "<green>Haz clic para definir la zona aquí."]
-          pt: ["<red>Definida no servidor {l.area_server}", "<green>Clique para definir a área aqui."]
-          de: ["<red>Auf dem Server {l.area_server} festgelegt", "<green>Klicken, um den Bereich hier festzulegen."]
-          ru: ["<red>Задана на сервере {l.area_server}", "<green>Нажмите, чтобы задать область здесь."]
-          pl: ["<red>Wyznaczony na serwerze {l.area_server}", "<green>Kliknij, aby wyznaczyć obszar tutaj."]
+        title: "{i18n:lands.manage.claims.states.0.title}"
+        lore: "{i18n:lands.manage.claims.states.1.lore}"
         click:
           left:
             - close_menu
@@ -136,26 +58,8 @@ elements:
           - expression: 'l.subland == "true"'
         material: PLAYER_HEAD
         head: "hdb:775"
-        title:
-          en: "<dark_green>Protected area:"
-          fr: "<dark_green>Zone protégée :"
-          es: "<dark_green>Zona protegida:"
-          pt: "<dark_green>Área protegida:"
-          de: "<dark_green>Geschützter Bereich:"
-          ru: "<dark_green>Защищённая область:"
-          pl: "<dark_green>Chroniony obszar:"
-        lore:
-          en:
-            - "<red>Not defined"
-            - "<green>Click to define the area."
-          fr:
-            - "<red>Non définie"
-            - "<green>Cliquez pour définir la zone protégée."
-          es: ["<red>Sin definir", "<green>Haz clic para definir la zona."]
-          pt: ["<red>Não definida", "<green>Clique para definir a área."]
-          de: ["<red>Nicht festgelegt", "<green>Klicken, um den Bereich festzulegen."]
-          ru: ["<red>Не задана", "<green>Нажмите, чтобы задать область."]
-          pl: ["<red>Niewyznaczony", "<green>Kliknij, aby wyznaczyć obszar."]
+        title: "{i18n:lands.manage.claims.states.0.title}"
+        lore: "{i18n:lands.manage.claims.states.2.lore}"
         click:
           left:
             - close_menu
@@ -165,24 +69,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:41548"
-    title:
-      en: "<dark_green>Permissions"
-      fr: "<dark_green>Permissions"
-      es: "<dark_green>Permisos"
-      pt: "<dark_green>Permissões"
-      de: "<dark_green>Berechtigungen"
-      ru: "<dark_green>Права"
-      pl: "<dark_green>Uprawnienia"
-    lore:
-      en:
-        - "<green>Manage who may do what in the land."
-      fr:
-        - "<green>Permet de gérer les permissions du territoire."
-      es: ["<green>Gestionar quién puede hacer qué en el terreno."]
-      pt: ["<green>Gerenciar quem pode fazer o quê no terreno."]
-      de: ["<green>Verwalten, wer was auf dem Grundstück darf."]
-      ru: ["<green>Управлять тем, кто что может делать на участке."]
-      pl: ["<green>Zarządzaj tym, kto co może robić na działce."]
+    title: "{i18n:lands.manage.trusts.title}"
+    lore: "{i18n:lands.manage.trusts.lore}"
     click:
       left:
         - open_menu: { menu_id: trusts, context: { land: "{land}" } }
@@ -191,24 +79,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:6385"
-    title:
-      en: "<dark_green>Settings"
-      fr: "<dark_green>Paramètres"
-      es: "<dark_green>Ajustes"
-      pt: "<dark_green>Configurações"
-      de: "<dark_green>Einstellungen"
-      ru: "<dark_green>Настройки"
-      pl: "<dark_green>Ustawienia"
-    lore:
-      en:
-        - "<green>Change the land's settings."
-      fr:
-        - "<green>Permet de modifier les paramètres du territoire."
-      es: ["<green>Cambiar los ajustes del terreno."]
-      pt: ["<green>Alterar as configurações do terreno."]
-      de: ["<green>Die Einstellungen des Grundstücks ändern."]
-      ru: ["<green>Изменить настройки участка."]
-      pl: ["<green>Zmień ustawienia działki."]
+    title: "{i18n:lands.manage.settings.title}"
+    lore: "{i18n:lands.manage.settings.lore}"
     click:
       left:
         - open_menu: { menu_id: settings, context: { land: "{land}" } }
@@ -217,24 +89,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:19778"
-    title:
-      en: "<dark_green>Bans"
-      fr: "<dark_green>Bannissements"
-      es: "<dark_green>Baneos"
-      pt: "<dark_green>Banimentos"
-      de: "<dark_green>Bans"
-      ru: "<dark_green>Баны"
-      pl: "<dark_green>Bany"
-    lore:
-      en:
-        - "<green>Manage the banned players."
-      fr:
-        - "<green>Permet de gérer les bannissements."
-      es: ["<green>Gestionar los jugadores baneados."]
-      pt: ["<green>Gerenciar os jogadores banidos."]
-      de: ["<green>Die gebannten Spieler verwalten."]
-      ru: ["<green>Управлять забаненными игроками."]
-      pl: ["<green>Zarządzaj zbanowanymi graczami."]
+    title: "{i18n:lands.manage.bans.title}"
+    lore: "{i18n:lands.manage.bans.lore}"
     click:
       left:
         - open_menu: { menu_id: bans, context: { land: "{land}" } }
@@ -243,28 +99,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:11057"
-    title:
-      en: "<dark_green>Sub-lands"
-      fr: "<dark_green>Sous-territoires"
-      es: "<dark_green>Subterrenos"
-      pt: "<dark_green>Subterrenos"
-      de: "<dark_green>Untergrundstücke"
-      ru: "<dark_green>Подучастки"
-      pl: "<dark_green>Poddziałki"
-    lore:
-      en:
-        - "<green>Manage the sub-lands."
-        - "<gray>Cuboid lands inside the chunks"
-        - "<gray>this land protects."
-      fr:
-        - "<green>Permet de gérer les sous-territoires."
-        - "<gray>Ils servent à définir des territoires cuboïdes à"
-        - "<gray>l'intérieur des chunks protégés par le territoire."
-      es: ["<green>Gestionar los subterrenos.", "<gray>Terrenos cúbicos dentro de los chunks", "<gray>que protege este terreno."]
-      pt: ["<green>Gerenciar os subterrenos.", "<gray>Terrenos cúbicos dentro dos chunks", "<gray>que este terreno protege."]
-      de: ["<green>Die Untergrundstücke verwalten.", "<gray>Quader-Grundstücke in den Chunks,", "<gray>die dieses Grundstück schützt."]
-      ru: ["<green>Управлять подучастками.", "<gray>Кубоидные участки внутри чанков,", "<gray>которые защищает этот участок."]
-      pl: ["<green>Zarządzaj poddziałkami.", "<gray>Prostopadłościenne działki w chunkach,", "<gray>które chroni ta działka."]
+    title: "{i18n:lands.manage.sublands.title}"
+    lore: "{i18n:lands.manage.sublands.lore}"
     click:
       left:
         - open_menu: { menu_id: main, context: { scope: "sublands", owner: "", parent: "{land}" } }
@@ -276,24 +112,8 @@ elements:
   - id: back
     positions: "31"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red>Back"
-      fr: "<dark_red>Retour"
-      es: "<dark_red>Volver"
-      pt: "<dark_red>Voltar"
-      de: "<dark_red>Zurück"
-      ru: "<dark_red>Назад"
-      pl: "<dark_red>Wróć"
-    lore:
-      en:
-        - "<red>Go back to the previous menu"
-      fr:
-        - "<red>Retourner au menu"
-      es: ["<red>Volver al menú anterior"]
-      pt: ["<red>Voltar ao menu anterior"]
-      de: ["<red>Zum vorherigen Menü zurück"]
-      ru: ["<red>Вернуться в предыдущее меню"]
-      pl: ["<red>Wróć do poprzedniego menu"]
+    title: "{i18n:lands.common.back}"
+    lore: "{i18n:lands.manage.back.lore}"
     click:
       left:
         - open_previous_menu

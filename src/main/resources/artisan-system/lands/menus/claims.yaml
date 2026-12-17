@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks'
-      fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>tronçons'
-      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks"
-      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks"
-      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Chunks"
-      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>чанки"
-      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunki"
+    value: "{i18n:lands.common.chunks}"
 size: 36
 inputs:
   - name: land
@@ -28,42 +21,13 @@ elements:
     material: PLAYER_HEAD
     head: "hdb:24064"
     title: "<dark_green><bold>{l.name}"
-    lore:
-      en:
-        - "<white>Chunks: {l.chunks}"
-      fr:
-        - "<white>Tronçons : {l.chunks}"
-      es: ["<white>Chunks: {l.chunks}"]
-      pt: ["<white>Chunks: {l.chunks}"]
-      de: ["<white>Chunks: {l.chunks}"]
-      ru: ["<white>Чанки: {l.chunks}"]
-      pl: ["<white>Chunki: {l.chunks}"]
+    lore: "{i18n:lands.claims.land.lore}"
   - id: here
     positions: "10"
     iterates: { source: info, alias: l }
     material: PAPER
-    title:
-      en: "<dark_green>Chunk"
-      fr: "<dark_green>Tronçon"
-      es: "<dark_green>Chunk"
-      pt: "<dark_green>Chunk"
-      de: "<dark_green>Chunk"
-      ru: "<dark_green>Чанк"
-      pl: "<dark_green>Chunk"
-    lore:
-      en:
-        - "<green>Left click: add the chunk you stand in."
-        - "<red>Right click: remove the chunk you stand in."
-        - "<yellow>Also: /land claim|unclaim [land]"
-      fr:
-        - "<green>Clic gauche : ajouter le tronçon où vous vous trouvez."
-        - "<red>Clic droit : retirer le tronçon où vous vous trouvez."
-        - "<yellow>Vous pouvez aussi utiliser /land (un)claim [territoire]"
-      es: ["<green>Clic izquierdo: añadir el chunk en el que estás.", "<red>Clic derecho: quitar el chunk en el que estás.", "<yellow>También: /land claim|unclaim [land]"]
-      pt: ["<green>Clique esquerdo: adicionar o chunk onde você está.", "<red>Clique direito: remover o chunk onde você está.", "<yellow>Também: /land claim|unclaim [land]"]
-      de: ["<green>Linksklick: den Chunk hinzufügen, in dem du stehst.", "<red>Rechtsklick: den Chunk entfernen, in dem du stehst.", "<yellow>Auch: /land claim|unclaim [land]"]
-      ru: ["<green>ЛКМ: добавить чанк, в котором вы стоите.", "<red>ПКМ: убрать чанк, в котором вы стоите.", "<yellow>Также: /land claim|unclaim [land]"]
-      pl: ["<green>LPM: dodaj chunk, w którym stoisz.", "<red>PPM: usuń chunk, w którym stoisz.", "<yellow>Także: /land claim|unclaim [land]"]
+    title: "{i18n:lands.claims.here.title}"
+    lore: "{i18n:lands.claims.here.lore}"
     click:
       left:
         - lands:claim_here: { land: "{land}" }
@@ -75,24 +39,8 @@ elements:
     positions: "12"
     iterates: { source: info, alias: l }
     material: PAPER
-    title:
-      en: "<dark_green>Selection"
-      fr: "<dark_green>Sélection"
-      es: "<dark_green>Selección"
-      pt: "<dark_green>Seleção"
-      de: "<dark_green>Auswahl"
-      ru: "<dark_green>Выделение"
-      pl: "<dark_green>Zaznaczenie"
-    lore:
-      en:
-        - "<green>(Un)claim an area selected in the chat."
-      fr:
-        - "<green>Ouvre le mode sélection."
-      es: ["<green>Proteger o liberar una zona seleccionada en el chat."]
-      pt: ["<green>Proteger ou liberar uma área selecionada no chat."]
-      de: ["<green>Einen im Chat ausgewählten Bereich beanspruchen oder freigeben."]
-      ru: ["<green>Занять или освободить область, выбранную в чате."]
-      pl: ["<green>Zajmij lub zwolnij obszar zaznaczony na czacie."]
+    title: "{i18n:lands.claims.selection.title}"
+    lore: "{i18n:lands.claims.selection.lore}"
     click:
       left:
         - close_menu
@@ -101,24 +49,8 @@ elements:
     positions: "14"
     iterates: { source: info, alias: l }
     material: MAP
-    title:
-      en: "<dark_green>Map"
-      fr: "<dark_green>Map"
-      es: "<dark_green>Mapa"
-      pt: "<dark_green>Mapa"
-      de: "<dark_green>Karte"
-      ru: "<dark_green>Карта"
-      pl: "<dark_green>Mapa"
-    lore:
-      en:
-        - "<green>(Un)claim from the chunk map."
-      fr:
-        - "<green>Permet de (un)claim à partir du chunk map."
-      es: ["<green>Proteger o liberar desde el mapa de chunks."]
-      pt: ["<green>Proteger ou liberar pelo mapa de chunks."]
-      de: ["<green>Über die Chunk-Karte beanspruchen oder freigeben."]
-      ru: ["<green>Занять или освободить через карту чанков."]
-      pl: ["<green>Zajmij lub zwolnij z mapy chunków."]
+    title: "{i18n:lands.claims.map.title}"
+    lore: "{i18n:lands.claims.map.lore}"
     click:
       left:
         - close_menu
@@ -127,48 +59,16 @@ elements:
     positions: "16"
     iterates: { source: info, alias: l }
     material: PAPER
-    title:
-      en: "<dark_green>List of chunks"
-      fr: "<dark_green>Liste des tronçons"
-      es: "<dark_green>Lista de chunks"
-      pt: "<dark_green>Lista de chunks"
-      de: "<dark_green>Liste der Chunks"
-      ru: "<dark_green>Список чанков"
-      pl: "<dark_green>Lista chunków"
-    lore:
-      en:
-        - "<green>The land's chunks on this server."
-      fr:
-        - "<green>Les tronçons du territoire sur ce serveur."
-      es: ["<green>Los chunks del terreno en este servidor."]
-      pt: ["<green>Os chunks do terreno neste servidor."]
-      de: ["<green>Die Chunks des Grundstücks auf diesem Server."]
-      ru: ["<green>Чанки участка на этом сервере."]
-      pl: ["<green>Chunki działki na tym serwerze."]
+    title: "{i18n:lands.claims.list.title}"
+    lore: "{i18n:lands.claims.list.lore}"
     click:
       left:
         - open_menu: { menu_id: chunks, context: { land: "{land}" } }
   - id: back
     positions: "31"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red>Back"
-      fr: "<dark_red>Retour"
-      es: "<dark_red>Volver"
-      pt: "<dark_red>Voltar"
-      de: "<dark_red>Zurück"
-      ru: "<dark_red>Назад"
-      pl: "<dark_red>Wróć"
-    lore:
-      en:
-        - "<red>Go back to the previous menu"
-      fr:
-        - "<red>Retourner au menu précédent"
-      es: ["<red>Volver al menú anterior"]
-      pt: ["<red>Voltar ao menu anterior"]
-      de: ["<red>Zum vorherigen Menü zurück"]
-      ru: ["<red>Вернуться в предыдущее меню"]
-      pl: ["<red>Wróć do poprzedniego menu"]
+    title: "{i18n:lands.common.back}"
+    lore: "{i18n:lands.common.back_lore}"
     click:
       left:
         - open_previous_menu

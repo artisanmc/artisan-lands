@@ -289,3 +289,252 @@ flags:
   silent_mobs: "Las criaturas del terreno están en silencio"
   liquid_spread: "Los líquidos de fuera del terreno entran"
   shop_money_to_guild_bank: "El dinero de las tiendas va al banco del gremio"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>Banear
+    title: Banear a un jugador
+  bans:
+    add:
+      lore: <green>Banear a un jugador de este terreno.
+    bans:
+      lore: <green>Haz clic para desbanear.
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>baneos
+  chunks:
+    chunks:
+      lore: |-
+        <white>Servidor: <green><bold>{c.server}
+        <white>Mundo: <green><bold>{c.world}
+        <white>Coordenadas del chunk: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>Coordenadas de bloque: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>Haz clic para quitarlo.
+      title: <dark_green><bold>Chunk
+  claims:
+    here:
+      lore: |-
+        <green>Clic izquierdo: añadir el chunk en el que estás.
+        <red>Clic derecho: quitar el chunk en el que estás.
+        <yellow>También: /land claim|unclaim [land]
+      title: <dark_green>Chunk
+    land:
+      lore: "<white>Chunks: {l.chunks}"
+    list:
+      lore: <green>Los chunks del terreno en este servidor.
+      title: <dark_green>Lista de chunks
+    map:
+      lore: <green>Proteger o liberar desde el mapa de chunks.
+      title: <dark_green>Mapa
+    selection:
+      lore: <green>Proteger o liberar una zona seleccionada en el chat.
+      title: <dark_green>Selección
+  common:
+    add: <dark_green>Añadir
+    back: <dark_red>Volver
+    back_lore: <red>Volver al menú anterior
+    cancel: <gray>Cancelar
+    cancel_dark_red: <dark_red><bold>CANCELAR
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks
+    confirm: <dark_green><bold>CONFIRMAR
+    next: <green>Siguiente
+    player_name: Nombre del jugador
+    previous: <green>Anterior
+  create:
+    buttons:
+      create:
+        label: <green>Crear
+    inputs:
+      name:
+        label: Nombre (16 caracteres como máximo, sin espacios)
+    title: Crear un terreno
+  delete_confirm:
+    question:
+      lore: <red>Se pierden sus chunks, permisos y baneos.
+      title: <yellow>¿Eliminar el terreno {info[0].name}?
+    title: <red>Confirmar eliminación
+  link_select:
+    back:
+      title: <dark_red>Cancelar
+    candidates:
+      lore: <green>Haz clic para vincular con este terreno.
+    title: "<dark_green>Elige un terreno:"
+  links:
+    bans:
+      lore: |-
+        <green>Los baneos del terreno
+        <green>pasan a ser los de otro terreno.
+
+        <white><bold>Ahora: <red><bold>Ninguno
+      states:
+        "0":
+          lore: |-
+            <green>Los baneos del terreno
+            <green>pasan a ser los de otro terreno.
+
+            <white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)
+      title: <dark_green>Vínculo de baneos
+    globaltrust:
+      lore: |-
+        <green>Los permisos globales del terreno
+        <green>pasan a ser los de otro terreno.
+
+        <white><bold>Ahora: <red><bold>Ninguno
+      states:
+        "0":
+          lore: |-
+            <green>Los permisos globales del terreno
+            <green>pasan a ser los de otro terreno.
+
+            <white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)
+      title: <dark_green>Vínculo de permisos globales
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>vínculos
+    trusts:
+      lore: |-
+        <green>Los permisos de jugadores del terreno
+        <green>pasan a ser los de otro terreno.
+
+        <white><bold>Ahora: <red><bold>Ninguno
+      states:
+        "0":
+          lore: |-
+            <green>Los permisos de jugadores del terreno
+            <green>pasan a ser los de otro terreno.
+
+            <white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)
+      title: <dark_green>Vínculo de permisos de jugadores
+  main:
+    back:
+      title: <dark_red>Cerrar
+    create:
+      lore: <green>Crear un nuevo terreno.
+      title: <dark_green>Crear
+    lands:
+      lore: |-
+        <green>Clic izquierdo para gestionar este terreno.
+        <red>Clic derecho para eliminarlo.
+
+        <white>Chunks: {l.chunks}
+        <white>Jugadores de confianza: {l.trusts}
+        <white>Baneos: {l.bans}
+    limits:
+      lore: "<white><bold>Chunks usados: <green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>Chunks usados: <green>{m.used}/{m.max}
+            <gray>Para comprar chunks de gremio,
+            <gray>usa /guildclaims
+      title: <dark_green>Información
+    title: '<dark_green><bold>{scope == "sublands" ? "Subterrenos de " + parent_info[0].name : (scope == "guild" ? "Terrenos del gremio:" : (scope == "system" ? "Terrenos del sistema:" : "Tus terrenos:"))}'
+  manage:
+    back:
+      lore: <red>Volver al menú anterior
+    bans:
+      lore: <green>Gestionar los jugadores baneados.
+      title: <dark_green>Baneos
+    claims:
+      lore: <green>Gestionar los chunks que incluye este terreno.
+      states:
+        "0":
+          lore: |-
+            <gray>Servidor: {l.area_server}
+            <gray>Mundo: x: {l.area_world}
+            <gray>Posición 1: {l.area_pos1}
+            <gray>Posición 2: {l.area_pos2}
+            <green>Haz clic para volver a definir la zona.
+          title: "<dark_green>Zona protegida:"
+        "1":
+          lore: |-
+            <red>Definida en el servidor {l.area_server}
+            <green>Haz clic para definir la zona aquí.
+        "2":
+          lore: |-
+            <red>Sin definir
+            <green>Haz clic para definir la zona.
+      title: <dark_green>Chunks protegidos
+    land:
+      lore: |-
+        <white>Chunks: {l.chunks}
+        <white>Jugadores de confianza: {l.trusts}
+        <white>Baneos: {l.bans}
+    settings:
+      lore: <green>Cambiar los ajustes del terreno.
+      title: <dark_green>Ajustes
+    sublands:
+      lore: |-
+        <green>Gestionar los subterrenos.
+        <gray>Terrenos cúbicos dentro de los chunks
+        <gray>que protege este terreno.
+      title: <dark_green>Subterrenos
+    title: <dark_green><bold>{info[0].name}
+    trusts:
+      lore: <green>Gestionar quién puede hacer qué en el terreno.
+      title: <dark_green>Permisos
+  rename:
+    body:
+      "0":
+        text: "<gray>Nombre actual: <white>{current}"
+    buttons:
+      rename:
+        label: <green>Renombrar
+    inputs:
+      name:
+        label: Nuevo nombre (16 caracteres como máximo, sin espacios)
+    title: Renombrar el terreno
+  settings:
+    flags:
+      lore: <aqua>[Clic] <white>activar
+      states:
+        "0":
+          lore: <aqua>[Clic] <white>desactivar
+    links:
+      lore: <green>Compartir permisos o baneos con tus otros terrenos.
+      title: <dark_green>Vínculos
+    rename:
+      lore: <green>Renombrar el terreno.
+      title: <dark_green>Renombrar
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>ajustes
+  trust_add:
+    buttons:
+      add:
+        label: <green>Editar sus permisos
+    title: Añadir un jugador
+  trust_edit:
+    permissions:
+      lore: <aqua>[Clic] <white>conceder
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[Clic] <white>ver los permisos
+        "1":
+          lore: <aqua>[Clic] <white>retirar
+    title: '<dark_green>{who[0].kind == "global" ? "Permisos globales" : (who[0].kind == "guild" ? "Permisos del gremio" : "Permisos de " + who[0].name)}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>Permisos globales
+        "1":
+          title: <dark_green><bold>Permisos del gremio
+  trusts:
+    add:
+      lore: <green>Añade un jugador para editar sus permisos.
+    global:
+      lore: |-
+        <green>Permisos dados
+        <green>a todo el mundo.
+      title: <dark_green>Permisos globales
+    guild:
+      lore: |-
+        <green>Permisos de los miembros
+        <green>de tu gremio.
+      title: <dark_green>Permisos del gremio
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permisos
+    trusts:
+      lore: |-
+        <green>Clic izquierdo para editar
+        <red>Clic derecho para quitar
+  unban_confirm:
+    question:
+      title: <yellow>¿Seguro que quieres desbanear a {target_name}?
+    title: <red>Confirmar desbaneo

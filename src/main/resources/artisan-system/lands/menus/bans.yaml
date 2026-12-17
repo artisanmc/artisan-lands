@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>bans'
-      fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>bans'
-      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>baneos"
-      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>banimentos"
-      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Bans"
-      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>баны"
-      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>bany"
+    value: "{i18n:lands.bans.title}"
 size: 36
 inputs:
   - name: land
@@ -31,16 +24,7 @@ elements:
     material: PLAYER_HEAD
     head: "playerhead:{b.name}"
     title: "<dark_green><bold>{b.name}"
-    lore:
-      en:
-        - "<green>Click to unban."
-      fr:
-        - "<green>Clic pour débannir."
-      es: ["<green>Haz clic para desbanear."]
-      pt: ["<green>Clique para desbanir."]
-      de: ["<green>Klicken zum Entbannen."]
-      ru: ["<green>Нажмите, чтобы разбанить."]
-      pl: ["<green>Kliknij, aby odbanować."]
+    lore: "{i18n:lands.bans.bans.lore}"
     click:
       left:
         - open_menu: { menu_id: unban_confirm, context: { land: "{land}", target: "{b.id}", target_name: "{b.name}" } }
@@ -49,14 +33,7 @@ elements:
     if:
       - not: { pagination_at_first: bans }
     material: GREEN_STAINED_GLASS_PANE
-    title:
-      en: "<green>Previous"
-      fr: "<green>Précédent"
-      es: "<green>Anterior"
-      pt: "<green>Anterior"
-      de: "<green>Zurück"
-      ru: "<green>Назад"
-      pl: "<green>Poprzednia"
+    title: "{i18n:lands.common.previous}"
     click:
       left:
         - pagination_prev: bans
@@ -65,38 +42,15 @@ elements:
     if:
       - not: { pagination_at_last: bans }
     material: GREEN_STAINED_GLASS_PANE
-    title:
-      en: "<green>Next"
-      fr: "<green>Suivant"
-      es: "<green>Siguiente"
-      pt: "<green>Próximo"
-      de: "<green>Weiter"
-      ru: "<green>Далее"
-      pl: "<green>Następna"
+    title: "{i18n:lands.common.next}"
     click:
       left:
         - pagination_next: bans
   - id: back
     positions: "31"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red>Back"
-      fr: "<dark_red>Retour"
-      es: "<dark_red>Volver"
-      pt: "<dark_red>Voltar"
-      de: "<dark_red>Zurück"
-      ru: "<dark_red>Назад"
-      pl: "<dark_red>Wróć"
-    lore:
-      en:
-        - "<red>Go back to the previous menu"
-      fr:
-        - "<red>Retourner au menu précédent"
-      es: ["<red>Volver al menú anterior"]
-      pt: ["<red>Voltar ao menu anterior"]
-      de: ["<red>Zum vorherigen Menü zurück"]
-      ru: ["<red>Вернуться в предыдущее меню"]
-      pl: ["<red>Wróć do poprzedniego menu"]
+    title: "{i18n:lands.common.back}"
+    lore: "{i18n:lands.common.back_lore}"
     click:
       left:
         - open_previous_menu
@@ -105,24 +59,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:2336"
-    title:
-      en: "<dark_green>Add"
-      fr: "<dark_green>Ajouter"
-      es: "<dark_green>Añadir"
-      pt: "<dark_green>Adicionar"
-      de: "<dark_green>Hinzufügen"
-      ru: "<dark_green>Добавить"
-      pl: "<dark_green>Dodaj"
-    lore:
-      en:
-        - "<green>Ban a player from this land."
-      fr:
-        - "<green>Permet de bannir un joueur."
-      es: ["<green>Banear a un jugador de este terreno."]
-      pt: ["<green>Banir um jogador deste terreno."]
-      de: ["<green>Einen Spieler von diesem Grundstück bannen."]
-      ru: ["<green>Забанить игрока на этом участке."]
-      pl: ["<green>Zbanuj gracza na tej działce."]
+    title: "{i18n:lands.common.add}"
+    lore: "{i18n:lands.bans.add.lore}"
     click:
       left:
         - open_dialog: { dialog_id: ban_add, context: { land: "{land}" } }

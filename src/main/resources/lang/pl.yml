@@ -289,3 +289,252 @@ flags:
   silent_mobs: "Moby na działce są ciche"
   liquid_spread: "Ciecze spoza działki wpływają do środka"
   shop_money_to_guild_bank: "Pieniądze ze sklepów trafiają do banku gildii"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>Zbanuj
+    title: Zbanuj gracza
+  bans:
+    add:
+      lore: <green>Zbanuj gracza na tej działce.
+    bans:
+      lore: <green>Kliknij, aby odbanować.
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>bany
+  chunks:
+    chunks:
+      lore: |-
+        <white>Serwer: <green><bold>{c.server}
+        <white>Świat: <green><bold>{c.world}
+        <white>Współrzędne chunka: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>Współrzędne bloku: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>Kliknij, aby usunąć.
+      title: <dark_green><bold>Chunk
+  claims:
+    here:
+      lore: |-
+        <green>LPM: dodaj chunk, w którym stoisz.
+        <red>PPM: usuń chunk, w którym stoisz.
+        <yellow>Także: /land claim|unclaim [land]
+      title: <dark_green>Chunk
+    land:
+      lore: "<white>Chunki: {l.chunks}"
+    list:
+      lore: <green>Chunki działki na tym serwerze.
+      title: <dark_green>Lista chunków
+    map:
+      lore: <green>Zajmij lub zwolnij z mapy chunków.
+      title: <dark_green>Mapa
+    selection:
+      lore: <green>Zajmij lub zwolnij obszar zaznaczony na czacie.
+      title: <dark_green>Zaznaczenie
+  common:
+    add: <dark_green>Dodaj
+    back: <dark_red>Wróć
+    back_lore: <red>Wróć do poprzedniego menu
+    cancel: <gray>Anuluj
+    cancel_dark_red: <dark_red><bold>ANULUJ
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunki
+    confirm: <dark_green><bold>POTWIERDŹ
+    next: <green>Następna
+    player_name: Nick gracza
+    previous: <green>Poprzednia
+  create:
+    buttons:
+      create:
+        label: <green>Utwórz
+    inputs:
+      name:
+        label: Nazwa (najwyżej 16 znaków, bez spacji)
+    title: Utwórz działkę
+  delete_confirm:
+    question:
+      lore: <red>Jej chunki, uprawnienia i bany przepadną.
+      title: <yellow>Usunąć działkę {info[0].name}?
+    title: <red>Potwierdzenie usunięcia
+  link_select:
+    back:
+      title: <dark_red>Anuluj
+    candidates:
+      lore: <green>Kliknij, aby połączyć z tą działką.
+    title: "<dark_green>Wybierz działkę:"
+  links:
+    bans:
+      lore: |-
+        <green>Bany działki
+        <green>stają się uprawnieniami innej działki.
+
+        <white><bold>Obecnie: <red><bold>Brak
+      states:
+        "0":
+          lore: |-
+            <green>Bany działki
+            <green>stają się uprawnieniami innej działki.
+
+            <white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)
+      title: <dark_green>Powiązanie banów
+    globaltrust:
+      lore: |-
+        <green>Ogólne uprawnienia działki
+        <green>stają się uprawnieniami innej działki.
+
+        <white><bold>Obecnie: <red><bold>Brak
+      states:
+        "0":
+          lore: |-
+            <green>Ogólne uprawnienia działki
+            <green>stają się uprawnieniami innej działki.
+
+            <white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)
+      title: <dark_green>Powiązanie uprawnień ogólnych
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>powiązania
+    trusts:
+      lore: |-
+        <green>Uprawnienia graczy działki
+        <green>stają się uprawnieniami innej działki.
+
+        <white><bold>Obecnie: <red><bold>Brak
+      states:
+        "0":
+          lore: |-
+            <green>Uprawnienia graczy działki
+            <green>stają się uprawnieniami innej działki.
+
+            <white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)
+      title: <dark_green>Powiązanie uprawnień graczy
+  main:
+    back:
+      title: <dark_red>Zamknij
+    create:
+      lore: <green>Utwórz nową działkę.
+      title: <dark_green>Utwórz
+    lands:
+      lore: |-
+        <green>LPM, aby zarządzać tą działką.
+        <red>PPM, aby ją usunąć.
+
+        <white>Chunki: {l.chunks}
+        <white>Zaufani gracze: {l.trusts}
+        <white>Bany: {l.bans}
+    limits:
+      lore: "<white><bold>Użyte chunki: <green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>Użyte chunki: <green>{m.used}/{m.max}
+            <gray>Aby kupić chunki gildii,
+            <gray>użyj /guildclaims
+      title: <dark_green>Informacje
+    title: '<dark_green><bold>{scope == "sublands" ? "Poddziałki " + parent_info[0].name : (scope == "guild" ? "Działki gildii:" : (scope == "system" ? "Działki systemowe:" : "Twoje działki:"))}'
+  manage:
+    back:
+      lore: <red>Wróć do poprzedniego menu
+    bans:
+      lore: <green>Zarządzaj zbanowanymi graczami.
+      title: <dark_green>Bany
+    claims:
+      lore: <green>Zarządzaj chunkami tej działki.
+      states:
+        "0":
+          lore: |-
+            <gray>Serwer: {l.area_server}
+            <gray>Świat: x: {l.area_world}
+            <gray>Pozycja 1: {l.area_pos1}
+            <gray>Pozycja 2: {l.area_pos2}
+            <green>Kliknij, aby ponownie wyznaczyć obszar.
+          title: "<dark_green>Chroniony obszar:"
+        "1":
+          lore: |-
+            <red>Wyznaczony na serwerze {l.area_server}
+            <green>Kliknij, aby wyznaczyć obszar tutaj.
+        "2":
+          lore: |-
+            <red>Niewyznaczony
+            <green>Kliknij, aby wyznaczyć obszar.
+      title: <dark_green>Chronione chunki
+    land:
+      lore: |-
+        <white>Chunki: {l.chunks}
+        <white>Zaufani gracze: {l.trusts}
+        <white>Bany: {l.bans}
+    settings:
+      lore: <green>Zmień ustawienia działki.
+      title: <dark_green>Ustawienia
+    sublands:
+      lore: |-
+        <green>Zarządzaj poddziałkami.
+        <gray>Prostopadłościenne działki w chunkach,
+        <gray>które chroni ta działka.
+      title: <dark_green>Poddziałki
+    title: <dark_green><bold>{info[0].name}
+    trusts:
+      lore: <green>Zarządzaj tym, kto co może robić na działce.
+      title: <dark_green>Uprawnienia
+  rename:
+    body:
+      "0":
+        text: "<gray>Obecna nazwa: <white>{current}"
+    buttons:
+      rename:
+        label: <green>Zmień nazwę
+    inputs:
+      name:
+        label: Nowa nazwa (najwyżej 16 znaków, bez spacji)
+    title: Zmień nazwę działki
+  settings:
+    flags:
+      lore: <aqua>[Klik] <white>włącz
+      states:
+        "0":
+          lore: <aqua>[Klik] <white>wyłącz
+    links:
+      lore: <green>Dziel uprawnienia lub bany z innymi swoimi działkami.
+      title: <dark_green>Powiązania
+    rename:
+      lore: <green>Zmień nazwę działki.
+      title: <dark_green>Zmień nazwę
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>ustawienia
+  trust_add:
+    buttons:
+      add:
+        label: <green>Edytuj jego uprawnienia
+    title: Dodaj gracza
+  trust_edit:
+    permissions:
+      lore: <aqua>[Klik] <white>nadaj
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[Klik] <white>zobacz uprawnienia
+        "1":
+          lore: <aqua>[Klik] <white>odbierz
+    title: '<dark_green>{who[0].kind == "global" ? "Uprawnienia ogólne" : (who[0].kind == "guild" ? "Uprawnienia gildii" : "Uprawnienia gracza " + who[0].name)}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>Uprawnienia ogólne
+        "1":
+          title: <dark_green><bold>Uprawnienia gildii
+  trusts:
+    add:
+      lore: <green>Dodaj gracza, aby edytować jego uprawnienia.
+    global:
+      lore: |-
+        <green>Uprawnienia nadane
+        <green>wszystkim.
+      title: <dark_green>Uprawnienia ogólne
+    guild:
+      lore: |-
+        <green>Uprawnienia członków
+        <green>twojej gildii.
+      title: <dark_green>Uprawnienia gildii
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>uprawnienia
+    trusts:
+      lore: |-
+        <green>LPM, aby edytować
+        <red>PPM, aby usunąć
+  unban_confirm:
+    question:
+      title: <yellow>Na pewno odbanować {target_name}?
+    title: <red>Potwierdzenie odbanowania
