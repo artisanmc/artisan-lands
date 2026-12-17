@@ -466,7 +466,6 @@ lands:
         <gray>Ils servent à définir des territoires cuboïdes à
         <gray>l'intérieur des chunks protégés par le territoire.
       title: <dark_green>Sous-territoires
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Permet de gérer les permissions du territoire.
       title: <dark_green>Permissions

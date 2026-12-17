@@ -1,7 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value: "{i18n:lands.manage.title}"
+    value: "<dark_green><bold>{info[0].name}"
 size: 36
 inputs:
   - name: land

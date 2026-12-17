@@ -466,7 +466,6 @@ lands:
         <gray>Prostopadłościenne działki w chunkach,
         <gray>które chroni ta działka.
       title: <dark_green>Poddziałki
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Zarządzaj tym, kto co może robić na działce.
       title: <dark_green>Uprawnienia

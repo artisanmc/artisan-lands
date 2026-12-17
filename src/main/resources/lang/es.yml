@@ -466,7 +466,6 @@ lands:
         <gray>Terrenos cúbicos dentro de los chunks
         <gray>que protege este terreno.
       title: <dark_green>Subterrenos
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Gestionar quién puede hacer qué en el terreno.
       title: <dark_green>Permisos

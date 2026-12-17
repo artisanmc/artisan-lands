@@ -466,7 +466,6 @@ lands:
         <gray>Кубоидные участки внутри чанков,
         <gray>которые защищает этот участок.
       title: <dark_green>Подучастки
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Управлять тем, кто что может делать на участке.
       title: <dark_green>Права

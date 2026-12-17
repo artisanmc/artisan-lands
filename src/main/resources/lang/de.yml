@@ -466,7 +466,6 @@ lands:
         <gray>Quader-Grundstücke in den Chunks,
         <gray>die dieses Grundstück schützt.
       title: <dark_green>Untergrundstücke
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Verwalten, wer was auf dem Grundstück darf.
       title: <dark_green>Berechtigungen

@@ -466,7 +466,6 @@ lands:
         <gray>Cuboid lands inside the chunks
         <gray>this land protects.
       title: <dark_green>Sub-lands
-    title: <dark_green><bold>{info[0].name}
     trusts:
       lore: <green>Manage who may do what in the land.
       title: <dark_green>Permissions
