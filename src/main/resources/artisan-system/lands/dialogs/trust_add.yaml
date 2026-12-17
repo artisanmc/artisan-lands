@@ -1,45 +1,17 @@
 schema: dialog/v1
 # Opened by lands:trusts with land. lands:open_trust opens that player's permissions.
-title:
-  en: "Add a player"
-  fr: "Ajouter un joueur"
-  es: "Añadir un jugador"
-  pt: "Adicionar um jogador"
-  de: "Einen Spieler hinzufügen"
-  ru: "Добавить игрока"
-  pl: "Dodaj gracza"
+title: "{i18n:lands.trust_add.title}"
 inputs:
   - id: name
     type: text
-    label:
-      en: "Player name"
-      fr: "Nom du joueur"
-      es: "Nombre del jugador"
-      pt: "Nome do jogador"
-      de: "Spielername"
-      ru: "Имя игрока"
-      pl: "Nick gracza"
+    label: "{i18n:lands.common.player_name}"
     max_length: 16
 buttons:
   - id: add
-    label:
-      en: "<green>Edit their permissions"
-      fr: "<green>Éditer ses permissions"
-      es: "<green>Editar sus permisos"
-      pt: "<green>Editar as permissões dele"
-      de: "<green>Seine Berechtigungen bearbeiten"
-      ru: "<green>Изменить его права"
-      pl: "<green>Edytuj jego uprawnienia"
+    label: "{i18n:lands.trust_add.buttons.add.label}"
     actions:
       - lands:open_trust: { land: "{land}", player: "{name}" }
   - id: cancel
-    label:
-      en: "<gray>Cancel"
-      fr: "<gray>Annuler"
-      es: "<gray>Cancelar"
-      pt: "<gray>Cancelar"
-      de: "<gray>Abbrechen"
-      ru: "<gray>Отмена"
-      pl: "<gray>Anuluj"
+    label: "{i18n:lands.common.cancel}"
     actions:
       - open_previous_menu

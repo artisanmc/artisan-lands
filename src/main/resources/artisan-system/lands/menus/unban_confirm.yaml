@@ -2,14 +2,7 @@ schema: menu/v1
 # Opened with land, target (a UUID) and target_name.
 title:
   - kind: plain
-    value:
-      en: '<red>Unban confirmation'
-      fr: '<red>Confirmation de débannissement'
-      es: "<red>Confirmar desbaneo"
-      pt: "<red>Confirmar desbanimento"
-      de: "<red>Entbannen bestätigen"
-      ru: "<red>Подтверждение разбана"
-      pl: "<red>Potwierdzenie odbanowania"
+    value: "{i18n:lands.unban_confirm.title}"
 size: 27
 inputs:
   - name: land
@@ -23,14 +16,7 @@ elements:
   - id: confirm
     positions: "0-3,9-12,18-21"
     material: GREEN_STAINED_GLASS_PANE
-    title:
-      en: "<dark_green><bold>CONFIRM"
-      fr: "<dark_green><bold>CONFIRMER"
-      es: "<dark_green><bold>CONFIRMAR"
-      pt: "<dark_green><bold>CONFIRMAR"
-      de: "<dark_green><bold>BESTÄTIGEN"
-      ru: "<dark_green><bold>ПОДТВЕРДИТЬ"
-      pl: "<dark_green><bold>POTWIERDŹ"
+    title: "{i18n:lands.common.confirm}"
     click:
       left:
         - lands:unban: { land: "{land}", player: "{target}" }
@@ -38,25 +24,11 @@ elements:
   - id: question
     positions: "4,13,22"
     material: GRAY_STAINED_GLASS_PANE
-    title:
-      en: "<yellow>Do you really want to unban {target_name}?"
-      fr: "<yellow>Voulez-vous vraiment débannir {target_name} ?"
-      es: "<yellow>¿Seguro que quieres desbanear a {target_name}?"
-      pt: "<yellow>Quer mesmo desbanir {target_name}?"
-      de: "<yellow>Willst du {target_name} wirklich entbannen?"
-      ru: "<yellow>Точно разбанить {target_name}?"
-      pl: "<yellow>Na pewno odbanować {target_name}?"
+    title: "{i18n:lands.unban_confirm.question.title}"
   - id: cancel
     positions: "5-8,14-17,23-26"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red><bold>CANCEL"
-      fr: "<dark_red><bold>ANNULER"
-      es: "<dark_red><bold>CANCELAR"
-      pt: "<dark_red><bold>CANCELAR"
-      de: "<dark_red><bold>ABBRECHEN"
-      ru: "<dark_red><bold>ОТМЕНА"
-      pl: "<dark_red><bold>ANULUJ"
+    title: "{i18n:lands.common.cancel_dark_red}"
     click:
       left:
         - open_previous_menu

@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>links'
-      fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>liens'
-      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>vínculos"
-      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>vínculos"
-      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Verknüpfungen"
-      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>связи"
-      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>powiązania"
+    value: "{i18n:lands.links.title}"
 size: 36
 inputs:
   - name: land
@@ -36,30 +29,8 @@ elements:
     iterates: { source: globaltrust, alias: k }
     material: PLAYER_HEAD
     head: "hdb:2981"
-    title:
-      en: "<dark_green>Global permissions link"
-      fr: "<dark_green>Lien permissions globales"
-      es: "<dark_green>Vínculo de permisos globales"
-      pt: "<dark_green>Vínculo de permissões globais"
-      de: "<dark_green>Verknüpfung globaler Berechtigungen"
-      ru: "<dark_green>Связь общих прав"
-      pl: "<dark_green>Powiązanie uprawnień ogólnych"
-    lore:
-      en:
-        - "<green>The land's global permissions"
-        - "<green>become those of another land."
-        - ""
-        - "<white><bold>Currently: <red><bold>None"
-      fr:
-        - "<green>Permet de faire en sorte que les permissions globales"
-        - "<green>du territoire soient celles d'un autre territoire."
-        - ""
-        - "<white><bold>Actuellement : <red><bold>Aucun"
-      es: ["<green>Los permisos globales del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <red><bold>Ninguno"]
-      pt: ["<green>As permissões globais do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <red><bold>Nenhum"]
-      de: ["<green>Die globalen Berechtigungen des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <red><bold>Keine"]
-      ru: ["<green>Общие права участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <red><bold>Нет"]
-      pl: ["<green>Ogólne uprawnienia działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <red><bold>Brak"]
+    title: "{i18n:lands.links.globaltrust.title}"
+    lore: "{i18n:lands.links.globaltrust.lore}"
     click:
       left:
         - open_menu: { menu_id: link_select, context: { land: "{land}", type: "globaltrust" } }
@@ -68,30 +39,8 @@ elements:
           - expression: 'k.linked == "true"'
         material: PLAYER_HEAD
         head: "hdb:2981"
-        title:
-          en: "<dark_green>Global permissions link"
-          fr: "<dark_green>Lien permissions globales"
-          es: "<dark_green>Vínculo de permisos globales"
-          pt: "<dark_green>Vínculo de permissões globais"
-          de: "<dark_green>Verknüpfung globaler Berechtigungen"
-          ru: "<dark_green>Связь общих прав"
-          pl: "<dark_green>Powiązanie uprawnień ogólnych"
-        lore:
-          en:
-            - "<green>The land's global permissions"
-            - "<green>become those of another land."
-            - ""
-            - "<white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)"
-          fr:
-            - "<green>Permet de faire en sorte que les permissions globales"
-            - "<green>du territoire soient celles d'un autre territoire."
-            - ""
-            - "<white><bold>Actuellement : <green><bold>{k.with} <gray>(clic pour retirer)"
-          es: ["<green>Los permisos globales del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)"]
-          pt: ["<green>As permissões globais do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)"]
-          de: ["<green>Die globalen Berechtigungen des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <green><bold>{k.with} <gray>(klicken zum Entfernen)"]
-          ru: ["<green>Общие права участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)"]
-          pl: ["<green>Ogólne uprawnienia działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)"]
+        title: "{i18n:lands.links.globaltrust.title}"
+        lore: "{i18n:lands.links.globaltrust.states.0.lore}"
         click:
           left:
             - lands:unlink: { land: "{land}", type: "globaltrust" }
@@ -101,30 +50,8 @@ elements:
     iterates: { source: trusts, alias: k }
     material: PLAYER_HEAD
     head: "hdb:41548"
-    title:
-      en: "<dark_green>Player permissions link"
-      fr: "<dark_green>Lien permissions joueurs"
-      es: "<dark_green>Vínculo de permisos de jugadores"
-      pt: "<dark_green>Vínculo de permissões de jogadores"
-      de: "<dark_green>Verknüpfung der Spielerberechtigungen"
-      ru: "<dark_green>Связь прав игроков"
-      pl: "<dark_green>Powiązanie uprawnień graczy"
-    lore:
-      en:
-        - "<green>The land's player permissions"
-        - "<green>become those of another land."
-        - ""
-        - "<white><bold>Currently: <red><bold>None"
-      fr:
-        - "<green>Permet de faire en sorte que les permissions joueur"
-        - "<green>du territoire soient celles d'un autre territoire."
-        - ""
-        - "<white><bold>Actuellement : <red><bold>Aucun"
-      es: ["<green>Los permisos de jugadores del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <red><bold>Ninguno"]
-      pt: ["<green>As permissões de jogadores do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <red><bold>Nenhum"]
-      de: ["<green>Die Spielerberechtigungen des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <red><bold>Keine"]
-      ru: ["<green>Права игроков участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <red><bold>Нет"]
-      pl: ["<green>Uprawnienia graczy działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <red><bold>Brak"]
+    title: "{i18n:lands.links.trusts.title}"
+    lore: "{i18n:lands.links.trusts.lore}"
     click:
       left:
         - open_menu: { menu_id: link_select, context: { land: "{land}", type: "trusts" } }
@@ -133,30 +60,8 @@ elements:
           - expression: 'k.linked == "true"'
         material: PLAYER_HEAD
         head: "hdb:41548"
-        title:
-          en: "<dark_green>Player permissions link"
-          fr: "<dark_green>Lien permissions joueurs"
-          es: "<dark_green>Vínculo de permisos de jugadores"
-          pt: "<dark_green>Vínculo de permissões de jogadores"
-          de: "<dark_green>Verknüpfung der Spielerberechtigungen"
-          ru: "<dark_green>Связь прав игроков"
-          pl: "<dark_green>Powiązanie uprawnień graczy"
-        lore:
-          en:
-            - "<green>The land's player permissions"
-            - "<green>become those of another land."
-            - ""
-            - "<white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)"
-          fr:
-            - "<green>Permet de faire en sorte que les permissions joueur"
-            - "<green>du territoire soient celles d'un autre territoire."
-            - ""
-            - "<white><bold>Actuellement : <green><bold>{k.with} <gray>(clic pour retirer)"
-          es: ["<green>Los permisos de jugadores del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)"]
-          pt: ["<green>As permissões de jogadores do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)"]
-          de: ["<green>Die Spielerberechtigungen des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <green><bold>{k.with} <gray>(klicken zum Entfernen)"]
-          ru: ["<green>Права игроков участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)"]
-          pl: ["<green>Uprawnienia graczy działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)"]
+        title: "{i18n:lands.links.trusts.title}"
+        lore: "{i18n:lands.links.trusts.states.0.lore}"
         click:
           left:
             - lands:unlink: { land: "{land}", type: "trusts" }
@@ -166,30 +71,8 @@ elements:
     iterates: { source: bans, alias: k }
     material: PLAYER_HEAD
     head: "hdb:19778"
-    title:
-      en: "<dark_green>Bans link"
-      fr: "<dark_green>Lien bannissements"
-      es: "<dark_green>Vínculo de baneos"
-      pt: "<dark_green>Vínculo de banimentos"
-      de: "<dark_green>Verknüpfung der Bans"
-      ru: "<dark_green>Связь банов"
-      pl: "<dark_green>Powiązanie banów"
-    lore:
-      en:
-        - "<green>The land's bans"
-        - "<green>become those of another land."
-        - ""
-        - "<white><bold>Currently: <red><bold>None"
-      fr:
-        - "<green>Permet de faire en sorte que les bannissements"
-        - "<green>du territoire soient ceux d'un autre territoire."
-        - ""
-        - "<white><bold>Actuellement : <red><bold>Aucun"
-      es: ["<green>Los baneos del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <red><bold>Ninguno"]
-      pt: ["<green>Os banimentos do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <red><bold>Nenhum"]
-      de: ["<green>Die Bans des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <red><bold>Keine"]
-      ru: ["<green>Баны участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <red><bold>Нет"]
-      pl: ["<green>Bany działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <red><bold>Brak"]
+    title: "{i18n:lands.links.bans.title}"
+    lore: "{i18n:lands.links.bans.lore}"
     click:
       left:
         - open_menu: { menu_id: link_select, context: { land: "{land}", type: "bans" } }
@@ -198,30 +81,8 @@ elements:
           - expression: 'k.linked == "true"'
         material: PLAYER_HEAD
         head: "hdb:19778"
-        title:
-          en: "<dark_green>Bans link"
-          fr: "<dark_green>Lien bannissements"
-          es: "<dark_green>Vínculo de baneos"
-          pt: "<dark_green>Vínculo de banimentos"
-          de: "<dark_green>Verknüpfung der Bans"
-          ru: "<dark_green>Связь банов"
-          pl: "<dark_green>Powiązanie banów"
-        lore:
-          en:
-            - "<green>The land's bans"
-            - "<green>become those of another land."
-            - ""
-            - "<white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)"
-          fr:
-            - "<green>Permet de faire en sorte que les bannissements"
-            - "<green>du territoire soient ceux d'un autre territoire."
-            - ""
-            - "<white><bold>Actuellement : <green><bold>{k.with} <gray>(clic pour retirer)"
-          es: ["<green>Los baneos del terreno", "<green>pasan a ser los de otro terreno.", "", "<white><bold>Ahora: <green><bold>{k.with} <gray>(clic para quitar)"]
-          pt: ["<green>Os banimentos do terreno", "<green>passam a ser as de outro terreno.", "", "<white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)"]
-          de: ["<green>Die Bans des Grundstücks", "<green>werden die eines anderen Grundstücks.", "", "<white><bold>Derzeit: <green><bold>{k.with} <gray>(klicken zum Entfernen)"]
-          ru: ["<green>Баны участка", "<green>становятся правами другого участка.", "", "<white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)"]
-          pl: ["<green>Bany działki", "<green>stają się uprawnieniami innej działki.", "", "<white><bold>Obecnie: <green><bold>{k.with} <gray>(kliknij, aby usunąć)"]
+        title: "{i18n:lands.links.bans.title}"
+        lore: "{i18n:lands.links.bans.states.0.lore}"
         click:
           left:
             - lands:unlink: { land: "{land}", type: "bans" }
@@ -229,24 +90,8 @@ elements:
   - id: back
     positions: "31"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red>Back"
-      fr: "<dark_red>Retour"
-      es: "<dark_red>Volver"
-      pt: "<dark_red>Voltar"
-      de: "<dark_red>Zurück"
-      ru: "<dark_red>Назад"
-      pl: "<dark_red>Wróć"
-    lore:
-      en:
-        - "<red>Go back to the previous menu"
-      fr:
-        - "<red>Retourner au menu précédent"
-      es: ["<red>Volver al menú anterior"]
-      pt: ["<red>Voltar ao menu anterior"]
-      de: ["<red>Zum vorherigen Menü zurück"]
-      ru: ["<red>Вернуться в предыдущее меню"]
-      pl: ["<red>Wróć do poprzedniego menu"]
+    title: "{i18n:lands.common.back}"
+    lore: "{i18n:lands.common.back_lore}"
     click:
       left:
         - open_previous_menu

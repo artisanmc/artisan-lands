@@ -1,14 +1,7 @@
 schema: menu/v1
 title:
   - kind: plain
-    value:
-      en: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>settings'
-      fr: '<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>paramètres'
-      es: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>ajustes"
-      pt: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>configurações"
-      de: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>Einstellungen"
-      ru: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>настройки"
-      pl: "<dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>ustawienia"
+    value: "{i18n:lands.settings.title}"
 size: 36
 inputs:
   - name: land
@@ -31,16 +24,7 @@ elements:
     iterates: { source: flags, alias: f }
     material: "{f.icon}"
     title: "<dark_red>{f.name}"
-    lore:
-      en:
-        - "<aqua>[Click] <white>enable"
-      fr:
-        - "<aqua>[Clic] <white>activer"
-      es: ["<aqua>[Clic] <white>activar"]
-      pt: ["<aqua>[Clique] <white>ativar"]
-      de: ["<aqua>[Klick] <white>aktivieren"]
-      ru: ["<aqua>[Клик] <white>включить"]
-      pl: ["<aqua>[Klik] <white>włącz"]
+    lore: "{i18n:lands.settings.flags.lore}"
     click:
       left:
         - lands:toggle_flag: { land: "{land}", flag: "{f.key}" }
@@ -50,16 +34,7 @@ elements:
           - expression: 'f.enabled == "true"'
         material: "{f.icon}"
         title: "<dark_green>{f.name}"
-        lore:
-          en:
-            - "<aqua>[Click] <white>disable"
-          fr:
-            - "<aqua>[Clic] <white>désactiver"
-          es: ["<aqua>[Clic] <white>desactivar"]
-          pt: ["<aqua>[Clique] <white>desativar"]
-          de: ["<aqua>[Klick] <white>deaktivieren"]
-          ru: ["<aqua>[Клик] <white>выключить"]
-          pl: ["<aqua>[Klik] <white>wyłącz"]
+        lore: "{i18n:lands.settings.flags.states.0.lore}"
         click:
           left:
             - lands:toggle_flag: { land: "{land}", flag: "{f.key}" }
@@ -69,24 +44,8 @@ elements:
     iterates: { source: info, alias: l }
     material: PLAYER_HEAD
     head: "hdb:175"
-    title:
-      en: "<dark_green>Links"
-      fr: "<dark_green>Liens"
-      es: "<dark_green>Vínculos"
-      pt: "<dark_green>Vínculos"
-      de: "<dark_green>Verknüpfungen"
-      ru: "<dark_green>Связи"
-      pl: "<dark_green>Powiązania"
-    lore:
-      en:
-        - "<green>Share permissions or bans with your other lands."
-      fr:
-        - "<green>Permet de définir des liens avec vos autres territoires."
-      es: ["<green>Compartir permisos o baneos con tus otros terrenos."]
-      pt: ["<green>Compartilhar permissões ou banimentos com seus outros terrenos."]
-      de: ["<green>Berechtigungen oder Bans mit deinen anderen Grundstücken teilen."]
-      ru: ["<green>Делиться правами или банами с другими вашими участками."]
-      pl: ["<green>Dziel uprawnienia lub bany z innymi swoimi działkami."]
+    title: "{i18n:lands.settings.links.title}"
+    lore: "{i18n:lands.settings.links.lore}"
     click:
       left:
         - open_menu: { menu_id: links, context: { land: "{land}" } }
@@ -95,14 +54,7 @@ elements:
     if:
       - not: { pagination_at_first: flags }
     material: GREEN_STAINED_GLASS_PANE
-    title:
-      en: "<green>Previous"
-      fr: "<green>Précédent"
-      es: "<green>Anterior"
-      pt: "<green>Anterior"
-      de: "<green>Zurück"
-      ru: "<green>Назад"
-      pl: "<green>Poprzednia"
+    title: "{i18n:lands.common.previous}"
     click:
       left:
         - pagination_prev: flags
@@ -111,38 +63,15 @@ elements:
     if:
       - not: { pagination_at_last: flags }
     material: GREEN_STAINED_GLASS_PANE
-    title:
-      en: "<green>Next"
-      fr: "<green>Suivant"
-      es: "<green>Siguiente"
-      pt: "<green>Próximo"
-      de: "<green>Weiter"
-      ru: "<green>Далее"
-      pl: "<green>Następna"
+    title: "{i18n:lands.common.next}"
     click:
       left:
         - pagination_next: flags
   - id: back
     positions: "31"
     material: RED_STAINED_GLASS_PANE
-    title:
-      en: "<dark_red>Back"
-      fr: "<dark_red>Retour"
-      es: "<dark_red>Volver"
-      pt: "<dark_red>Voltar"
-      de: "<dark_red>Zurück"
-      ru: "<dark_red>Назад"
-      pl: "<dark_red>Wróć"
-    lore:
-      en:
-        - "<red>Go back to the previous menu"
-      fr:
-        - "<red>Retourner au menu précédent"
-      es: ["<red>Volver al menú anterior"]
-      pt: ["<red>Voltar ao menu anterior"]
-      de: ["<red>Zum vorherigen Menü zurück"]
-      ru: ["<red>Вернуться в предыдущее меню"]
-      pl: ["<red>Wróć do poprzedniego menu"]
+    title: "{i18n:lands.common.back}"
+    lore: "{i18n:lands.common.back_lore}"
     click:
       left:
         - open_previous_menu
@@ -150,24 +79,8 @@ elements:
     positions: "35"
     iterates: { source: info, alias: l }
     material: NAME_TAG
-    title:
-      en: "<dark_green>Rename"
-      fr: "<dark_green>Renommer"
-      es: "<dark_green>Renombrar"
-      pt: "<dark_green>Renomear"
-      de: "<dark_green>Umbenennen"
-      ru: "<dark_green>Переименовать"
-      pl: "<dark_green>Zmień nazwę"
-    lore:
-      en:
-        - "<green>Rename the land."
-      fr:
-        - "<green>Permet de renommer le territoire."
-      es: ["<green>Renombrar el terreno."]
-      pt: ["<green>Renomear o terreno."]
-      de: ["<green>Das Grundstück umbenennen."]
-      ru: ["<green>Переименовать участок."]
-      pl: ["<green>Zmień nazwę działki."]
+    title: "{i18n:lands.settings.rename.title}"
+    lore: "{i18n:lands.settings.rename.lore}"
     click:
       left:
         - open_dialog: { dialog_id: rename, context: { land: "{land}", current: "{l.name}" } }
