@@ -289,3 +289,251 @@ flags:
   silent_mobs: "Мобы участка беззвучны"
   liquid_spread: "Жидкости снаружи привата затекают внутрь"
   shop_money_to_guild_bank: "Деньги магазинов идут в банк гильдии"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>Забанить
+    title: Забанить игрока
+  bans:
+    add:
+      lore: <green>Забанить игрока на этом участке.
+    bans:
+      lore: <green>Нажмите, чтобы разбанить.
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>баны
+  chunks:
+    chunks:
+      lore: |-
+        <white>Сервер: <green><bold>{c.server}
+        <white>Мир: <green><bold>{c.world}
+        <white>Координаты чанка: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>Координаты блока: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>Нажмите, чтобы убрать.
+      title: <dark_green><bold>Чанк
+  claims:
+    here:
+      lore: |-
+        <green>ЛКМ: добавить чанк, в котором вы стоите.
+        <red>ПКМ: убрать чанк, в котором вы стоите.
+        <yellow>Также: /land claim|unclaim [land]
+      title: <dark_green>Чанк
+    land:
+      lore: "<white>Чанки: {l.chunks}"
+    list:
+      lore: <green>Чанки участка на этом сервере.
+      title: <dark_green>Список чанков
+    map:
+      lore: <green>Занять или освободить через карту чанков.
+      title: <dark_green>Карта
+    selection:
+      lore: <green>Занять или освободить область, выбранную в чате.
+      title: <dark_green>Выделение
+  common:
+    add: <dark_green>Добавить
+    back: <dark_red>Назад
+    back_lore: <red>Вернуться в предыдущее меню
+    cancel: <gray>Отмена
+    cancel_dark_red: <dark_red><bold>ОТМЕНА
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>чанки
+    confirm: <dark_green><bold>ПОДТВЕРДИТЬ
+    next: <green>Далее
+    player_name: Имя игрока
+    previous: <green>Назад
+  create:
+    buttons:
+      create:
+        label: <green>Создать
+    inputs:
+      name:
+        label: Название (не более 16 символов, без пробелов)
+    title: Создать участок
+  delete_confirm:
+    question:
+      lore: <red>Его чанки, права и баны будут потеряны.
+      title: <yellow>Удалить участок {info[0].name}?
+    title: <red>Подтверждение удаления
+  link_select:
+    back:
+      title: <dark_red>Отмена
+    candidates:
+      lore: <green>Нажмите, чтобы связать с этим участком.
+    title: "<dark_green>Выберите участок:"
+  links:
+    bans:
+      lore: |-
+        <green>Баны участка
+        <green>становятся правами другого участка.
+
+        <white><bold>Сейчас: <red><bold>Нет
+      states:
+        "0":
+          lore: |-
+            <green>Баны участка
+            <green>становятся правами другого участка.
+
+            <white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)
+      title: <dark_green>Связь банов
+    globaltrust:
+      lore: |-
+        <green>Общие права участка
+        <green>становятся правами другого участка.
+
+        <white><bold>Сейчас: <red><bold>Нет
+      states:
+        "0":
+          lore: |-
+            <green>Общие права участка
+            <green>становятся правами другого участка.
+
+            <white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)
+      title: <dark_green>Связь общих прав
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>связи
+    trusts:
+      lore: |-
+        <green>Права игроков участка
+        <green>становятся правами другого участка.
+
+        <white><bold>Сейчас: <red><bold>Нет
+      states:
+        "0":
+          lore: |-
+            <green>Права игроков участка
+            <green>становятся правами другого участка.
+
+            <white><bold>Сейчас: <green><bold>{k.with} <gray>(нажмите, чтобы убрать)
+      title: <dark_green>Связь прав игроков
+  main:
+    back:
+      title: <dark_red>Закрыть
+    create:
+      lore: <green>Создать новый участок.
+      title: <dark_green>Создать
+    lands:
+      lore: |-
+        <green>ЛКМ, чтобы управлять этим участком.
+        <red>ПКМ, чтобы удалить его.
+
+        <white>Чанки: {l.chunks}
+        <white>Доверенные игроки: {l.trusts}
+        <white>Баны: {l.bans}
+    limits:
+      lore: "<white><bold>Использовано чанков: <green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>Использовано чанков: <green>{m.used}/{m.max}
+            <gray>Чтобы купить чанки гильдии,
+            <gray>используйте /guildclaims
+      title: <dark_green>Информация
+    title: '<dark_green><bold>{scope == "sublands" ? "Подучастки " + parent_info[0].name : (scope == "guild" ? "Участки гильдии:" : (scope == "system" ? "Системные участки:" : "Ваши участки:"))}'
+  manage:
+    back:
+      lore: <red>Вернуться в предыдущее меню
+    bans:
+      lore: <green>Управлять забаненными игроками.
+      title: <dark_green>Баны
+    claims:
+      lore: <green>Управлять чанками этого участка.
+      states:
+        "0":
+          lore: |-
+            <gray>Сервер: {l.area_server}
+            <gray>Мир: x: {l.area_world}
+            <gray>Позиция 1: {l.area_pos1}
+            <gray>Позиция 2: {l.area_pos2}
+            <green>Нажмите, чтобы задать область заново.
+          title: "<dark_green>Защищённая область:"
+        "1":
+          lore: |-
+            <red>Задана на сервере {l.area_server}
+            <green>Нажмите, чтобы задать область здесь.
+        "2":
+          lore: |-
+            <red>Не задана
+            <green>Нажмите, чтобы задать область.
+      title: <dark_green>Защищённые чанки
+    land:
+      lore: |-
+        <white>Чанки: {l.chunks}
+        <white>Доверенные игроки: {l.trusts}
+        <white>Баны: {l.bans}
+    settings:
+      lore: <green>Изменить настройки участка.
+      title: <dark_green>Настройки
+    sublands:
+      lore: |-
+        <green>Управлять подучастками.
+        <gray>Кубоидные участки внутри чанков,
+        <gray>которые защищает этот участок.
+      title: <dark_green>Подучастки
+    trusts:
+      lore: <green>Управлять тем, кто что может делать на участке.
+      title: <dark_green>Права
+  rename:
+    body:
+      "0":
+        text: "<gray>Текущее название: <white>{current}"
+    buttons:
+      rename:
+        label: <green>Переименовать
+    inputs:
+      name:
+        label: Новое название (не более 16 символов, без пробелов)
+    title: Переименовать участок
+  settings:
+    flags:
+      lore: <aqua>[Клик] <white>включить
+      states:
+        "0":
+          lore: <aqua>[Клик] <white>выключить
+    links:
+      lore: <green>Делиться правами или банами с другими вашими участками.
+      title: <dark_green>Связи
+    rename:
+      lore: <green>Переименовать участок.
+      title: <dark_green>Переименовать
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>настройки
+  trust_add:
+    buttons:
+      add:
+        label: <green>Изменить его права
+    title: Добавить игрока
+  trust_edit:
+    permissions:
+      lore: <aqua>[Клик] <white>выдать
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[Клик] <white>посмотреть права
+        "1":
+          lore: <aqua>[Клик] <white>отозвать
+    title: '<dark_green>{who[0].kind == "global" ? "Общие права" : (who[0].kind == "guild" ? "Права гильдии" : "Права " + who[0].name)}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>Общие права
+        "1":
+          title: <dark_green><bold>Права гильдии
+  trusts:
+    add:
+      lore: <green>Добавьте игрока, чтобы изменить его права.
+    global:
+      lore: |-
+        <green>Права, выданные
+        <green>всем.
+      title: <dark_green>Общие права
+    guild:
+      lore: |-
+        <green>Права участников
+        <green>вашей гильдии.
+      title: <dark_green>Права гильдии
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>права
+    trusts:
+      lore: |-
+        <green>ЛКМ — изменить
+        <red>ПКМ — убрать
+  unban_confirm:
+    question:
+      title: <yellow>Точно разбанить {target_name}?
+    title: <red>Подтверждение разбана

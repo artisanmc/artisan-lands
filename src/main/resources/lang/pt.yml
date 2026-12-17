@@ -289,3 +289,251 @@ flags:
   silent_mobs: "As criaturas do terreno ficam silenciosas"
   liquid_spread: "Líquidos de fora do terreno entram"
   shop_money_to_guild_bank: "O dinheiro das lojas vai para o banco da guilda"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>Banir
+    title: Banir um jogador
+  bans:
+    add:
+      lore: <green>Banir um jogador deste terreno.
+    bans:
+      lore: <green>Clique para desbanir.
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>banimentos
+  chunks:
+    chunks:
+      lore: |-
+        <white>Servidor: <green><bold>{c.server}
+        <white>Mundo: <green><bold>{c.world}
+        <white>Coordenadas do chunk: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>Coordenadas de bloco: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>Clique para remover.
+      title: <dark_green><bold>Chunk
+  claims:
+    here:
+      lore: |-
+        <green>Clique esquerdo: adicionar o chunk onde você está.
+        <red>Clique direito: remover o chunk onde você está.
+        <yellow>Também: /land claim|unclaim [land]
+      title: <dark_green>Chunk
+    land:
+      lore: "<white>Chunks: {l.chunks}"
+    list:
+      lore: <green>Os chunks do terreno neste servidor.
+      title: <dark_green>Lista de chunks
+    map:
+      lore: <green>Proteger ou liberar pelo mapa de chunks.
+      title: <dark_green>Mapa
+    selection:
+      lore: <green>Proteger ou liberar uma área selecionada no chat.
+      title: <dark_green>Seleção
+  common:
+    add: <dark_green>Adicionar
+    back: <dark_red>Voltar
+    back_lore: <red>Voltar ao menu anterior
+    cancel: <gray>Cancelar
+    cancel_dark_red: <dark_red><bold>CANCELAR
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks
+    confirm: <dark_green><bold>CONFIRMAR
+    next: <green>Próximo
+    player_name: Nome do jogador
+    previous: <green>Anterior
+  create:
+    buttons:
+      create:
+        label: <green>Criar
+    inputs:
+      name:
+        label: Nome (no máximo 16 caracteres, sem espaços)
+    title: Criar um terreno
+  delete_confirm:
+    question:
+      lore: <red>Seus chunks, permissões e banimentos serão perdidos.
+      title: <yellow>Excluir o terreno {info[0].name}?
+    title: <red>Confirmar exclusão
+  link_select:
+    back:
+      title: <dark_red>Cancelar
+    candidates:
+      lore: <green>Clique para vincular a este terreno.
+    title: "<dark_green>Escolha um terreno:"
+  links:
+    bans:
+      lore: |-
+        <green>Os banimentos do terreno
+        <green>passam a ser as de outro terreno.
+
+        <white><bold>Atualmente: <red><bold>Nenhum
+      states:
+        "0":
+          lore: |-
+            <green>Os banimentos do terreno
+            <green>passam a ser as de outro terreno.
+
+            <white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)
+      title: <dark_green>Vínculo de banimentos
+    globaltrust:
+      lore: |-
+        <green>As permissões globais do terreno
+        <green>passam a ser as de outro terreno.
+
+        <white><bold>Atualmente: <red><bold>Nenhum
+      states:
+        "0":
+          lore: |-
+            <green>As permissões globais do terreno
+            <green>passam a ser as de outro terreno.
+
+            <white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)
+      title: <dark_green>Vínculo de permissões globais
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>vínculos
+    trusts:
+      lore: |-
+        <green>As permissões de jogadores do terreno
+        <green>passam a ser as de outro terreno.
+
+        <white><bold>Atualmente: <red><bold>Nenhum
+      states:
+        "0":
+          lore: |-
+            <green>As permissões de jogadores do terreno
+            <green>passam a ser as de outro terreno.
+
+            <white><bold>Atualmente: <green><bold>{k.with} <gray>(clique para remover)
+      title: <dark_green>Vínculo de permissões de jogadores
+  main:
+    back:
+      title: <dark_red>Fechar
+    create:
+      lore: <green>Criar um novo terreno.
+      title: <dark_green>Criar
+    lands:
+      lore: |-
+        <green>Clique esquerdo para gerenciar este terreno.
+        <red>Clique direito para excluí-lo.
+
+        <white>Chunks: {l.chunks}
+        <white>Jogadores confiáveis: {l.trusts}
+        <white>Banimentos: {l.bans}
+    limits:
+      lore: "<white><bold>Chunks usados: <green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>Chunks usados: <green>{m.used}/{m.max}
+            <gray>Para comprar chunks de guilda,
+            <gray>use /guildclaims
+      title: <dark_green>Informações
+    title: '<dark_green><bold>{scope == "sublands" ? "Subterrenos de " + parent_info[0].name : (scope == "guild" ? "Terrenos da guilda:" : (scope == "system" ? "Terrenos do sistema:" : "Seus terrenos:"))}'
+  manage:
+    back:
+      lore: <red>Voltar ao menu anterior
+    bans:
+      lore: <green>Gerenciar os jogadores banidos.
+      title: <dark_green>Banimentos
+    claims:
+      lore: <green>Gerenciar os chunks que este terreno inclui.
+      states:
+        "0":
+          lore: |-
+            <gray>Servidor: {l.area_server}
+            <gray>Mundo: x: {l.area_world}
+            <gray>Posição 1: {l.area_pos1}
+            <gray>Posição 2: {l.area_pos2}
+            <green>Clique para definir a área de novo.
+          title: "<dark_green>Área protegida:"
+        "1":
+          lore: |-
+            <red>Definida no servidor {l.area_server}
+            <green>Clique para definir a área aqui.
+        "2":
+          lore: |-
+            <red>Não definida
+            <green>Clique para definir a área.
+      title: <dark_green>Chunks protegidos
+    land:
+      lore: |-
+        <white>Chunks: {l.chunks}
+        <white>Jogadores confiáveis: {l.trusts}
+        <white>Banimentos: {l.bans}
+    settings:
+      lore: <green>Alterar as configurações do terreno.
+      title: <dark_green>Configurações
+    sublands:
+      lore: |-
+        <green>Gerenciar os subterrenos.
+        <gray>Terrenos cúbicos dentro dos chunks
+        <gray>que este terreno protege.
+      title: <dark_green>Subterrenos
+    trusts:
+      lore: <green>Gerenciar quem pode fazer o quê no terreno.
+      title: <dark_green>Permissões
+  rename:
+    body:
+      "0":
+        text: "<gray>Nome atual: <white>{current}"
+    buttons:
+      rename:
+        label: <green>Renomear
+    inputs:
+      name:
+        label: Novo nome (no máximo 16 caracteres, sem espaços)
+    title: Renomear o terreno
+  settings:
+    flags:
+      lore: <aqua>[Clique] <white>ativar
+      states:
+        "0":
+          lore: <aqua>[Clique] <white>desativar
+    links:
+      lore: <green>Compartilhar permissões ou banimentos com seus outros terrenos.
+      title: <dark_green>Vínculos
+    rename:
+      lore: <green>Renomear o terreno.
+      title: <dark_green>Renomear
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>configurações
+  trust_add:
+    buttons:
+      add:
+        label: <green>Editar as permissões dele
+    title: Adicionar um jogador
+  trust_edit:
+    permissions:
+      lore: <aqua>[Clique] <white>conceder
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[Clique] <white>ver as permissões
+        "1":
+          lore: <aqua>[Clique] <white>revogar
+    title: '<dark_green>{who[0].kind == "global" ? "Permissões globais" : (who[0].kind == "guild" ? "Permissões da guilda" : "Permissões de " + who[0].name)}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>Permissões globais
+        "1":
+          title: <dark_green><bold>Permissões da guilda
+  trusts:
+    add:
+      lore: <green>Adicione um jogador para editar as permissões dele.
+    global:
+      lore: |-
+        <green>Permissões dadas
+        <green>a todo mundo.
+      title: <dark_green>Permissões globais
+    guild:
+      lore: |-
+        <green>Permissões dos membros
+        <green>da sua guilda.
+      title: <dark_green>Permissões da guilda
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permissões
+    trusts:
+      lore: |-
+        <green>Clique esquerdo para editar
+        <red>Clique direito para remover
+  unban_confirm:
+    question:
+      title: <yellow>Quer mesmo desbanir {target_name}?
+    title: <red>Confirmar desbanimento

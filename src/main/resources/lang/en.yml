@@ -289,3 +289,251 @@ flags:
   silent_mobs: "The land's mobs are silent"
   liquid_spread: "Liquids from outside the claim flow in"
   shop_money_to_guild_bank: "Shop money goes to the guild bank"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>Ban
+    title: Ban a player
+  bans:
+    add:
+      lore: <green>Ban a player from this land.
+    bans:
+      lore: <green>Click to unban.
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>bans
+  chunks:
+    chunks:
+      lore: |-
+        <white>Server: <green><bold>{c.server}
+        <white>World: <green><bold>{c.world}
+        <white>Chunk coordinates: X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>Block coordinates: X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>Click to remove.
+      title: <dark_green><bold>Chunk
+  claims:
+    here:
+      lore: |-
+        <green>Left click: add the chunk you stand in.
+        <red>Right click: remove the chunk you stand in.
+        <yellow>Also: /land claim|unclaim [land]
+      title: <dark_green>Chunk
+    land:
+      lore: "<white>Chunks: {l.chunks}"
+    list:
+      lore: <green>The land's chunks on this server.
+      title: <dark_green>List of chunks
+    map:
+      lore: <green>(Un)claim from the chunk map.
+      title: <dark_green>Map
+    selection:
+      lore: <green>(Un)claim an area selected in the chat.
+      title: <dark_green>Selection
+  common:
+    add: <dark_green>Add
+    back: <dark_red>Back
+    back_lore: <red>Go back to the previous menu
+    cancel: <gray>Cancel
+    cancel_dark_red: <dark_red><bold>CANCEL
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>chunks
+    confirm: <dark_green><bold>CONFIRM
+    next: <green>Next
+    player_name: Player name
+    previous: <green>Previous
+  create:
+    buttons:
+      create:
+        label: <green>Create
+    inputs:
+      name:
+        label: Name (16 characters at most, no spaces)
+    title: Create a land
+  delete_confirm:
+    question:
+      lore: <red>Its chunks, permissions and bans are lost.
+      title: <yellow>Delete the land {info[0].name}?
+    title: <red>Deletion confirmation
+  link_select:
+    back:
+      title: <dark_red>Cancel
+    candidates:
+      lore: <green>Click to link with this land.
+    title: "<dark_green>Select a land:"
+  links:
+    bans:
+      lore: |-
+        <green>The land's bans
+        <green>become those of another land.
+
+        <white><bold>Currently: <red><bold>None
+      states:
+        "0":
+          lore: |-
+            <green>The land's bans
+            <green>become those of another land.
+
+            <white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)
+      title: <dark_green>Bans link
+    globaltrust:
+      lore: |-
+        <green>The land's global permissions
+        <green>become those of another land.
+
+        <white><bold>Currently: <red><bold>None
+      states:
+        "0":
+          lore: |-
+            <green>The land's global permissions
+            <green>become those of another land.
+
+            <white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)
+      title: <dark_green>Global permissions link
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>links
+    trusts:
+      lore: |-
+        <green>The land's player permissions
+        <green>become those of another land.
+
+        <white><bold>Currently: <red><bold>None
+      states:
+        "0":
+          lore: |-
+            <green>The land's player permissions
+            <green>become those of another land.
+
+            <white><bold>Currently: <green><bold>{k.with} <gray>(click to remove)
+      title: <dark_green>Player permissions link
+  main:
+    back:
+      title: <dark_red>Close
+    create:
+      lore: <green>Create a new land.
+      title: <dark_green>Create
+    lands:
+      lore: |-
+        <green>Left click to manage this land.
+        <red>Right click to delete it.
+
+        <white>Chunks: {l.chunks}
+        <white>Trusted players: {l.trusts}
+        <white>Bans: {l.bans}
+    limits:
+      lore: "<white><bold>Chunks used: <green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>Chunks used: <green>{m.used}/{m.max}
+            <gray>To buy guild claims,
+            <gray>use /guildclaims
+      title: <dark_green>Information
+    title: '<dark_green><bold>{scope == "sublands" ? "Sub-lands of " + parent_info[0].name : (scope == "guild" ? "Guild lands:" : (scope == "system" ? "System lands:" : "Your lands:"))}'
+  manage:
+    back:
+      lore: <red>Go back to the previous menu
+    bans:
+      lore: <green>Manage the banned players.
+      title: <dark_green>Bans
+    claims:
+      lore: <green>Manage the chunks this land includes.
+      states:
+        "0":
+          lore: |-
+            <gray>Server: {l.area_server}
+            <gray>World: x: {l.area_world}
+            <gray>Position 1: {l.area_pos1}
+            <gray>Position 2: {l.area_pos2}
+            <green>Click to define the area again.
+          title: "<dark_green>Protected area:"
+        "1":
+          lore: |-
+            <red>Defined on the server {l.area_server}
+            <green>Click to define the area here.
+        "2":
+          lore: |-
+            <red>Not defined
+            <green>Click to define the area.
+      title: <dark_green>Protected chunks
+    land:
+      lore: |-
+        <white>Chunks: {l.chunks}
+        <white>Trusted players: {l.trusts}
+        <white>Bans: {l.bans}
+    settings:
+      lore: <green>Change the land's settings.
+      title: <dark_green>Settings
+    sublands:
+      lore: |-
+        <green>Manage the sub-lands.
+        <gray>Cuboid lands inside the chunks
+        <gray>this land protects.
+      title: <dark_green>Sub-lands
+    trusts:
+      lore: <green>Manage who may do what in the land.
+      title: <dark_green>Permissions
+  rename:
+    body:
+      "0":
+        text: "<gray>Current name: <white>{current}"
+    buttons:
+      rename:
+        label: <green>Rename
+    inputs:
+      name:
+        label: New name (16 characters at most, no spaces)
+    title: Rename the land
+  settings:
+    flags:
+      lore: <aqua>[Click] <white>enable
+      states:
+        "0":
+          lore: <aqua>[Click] <white>disable
+    links:
+      lore: <green>Share permissions or bans with your other lands.
+      title: <dark_green>Links
+    rename:
+      lore: <green>Rename the land.
+      title: <dark_green>Rename
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>settings
+  trust_add:
+    buttons:
+      add:
+        label: <green>Edit their permissions
+    title: Add a player
+  trust_edit:
+    permissions:
+      lore: <aqua>[Click] <white>grant
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[Click] <white>see the permissions
+        "1":
+          lore: <aqua>[Click] <white>revoke
+    title: '<dark_green>{who[0].kind == "global" ? "Global permissions" : (who[0].kind == "guild" ? "Guild permissions" : "Permissions of " + who[0].name)}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>Global permissions
+        "1":
+          title: <dark_green><bold>Guild permissions
+  trusts:
+    add:
+      lore: <green>Add a player to edit their permissions.
+    global:
+      lore: |-
+        <green>Permissions given
+        <green>to everyone.
+      title: <dark_green>Global permissions
+    guild:
+      lore: |-
+        <green>Permissions of the members
+        <green>of your guild.
+      title: <dark_green>Guild permissions
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>permissions
+    trusts:
+      lore: |-
+        <green>Left click to edit
+        <red>Right click to remove
+  unban_confirm:
+    question:
+      title: <yellow>Do you really want to unban {target_name}?
+    title: <red>Unban confirmation

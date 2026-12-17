@@ -44,7 +44,7 @@ dependencies { compileOnly("net.artisanmc:artisan-lands:2.0.0") }
 |---|---|
 | Tables | `artisan_lands_*` dans la base d'Artisan, versionnées (`storage/LandSchema`) |
 | Copie des données de MSLands | `storage/LegacyImport`, une fois, au premier démarrage |
-| Messages | `plugins/Artisan/modules/lands/lang/{fr,en}.yml` (modèle : `src/main/resources/lang/`) |
+| Messages, textes des menus et dialogues (`lands.*`) | `plugins/Artisan/modules/lands/lang/<code>.yml` (modèle : `src/main/resources/lang/`) |
 | Menus et dialogs | `plugins/Artisan/modules/lands/menus/`, `dialogs/`, éditables dans l'éditeur Artisan (modèle : `src/main/resources/artisan-system/lands/`) |
 | Data sources et actions des menus | `menu/LandMenuData`, `menu/LandMenuActions`, déclarées dans `menu/LandsModule` |
 | Synchro réseau | `sync/LandSync` : après chaque écriture, les autres serveurs relisent le territoire (canaux Artisan `lands:land`, `lands:worlds`). Les tronçons restent propres à chaque serveur |
