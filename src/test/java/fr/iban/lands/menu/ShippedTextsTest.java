@@ -22,7 +22,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /** The texts of the menus and dialogs the module ships, kept in its lang files under {@code lands.}. */
 class ShippedTextsTest {
 
-    private static final List<String> LANGUAGES = List.of("en", "fr", "es", "pt", "de", "ru", "pl");
+    private static final List<String> LANGUAGES = List.of("en", "fr", "es", "pt", "de", "ru", "pl", "zh");
     private static final Pattern KEY = Pattern.compile("\\{i18n:([^}\"]+)}");
 
     @Test
