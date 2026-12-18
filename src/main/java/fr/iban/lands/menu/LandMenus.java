@@ -96,7 +96,7 @@ public final class LandMenus {
         if (!player.isOnline()) return;
         if (!api.getMenus().open(player, ref, args)) {
             plugin.getMessages().send(player, "menu.unavailable");
-            plugin.getLogger().warning("Menu " + ref + " not found: is plugins/Artisan/modules/" + LandsModule.FOLDER
+            plugin.getLogger().warning("Menu " + ref + " not found: is plugins/Artisan/modules/installed/" + LandsModule.FOLDER
                     + " loaded? (/artisan reload)");
         }
     }
