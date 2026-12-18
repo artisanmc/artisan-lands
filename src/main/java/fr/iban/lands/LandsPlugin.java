@@ -293,7 +293,7 @@ public final class LandsPlugin extends JavaPlugin {
     }
 
     /**
-     * The messages, in plugins/Artisan/modules/lands/lang/ beside the menus (edited in the editor),
+     * The messages, in plugins/Artisan/modules/installed/lands/lang/ beside the menus (edited in the editor),
      * else in this plugin's folder when Artisan gives no module folder.
      */
     private MessageBundle registerMessages(ArtisanAPI api) {
@@ -303,7 +303,7 @@ public final class LandsPlugin extends JavaPlugin {
         try {
             folder = api.getProjectRoots().moduleFolder(LandsModule.FOLDER, LandsModule.ID, null);
         } catch (RuntimeException e) {
-            getLogger().log(Level.WARNING, "No folder plugins/Artisan/modules/" + LandsModule.FOLDER
+            getLogger().log(Level.WARNING, "No folder plugins/Artisan/modules/installed/" + LandsModule.FOLDER
                     + ": the messages stay in plugins/" + getName() + "/lang/", e);
         }
         return api.getTranslations().register(folder != null ? files.inFolder(folder) : files);

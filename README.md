@@ -44,12 +44,12 @@ dependencies { compileOnly("net.artisanmc:artisan-lands:2.0.0") }
 |---|---|
 | Tables | `artisan_lands_*` dans la base d'Artisan, versionnées (`storage/LandSchema`) |
 | Copie des données de MSLands | `storage/LegacyImport`, une fois, au premier démarrage |
-| Messages, textes des menus et dialogues (`lands.*`) | `plugins/Artisan/modules/lands/lang/<code>.yml` (modèle : `src/main/resources/lang/`) |
-| Menus et dialogs | `plugins/Artisan/modules/lands/menus/`, `dialogs/`, éditables dans l'éditeur Artisan (modèle : `src/main/resources/artisan-system/lands/`) |
+| Messages, textes des menus et dialogues (`lands.*`) | `plugins/Artisan/modules/installed/lands/lang/<code>.yml` (modèle : `src/main/resources/lang/`) |
+| Menus et dialogs | `plugins/Artisan/modules/installed/lands/menus/`, `dialogs/`, éditables dans l'éditeur Artisan (modèle : `src/main/resources/artisan-system/lands/`) |
 | Data sources et actions des menus | `menu/LandMenuData`, `menu/LandMenuActions`, déclarées dans `menu/LandsModule` |
 | Synchro réseau | `sync/LandSync` : après chaque écriture, les autres serveurs relisent le territoire (canaux Artisan `lands:land`, `lands:worlds`). Les tronçons restent propres à chaque serveur |
 | Placeholders | `menu/LandPlaceholders` : `%lands_here%`, `here_owner`, `here_type`, `lands`, `claims`, `claims_max`, `claims_remaining`, aussi pour PlaceholderAPI |
-| Commandes (`/land`, `/lands`, `/guildclaims`, `/addmaxclaim`…) | `commands/*`, déclarées à Artisan (`PlayerCommandRegistry`) par `LandsModule` : fichiers `plugins/Artisan/modules/lands/commands/*.yaml`, éditables dans l'éditeur |
+| Commandes (`/land`, `/lands`, `/guildclaims`, `/addmaxclaim`…) | `commands/*`, déclarées à Artisan (`PlayerCommandRegistry`) par `LandsModule` : fichiers `plugins/Artisan/modules/installed/lands/commands/*.yaml`, éditables dans l'éditeur |
 
 Une modification d'un menu livré = monter `LandsModule.SYSTEM_VERSION`. Les noms et arguments des
 data sources et actions `lands:*`, et les identifiants des commandes (`lands:land.claim`…, appelables par
