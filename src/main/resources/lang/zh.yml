@@ -1,0 +1,539 @@
+# ArtisanLands messages (MiniMessage). Each <name> is replaced by its value, as plain text.
+# A player's language file is read first, then the default language's (config.yml).
+disabled: "<red>本服务器未开启领地功能。"
+player_unknown: "<red>玩家 <player> 从未在本服务器游玩过。"
+no_permission_here: "<red>你无权在此领地中这样做。"
+menu:
+  unavailable: "<red>该菜单不可用。请告知管理员。"
+
+land:
+  wilderness: "荒野"
+  not_found: "<red>领地 <name> 不存在。"
+  created: "<green>领地 <name> 已创建。"
+  renamed: "<green>领地已重命名。"
+  deleted: "<red>领地 <name> 已删除。"
+  none: "<red>你没有领地。使用 /land create [name] 创建一个"
+  cannot_manage: "<red>你无法管理该领地。"
+  name:
+    too_long: "<red>领地名称最多 16 个字符。"
+    spaces: "<red>领地名称不能包含空格。"
+    empty: "<red>请为领地命名。"
+    taken: "<red>你已有一个同名领地。"
+
+guild:
+  disabled: "<red>本服务器未开启公会领地。"
+  not_admin: "<red>只有公会管理员才能打开此菜单。"
+  owner: "公会 - <guild>"
+
+claim:
+  done: "<green><bold>区块已圈定。"
+  taken: "<red><bold>该区块已被圈定。"
+  none_left: "<red>你没有剩余的圈地额度。"
+  progress: "<green>正在圈定区块……（<done>/<total>）[<percent>%]"
+  selection_done: "<green><bold>选区现已受到保护。"
+unclaim:
+  done: "<green><bold>区块已取消圈定。"
+  not_yours: "<red><bold>这个区块不是你的！"
+  forced: "<green>该圈地已被移除。"
+
+claims:
+  not_enough: "<red>你的圈地额度不足。"
+  given: "<green>你给了 <player> <amount> 个圈地额度。"
+  given_offline: "<green>你给出了 <amount> 个圈地额度。"
+  received: "<green>你从 <player> 处收到了 <amount> 个圈地额度。"
+
+limits:
+  increased: "<gray><dark_gray><player></dark_gray> 的圈地上限增加了 <dark_gray><amount>"
+  decreased: "<gray><dark_gray><player></dark_gray> 的圈地上限减少了 <dark_gray><amount>"
+  show: "<gray><dark_gray><player></dark_gray> 的圈地上限：<dark_gray><amount>"
+  invalid_amount: "<red>圈地数量至少为 1。"
+
+ban:
+  self: "<red>你不能封禁自己！"
+  already: "<red>该玩家已被封禁。"
+  done: "<green>该玩家已被封禁。"
+  notify: "<red>你已被 <player> 封禁于领地 <land>。"
+  unknown_player: "<red>玩家 <player> 从未在本服务器游玩过。"
+  enter_denied: "<red>你无法进入此领地：领地主人封禁了你。"
+unban:
+  not_banned: "<red>该玩家未被封禁。"
+  done: "<green>该玩家已被解封。"
+  notify: "<green>你已被 <player> 解封于领地 <land>。"
+
+trust:
+  unknown_player: "<red>玩家 <player> 从未在本服务器游玩过。"
+
+link:
+  self: "<red>领地不能与自身关联。"
+
+kick:
+  done: "<green>该玩家已被赶出。"
+  notify: "<red>你被赶出了 <player> 的领地。"
+  denied: "<red>你无权将该玩家赶出其所在的领地。"
+  self: "<red>你不能对自己这样做……"
+
+bypass:
+  "on": "<dark_gray><bold>绕过：<green>开启"
+  "off": "<dark_gray><bold>绕过：<red>关闭"
+seeclaims:
+  "on": "<green>已显示圈地边界。"
+  "off": "<red>已隐藏圈地边界。"
+
+create:
+  usage: "<gray>/land create [name]"
+  cooldown: "<red>请再等 <seconds> 秒才能创建新领地。"
+
+enter:
+  # Action bar when changing land. <from_owner> and <to_owner>: " ☗ owner" or nothing.
+  bar: "<bold><#F57C00><from><#FFA726><from_owner> <dark_gray>➜ <#AFB42B><to><#D4E157><to_owner>"
+
+flag:
+  silent_mobs:
+    sublands: "<red>子领地不支持此设置。"
+    changing: "<green>正在更改生物……"
+    silent: "<green>领地内的生物现在是静音的。"
+    noisy: "<green>领地内的生物现在会发出声音。"
+
+portal:
+  cancelled: "<red>传送门未创建：它会位于你无法放置方块的圈地中。"
+  nether_roof: "<red>此传送门位于圈地外的下界顶层：它将在 <minutes> 分钟后损坏。圈定该区域即可保留它。"
+
+map:
+  land: "<dark_green>领地：<land>"
+  owner_you: "<dark_green>主人：你"
+  land_other: "<#B95608>领地：<land>"
+  owner: "<#B95608>主人：<owner>"
+  guild_land: "<dark_green>公会领地：<land>"
+  guild_land_other: "<#B95608>公会领地：<land>"
+  guild_owner: "<#B95608>主人：公会 <guild>"
+  click_claim: "<gray>（点击圈定）"
+  click_unclaim: "<gray>（点击取消圈定）"
+
+selection:
+  start: "<dark_green><bold>正在选择区域。"
+  quit: "<red>你已退出选区模式。"
+  pos1: "<green><bold>已设置位置 1。"
+  pos2: "<green><bold>已设置位置 2。"
+  contains: "<green><bold>你的选区包含 <count> 个区块。"
+  verifying: "<green><bold>正在检查选区……"
+  pos1_missing: "<red><bold>尚未设置位置 1！"
+  pos2_missing: "<red><bold>尚未设置位置 2！"
+  both_missing: "<red><bold>请先设置两个位置！"
+  too_big: "<red><bold>选区太大！"
+  foreign_chunks: "<red><bold>选区包含被 <land> 以外的领地圈定的区块。"
+  nothing_to_claim: "<red><bold>选区内没有可圈定的区块。"
+  too_many: "<red><bold>你正尝试圈定 <count> 个区块，但只剩 <remaining> 个额度。"
+  nothing_to_unclaim: "<red><bold>选区内没有可取消圈定的区块。"
+  unclaimed: "<green><bold>选区已取消圈定。"
+  invalid: "<red><bold>这不是选区关键词。"
+  # The keywords can be clicked (or typed in the chat). They stay the same in every language.
+  help: "<yellow><bold>选区关键词（悬停并点击）：<click:run_command:'/sayinchat pos1'><hover:show_text:'<green>点击设置位置 1'><gold><bold>pos1</hover></click><yellow><bold>、<click:run_command:'/sayinchat pos2'><hover:show_text:'<green>点击设置位置 2'><gold><bold>pos2</hover></click><yellow><bold>、<click:run_command:'/sayinchat claim'><hover:show_text:'<green>点击圈定选区'><green><bold>claim</hover></click><yellow><bold>、<click:run_command:'/sayinchat unclaim'><hover:show_text:'<green>点击取消圈定选区'><red><bold>unclaim</hover></click><yellow><bold> 和 <click:run_command:'/sayinchat quit'><hover:show_text:'<green>点击退出选区模式'><red><bold>quit</hover></click><yellow><bold>。"
+  help_admin: "<yellow><bold>管理员：<click:run_command:'/sayinchat forceunclaim'><hover:show_text:'<green>取消圈定选区内的所有区块'><red><bold>forceunclaim</hover></click>"
+  cuboid:
+    warning: "<red><bold>注意：子领地必须位于你的领地内才能生效。"
+    saved: "<green><bold>选区已保存。"
+    outside: "<red><bold>选区必须位于领地 <land> 内。"
+    help: "<yellow><bold>选区关键词（悬停并点击）：<click:run_command:'/sayinchat pos1'><hover:show_text:'<green>点击设置位置 1'><gold><bold>pos1</hover></click><yellow><bold>、<click:run_command:'/sayinchat pos2'><hover:show_text:'<green>点击设置位置 2'><gold><bold>pos2</hover></click><yellow><bold>、<click:run_command:'/sayinchat sauvegarder'><hover:show_text:'<green>点击保存区域'><green><bold>sauvegarder</hover></click><yellow><bold> 和 <click:run_command:'/sayinchat quit'><hover:show_text:'<green>点击退出选区模式'><red><bold>quit</hover></click><yellow><bold>。"
+
+help:
+  text: |-
+    <#fbeba7>用下面的命令保护你的领地。
+
+    <#fbeba7>- <click:suggest_command:'/lands'><hover:show_text:'<gray>点击输入命令'><#B95608>/lands</hover></click> - 打开你的领地菜单。
+    <#fbeba7>- <click:suggest_command:'/land claim '><hover:show_text:'<gray>点击输入命令'><#B95608>/land claim [land]</hover></click> - 把你所在的区块交给所选领地，或你的第一个领地。
+    <#fbeba7>- <click:suggest_command:'/land unclaim'><hover:show_text:'<gray>点击输入命令'><#B95608>/land unclaim</hover></click> - 从你的领地中移除你所在的区块。
+    <#fbeba7>- <click:suggest_command:'/land map '><hover:show_text:'<gray>点击输入命令'><#B95608>/land map [land]</hover></click> - 显示周围领地的地图。选择领地后可圈定或取消圈定。
+    <#fbeba7>- <click:suggest_command:'/land kick '><hover:show_text:'<gray>点击输入命令'><#B95608>/land kick [player]</hover></click> - 把站在你领地中的玩家送回出生点。
+    <#fbeba7>- <click:suggest_command:'/land seeclaims'><hover:show_text:'<gray>点击输入命令'><#B95608>/land seeclaims</hover></click> - 显示圈地边界。
+
+    <#fbeba7><#B95608>区块</#B95608>大小为 <#B95608>16x256x16 方块</#B95608>；按 <#B95608>F3+G</#B95608> 查看。
+
+admin:
+  setspawn: "<green>出生点位置已设置。"
+  debug:
+    "on": "<white>调试模式：<green>开启"
+    "off": "<white>调试模式：<red>关闭"
+    detail: |-
+      <white><action>:
+       globalTrust: <global>
+       selfTrust: <self>
+       guildTrust: <guild>
+       bypass: <bypass>
+  chunkinfo:
+    header: "<gold><bold>区块 X:<x> Z:<z>"
+    type: "<dark_gray>类型：<white><type>"
+    land: "<dark_gray>领地：<white><land>"
+    claimed_at: "<dark_gray>圈定于：<white><date>"
+    none: "<red>该区块未被圈定。"
+  default_world_land: "<red>世界 <world> 的默认领地现在是 <land>。"
+  effect:
+    unknown: "<red>没有该效果。"
+    added: "<green>效果已添加。"
+    removed: "<green>效果已移除。"
+    list_header: "<gold>领地 <land> 的效果："
+    list_line: "<dark_gray>- <white><effect> <amplifier>"
+  command:
+    added: "<green>命令已添加。"
+    removed: "<green>命令已移除。"
+    invalid_id: "<red>领地或命令的 id 无效。"
+    not_found: "<red>没有该命令。"
+    list_header: "<gold>领地 <land> 的进入命令："
+    list_line: "<dark_gray>- <white><command> <dark_gray><console></dark_gray> <red><bold><click:run_command:'/land admin command remove <land_id> <command_id>'><hover:show_text:'<gray>点击移除此命令'>[移除]</hover></click>"
+    console: "[控制台]"
+
+guildclaims:
+  not_in_guild: "<red>你不在任何公会中。"
+  no_permission: "<red>你无权使用此命令。"
+  not_allowed: "<red>你不在公会中，或无权管理其圈地。"
+  prices_missing: "<red>错误：配置中缺少圈地价格。"
+  invalid_amount: "<red>请输入有效的购买圈地数量。"
+  info:
+    header: |-
+      <gold>--- 公会圈地价格 ---
+      <gray>圈地数量 | 价格
+      <gray>---------------------------------
+    range_between: "<min> 到 <max>"
+    range_from: "<min> 及以上"
+    line: "<green><range> <gray>-> <yellow><price>"
+    footer: |-
+      <yellow>---------------------------------
+      <gold>▶ 你的公会 ◀
+      <aqua>已用圈地：<white><count> <gray>/ <white><max>
+      <aqua>剩余圈地：<green><remaining>
+      <yellow>---------------------------------
+      <gray>购买圈地请使用：
+      <green>/guildclaims buy [amount]
+  dialog:
+    title: "<gold>确认购买圈地"
+    amount: "<gray>购买圈地数：<white><amount>"
+    cost: "<gray>总费用：<yellow><cost> $"
+    current: "<gray>当前圈地：<white><current>"
+    new: "<gray>新圈地：<green><new>"
+    question: "<aqua>确认此次购买？"
+    confirm: "<#AEFFC1>✓ 确认"
+    confirm_tooltip: "以 <cost> $ 购买 <amount> 个圈地"
+    cancel: "<#FFA0B1>✗ 取消"
+    cancel_tooltip: "取消购买"
+  not_enough_money: "<red>你的公会钱不够：需要 <cost> $。"
+  bank_reason: "购买圈地"
+  bought: |-
+    <green>圈地购买成功！
+    <green>你的公会以 <yellow><cost></yellow> $ 额外购买了 <white><amount></white> 个圈地。
+    <green>新的圈地上限：<white><max>
+
+# Labels of a land's permissions (permission menus).
+permissions:
+  all: "全部"
+  block_break: "破坏方块"
+  block_place: "放置方块"
+  open_container: "打开容器（箱子、熔炉、漏斗……）"
+  bucket_empty: "倒空桶"
+  bucket_fill: "装满桶"
+  use: "使用门、活板门、中继器……"
+  passive_kill: "攻击被动生物"
+  tagged_kill: "杀死已命名的实体"
+  set_warp: "在你的圈地中设置地标"
+  set_home: "在你的圈地中设置家"
+  shop_create: "在你的地标中创建商店"
+  shop_open: "打开你地标中的商店"
+  use_bed: "使用床"
+  use_respawn_anchor: "使用重生锚"
+  use_anvil: "使用铁砧"
+  entity_interact: "与实体互动（如村民）"
+  lectern_take: "在讲台上取/放书"
+  lectern_read: "阅读讲台上的书"
+  brewing_stand_interact: "使用酿造台"
+  physical_interact: "物理互动（压力板、绊线……）"
+  flower_pot_interact: "与花盆互动"
+  chiseled_bookshelf_interact: "与雕纹书架互动"
+  use_spawn_egg: "使用刷怪蛋"
+  fertilize: "施肥"
+  dragon_egg_interact: "与龙蛋互动"
+  drop: "丢弃物品"
+  leash: "拴住动物"
+  armor_stand_interact: "与盔甲架互动"
+  frost_walk: "用冰霜行者结冰"
+  chorus_teleport: "吃紫颂果传送"
+  ender_pearl_teleport: "用末影珍珠传送"
+  cauldron_fill_empty: "装满/倒空炼药锅"
+  vehicle_place_break: "放置/破坏载具（船、矿车）"
+  change_beacon_effect: "更改信标效果"
+  sign_edit: "编辑告示牌"
+  shelf_interact: "与架子互动"
+
+permission_groups:
+  building: "建造/破坏"
+  containers: "容器"
+  plugins: "插件操作"
+  use: "门/红石"
+  interact: "互动"
+  teleport: "传送"
+
+# Labels of a land's settings (flags).
+flags:
+  invincible: "玩家不会受伤"
+  pvp: "PvP"
+  auto_replant: "作物自动补种"
+  doors_autoclose: "门自动关闭"
+  no_mob_spawning: "不生成生物"
+  silent_enter_quit: "无进入/离开消息"
+  invisible: "领地内玩家隐身"
+  instant_teleport: "从此领地传送无延迟"
+  nether_roof_portal_decay: "下界顶层点燃的传送门在延迟后损坏"
+  explosions: "爆炸"
+  block_damages_by_entity: "实体破坏方块（末影人、凋灵……）"
+  pressure_plate_by_entity: "实体触发压力板"
+  tripwire_by_entity: "实体触发绊线"
+  farmland_grief: "耕地可被踩坏"
+  fire: "火焰会造成伤害并蔓延"
+  silent_mobs: "领地内的生物静音"
+  liquid_spread: "圈地外的液体会流入"
+  shop_money_to_guild_bank: "商店收入进入公会银行"
+lands:
+  ban_add:
+    buttons:
+      ban:
+        label: <red>封禁
+    title: 封禁玩家
+  bans:
+    add:
+      lore: <green>禁止某玩家进入此领地。
+    bans:
+      lore: <green>点击解封。
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>封禁
+  chunks:
+    chunks:
+      lore: |-
+        <white>服务器：<green><bold>{c.server}
+        <white>世界：<green><bold>{c.world}
+        <white>区块坐标：X: <green><bold>{c.x} <white>Z: <green><bold>{c.z}
+        <white>方块坐标：X: <green><bold>{c.block_x} <white>Z: <green><bold>{c.block_z}
+        <red>点击移除。
+      title: <dark_green><bold>区块
+  claims:
+    here:
+      lore: |-
+        <green>左键：添加你所在的区块。
+        <red>右键：移除你所在的区块。
+        <yellow>也可用：/land claim|unclaim [land]
+      title: <dark_green>区块
+    land:
+      lore: "<white>区块：{l.chunks}"
+    list:
+      lore: <green>该领地在本服务器上的区块。
+      title: <dark_green>区块列表
+    map:
+      lore: <green>在区块地图上圈定或取消圈定。
+      title: <dark_green>地图
+    selection:
+      lore: <green>圈定或取消圈定在聊天中选择的区域。
+      title: <dark_green>选区
+  common:
+    add: <dark_green>添加
+    back: <dark_red>返回
+    back_lore: <red>返回上一个菜单
+    cancel: <gray>取消
+    cancel_dark_red: <dark_red><bold>取消
+    chunks: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>区块
+    confirm: <dark_green><bold>确认
+    next: <green>下一页
+    player_name: 玩家名称
+    previous: <green>上一页
+  create:
+    buttons:
+      create:
+        label: <green>创建
+    inputs:
+      name:
+        label: 名称（最多 16 个字符，不含空格）
+    title: 创建领地
+  delete_confirm:
+    question:
+      lore: <red>其区块、权限和封禁都将失去。
+      title: <yellow>删除领地 {info[0].name}？
+    title: <red>删除确认
+  link_select:
+    back:
+      title: <dark_red>取消
+    candidates:
+      lore: <green>点击与此领地关联。
+    title: "<dark_green>选择一个领地："
+  links:
+    bans:
+      lore: |-
+        <green>该领地的封禁
+        <green>沿用另一个领地的封禁。
+
+        <white><bold>当前：<red><bold>无
+      states:
+        "0":
+          lore: |-
+            <green>该领地的封禁
+            <green>沿用另一个领地的封禁。
+
+            <white><bold>当前：<green><bold>{k.with} <gray>（点击移除）
+      title: <dark_green>封禁关联
+    globaltrust:
+      lore: |-
+        <green>该领地的全局权限
+        <green>沿用另一个领地的全局权限。
+
+        <white><bold>当前：<red><bold>无
+      states:
+        "0":
+          lore: |-
+            <green>该领地的全局权限
+            <green>沿用另一个领地的全局权限。
+
+            <white><bold>当前：<green><bold>{k.with} <gray>（点击移除）
+      title: <dark_green>全局权限关联
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>关联
+    trusts:
+      lore: |-
+        <green>该领地的玩家权限
+        <green>沿用另一个领地的玩家权限。
+
+        <white><bold>当前：<red><bold>无
+      states:
+        "0":
+          lore: |-
+            <green>该领地的玩家权限
+            <green>沿用另一个领地的玩家权限。
+
+            <white><bold>当前：<green><bold>{k.with} <gray>（点击移除）
+      title: <dark_green>玩家权限关联
+  main:
+    back:
+      title: <dark_red>关闭
+    create:
+      lore: <green>创建一个新领地。
+      title: <dark_green>创建
+    lands:
+      lore: |-
+        <green>左键管理此领地。
+        <red>右键删除它。
+
+        <white>区块：{l.chunks}
+        <white>受信任玩家：{l.trusts}
+        <white>封禁：{l.bans}
+    limits:
+      lore: "<white><bold>已用区块：<green>{m.used}/{m.max}"
+      states:
+        "0":
+          lore: |-
+            <white><bold>已用区块：<green>{m.used}/{m.max}
+            <gray>购买公会圈地，
+            <gray>请使用 /guildclaims
+      title: <dark_green>信息
+    title: '<dark_green><bold>{scope == "sublands" ? parent_info[0].name + " 的子领地" : (scope == "guild" ? "公会领地：" : (scope == "system" ? "系统领地：" : "你的领地："))}'
+  manage:
+    back:
+      lore: <red>返回上一个菜单
+    bans:
+      lore: <green>管理被封禁的玩家。
+      title: <dark_green>封禁
+    claims:
+      lore: <green>管理该领地包含的区块。
+      states:
+        "0":
+          lore: |-
+            <gray>服务器：{l.area_server}
+            <gray>世界：x: {l.area_world}
+            <gray>位置 1：{l.area_pos1}
+            <gray>位置 2：{l.area_pos2}
+            <green>点击重新定义区域。
+          title: "<dark_green>受保护区域："
+        "1":
+          lore: |-
+            <red>定义于服务器 {l.area_server}
+            <green>点击在此定义区域。
+        "2":
+          lore: |-
+            <red>未定义
+            <green>点击定义区域。
+      title: <dark_green>受保护区块
+    land:
+      lore: |-
+        <white>区块：{l.chunks}
+        <white>受信任玩家：{l.trusts}
+        <white>封禁：{l.bans}
+    settings:
+      lore: <green>更改领地设置。
+      title: <dark_green>设置
+    sublands:
+      lore: |-
+        <green>管理子领地。
+        <gray>位于本领地所保护区块内的
+        <gray>长方体领地。
+      title: <dark_green>子领地
+    trusts:
+      lore: <green>管理谁可以在领地中做什么。
+      title: <dark_green>权限
+  rename:
+    body:
+      "0":
+        text: "<gray>当前名称：<white>{current}"
+    buttons:
+      rename:
+        label: <green>重命名
+    inputs:
+      name:
+        label: 新名称（最多 16 个字符，不含空格）
+    title: 重命名领地
+  settings:
+    flags:
+      lore: <aqua>[点击] <white>启用
+      states:
+        "0":
+          lore: <aqua>[点击] <white>禁用
+    links:
+      lore: <green>与你的其他领地共享权限或封禁。
+      title: <dark_green>关联
+    rename:
+      lore: <green>重命名领地。
+      title: <dark_green>重命名
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>设置
+  trust_add:
+    buttons:
+      add:
+        label: <green>编辑其权限
+    title: 添加玩家
+  trust_edit:
+    permissions:
+      lore: <aqua>[点击] <white>授予
+      states:
+        "0":
+          lore: |-
+            {p.summary}
+            <aqua>[点击] <white>查看权限
+        "1":
+          lore: <aqua>[点击] <white>撤销
+    title: '<dark_green>{who[0].kind == "global" ? "全局权限" : (who[0].kind == "guild" ? "公会权限" : who[0].name + " 的权限")}'
+    who:
+      states:
+        "0":
+          title: <dark_green><bold>全局权限
+        "1":
+          title: <dark_green><bold>公会权限
+  trusts:
+    add:
+      lore: <green>添加玩家以编辑其权限。
+    global:
+      lore: |-
+        <green>给予所有人
+        <green>的权限。
+      title: <dark_green>全局权限
+    guild:
+      lore: |-
+        <green>你公会成员
+        <green>的权限。
+      title: <dark_green>公会权限
+    title: <dark_green><bold>{info[0].name}</bold> <dark_gray>> <dark_green>权限
+    trusts:
+      lore: |-
+        <green>左键编辑
+        <red>右键移除
+  unban_confirm:
+    question:
+      title: <yellow>你确定要解封 {target_name} 吗？
+    title: <red>解封确认

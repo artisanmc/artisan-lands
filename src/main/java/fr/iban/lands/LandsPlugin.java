@@ -297,7 +297,7 @@ public final class LandsPlugin extends JavaPlugin {
      * else in this plugin's folder when Artisan gives no module folder.
      */
     private MessageBundle registerMessages(ArtisanAPI api) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl")
+        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl", "zh")
                 .withDefaultLang(getConfig().getString("language", "fr"));
         File folder = null;
         try {
