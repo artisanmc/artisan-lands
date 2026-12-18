@@ -31,7 +31,7 @@ import java.util.logging.Logger;
 /**
  * ArtisanLands inside Artisan:
  * <ul>
- *   <li>the folder {@code plugins/Artisan/modules/lands/}, with its {@code artisan-module.yml}
+ *   <li>the folder {@code plugins/Artisan/modules/installed/lands/}, with its {@code artisan-module.yml}
  *       (written when absent: without it Artisan does not read the folder as a project), its
  *       {@code lang/} (the messages, {@code LandsPlugin#registerMessages}) and the menus below;</li>
  *   <li>the system menus and dialogs, kept there by Artisan and opened by id ({@link LandMenus}):
@@ -134,7 +134,7 @@ public final class LandsModule implements ArtisanModule {
             if (writeModuleFile(folder)) logger.info("Wrote " + MODULE_FILE_NAMES.getFirst() + " in " + folder.getPath()
                     + ": Artisan now reads the land menus there.");
         } catch (IllegalArgumentException | IllegalStateException | UnsupportedOperationException | IOException e) {
-            logger.log(Level.WARNING, "The folder plugins/Artisan/modules/" + FOLDER + " is not available: "
+            logger.log(Level.WARNING, "The folder plugins/Artisan/modules/installed/" + FOLDER + " is not available: "
                     + "the land menus will not open", e);
         }
     }
