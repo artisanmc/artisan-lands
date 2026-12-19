@@ -6,7 +6,7 @@ donc Warps et MSBoosts tournent sans recompilation.
 
 ## Dépendances
 
-- **Artisan** (API 1.0.0 au moins) : base de données, traductions, menus.
+- **Artisan 1.1.0** ou version ultérieure : base de données, traductions, menus.
 - **packetevents**.
 - Optionnels : ArtisanGuilds (territoires de guilde), QuickShop-Hikari, Vault, HeadDatabase (têtes des
   menus), Core (seulement pour la copie des données de MSLands et le délai de téléportation).
