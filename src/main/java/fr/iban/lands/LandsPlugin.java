@@ -67,8 +67,8 @@ import java.util.logging.Level;
  */
 public final class LandsPlugin extends JavaPlugin {
 
-    /** The oldest Artisan API this plugin runs on. */
     public static final String MIN_API_VERSION = "1.0.0";
+    public static final String MIN_ARTISAN_VERSION = "1.1.0";
 
     /** The namespace of the tables ({@code artisan_lands_*} by default) and of the messages. */
     public static final String NAMESPACE = "lands";
@@ -208,7 +208,7 @@ public final class LandsPlugin extends JavaPlugin {
         PotionEffectTask potionEffectTask = new PotionEffectTask(this);
         getScheduler().runTimer(potionEffectTask, 100, 100);
         getLogger().info(landRepository.getLands().size() + " lands and " + landRepository.getChunks().size()
-                + " chunks loaded for server '" + serverName + "' (Artisan API " + api.getApiVersion() + ").");
+                + " chunks loaded for server '" + serverName + "'.");
     }
 
     @Override
@@ -372,19 +372,19 @@ public final class LandsPlugin extends JavaPlugin {
         try {
             ArtisanAPI found = getServer().getServicesManager().load(ArtisanAPI.class);
             if (found == null) {
-                getLogger().severe("Artisan is required but its API is not available. "
-                        + "Install Artisan (API " + MIN_API_VERSION + "+) next to ArtisanLands.");
+                getLogger().severe("Artisan is unavailable. ArtisanLands needs Artisan "
+                        + MIN_ARTISAN_VERSION + " or later.");
                 return null;
             }
             if (!found.isCompatibleWith(MIN_API_VERSION)) {
-                getLogger().severe("Artisan API " + found.getApiVersion() + " is too old: ArtisanLands needs "
-                        + MIN_API_VERSION + "+ (same major). Update Artisan.");
+                getLogger().severe("Update Artisan. ArtisanLands needs Artisan "
+                        + MIN_ARTISAN_VERSION + " or later.");
                 return null;
             }
             return found;
         } catch (LinkageError e) {
-            getLogger().log(Level.SEVERE, "Installed Artisan is incompatible: ArtisanLands needs API "
-                    + MIN_API_VERSION + "+.", e);
+            getLogger().log(Level.SEVERE, "Installed Artisan is incompatible. ArtisanLands needs Artisan "
+                    + MIN_ARTISAN_VERSION + " or later.", e);
             return null;
         }
     }
