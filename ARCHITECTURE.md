@@ -1,7 +1,7 @@
 # Architecture — the map
 
 ArtisanLands: Land claims by chunk for Paper and Folia. Formerly MSLands; the package stays `fr.iban.lands` so Warps and MSBoosts run unchanged. One page: the parts, the patterns, where new code goes.
-The developer's detail is in `README.md`; size rules are in `CLAUDE.md`.
+The developer's detail is in `README.md`; size rules are in `AGENTS.md`.
 
 ## The parts
 
