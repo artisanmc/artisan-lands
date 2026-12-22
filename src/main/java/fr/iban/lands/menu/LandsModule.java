@@ -109,6 +109,11 @@ public final class LandsModule implements ArtisanModule {
     }
 
     @Override
+    public int getCommandTemplateVersion() {
+        return 3;
+    }
+
+    @Override
     public void onEnable(ArtisanAPI api) {
         // Registered from here, the commands belong to the module: their file goes in its folder.
         commands.forEach(api.getPlayerCommands()::register);

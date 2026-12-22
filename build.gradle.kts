@@ -100,10 +100,10 @@ tasks.build {
 }
 
 tasks.processResources {
-    val props = mapOf("project_version" to project.version)
+    val props = mapOf("project_version" to project.version, "artisanApiVersion" to artisanApiVersion)
     inputs.properties(props)
     filteringCharset = "UTF-8"
-    filesMatching("plugin.yml") {
+    filesMatching(listOf("plugin.yml", "META-INF/artisan-api-version")) {
         expand(props)
     }
 }
