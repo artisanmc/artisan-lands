@@ -3,6 +3,9 @@ package fr.iban.lands;
 import fr.iban.lands.integration.bluemap.BlueMapClaimVisualization;
 import fr.iban.lands.integration.claims.ClaimVisualization;
 import fr.iban.lands.utils.SeeClaims;
+import net.artisanmc.modules.api.ArtisanAPI;
+import net.artisanmc.modules.api.translation.MessageBundle;
+import net.artisanmc.modules.api.translation.MessageBundleDeclaration;
 import org.bukkit.Server;
 import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
@@ -35,6 +38,7 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.ArgumentMatchers.same;
 import static org.mockito.Mockito.CALLS_REAL_METHODS;
+import static org.mockito.Mockito.RETURNS_DEEP_STUBS;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.doThrow;
@@ -60,6 +64,22 @@ class LandsPluginTest {
 
         verify(server).shutdown();
         verify(plugin.getLogger()).log(eq(Level.SEVERE), anyString(), same(failure));
+    }
+
+    @Test
+    void aProjectRefusedByArtisanLeavesTheLandsRunningWithTheDefaultMessages() {
+        ArtisanAPI api = mock(ArtisanAPI.class, RETURNS_DEEP_STUBS);
+        Logger logger = mock(Logger.class);
+        Plugin owner = mock(Plugin.class);
+        MessageBundle bundled = mock(MessageBundle.class);
+        MessageBundleDeclaration messages = MessageBundleDeclaration.files(owner, "lands", "fr");
+        IllegalStateException refused = new IllegalStateException("Projects unavailable");
+        when(api.getProject().registerModuleProject(any(), any(), any())).thenThrow(refused);
+        when(api.getTranslations().register(messages)).thenReturn(bundled);
+
+        assertSame(bundled, LandsPlugin.registerMessages(api, messages, logger));
+
+        verify(logger).log(eq(Level.WARNING), anyString(), same(refused));
     }
 
     @Test

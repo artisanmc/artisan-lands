@@ -1,6 +1,9 @@
 package fr.iban.lands.menu;
 
 import org.junit.jupiter.api.Test;
+import net.artisanmc.modules.api.project.ProjectContentApi;
+import static org.mockito.Mockito.*;
+import static org.mockito.ArgumentMatchers.*;
 import org.yaml.snakeyaml.Yaml;
 
 import java.io.IOException;
@@ -24,6 +27,15 @@ class SystemFilesTest {
     private static final Pattern DIALOG_ID = Pattern.compile("dialog_id: (\\w+)");
     private static final Pattern SOURCE = Pattern.compile("ref: \"(lands:\\w+)\"");
     private static final Pattern ACTION = Pattern.compile("- (lands:\\w+):");
+
+    @Test
+    void landsRegistersOnlyItsManifestBeforeLoadingMessagesAndTemplates() {
+        ProjectContentApi projects = mock(ProjectContentApi.class);
+        when(projects.registerModuleProject(eq("lands"), eq("lands"), argThat(files ->
+                files.size() == 1 && new String(files.get("artisan-module.yml"), StandardCharsets.UTF_8)
+                        .equals(LandsModule.MODULE_FILE)))).thenReturn("registered");
+        assertEquals("registered", LandsModule.registerProject(projects));
+    }
 
     @Test
     void everyFileIsShippedAndEveryReferenceResolves() throws IOException {
