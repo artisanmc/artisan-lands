@@ -56,6 +56,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * ArtisanLands (formerly MSLands). Artisan is required: it lends the database, the server's name,
@@ -293,11 +294,20 @@ public final class LandsPlugin extends JavaPlugin {
     }
 
     private MessageBundle registerMessages(ArtisanAPI api) {
-        String project = LandsModule.registerProject(api.getProject());
-        return api.getTranslations().register(MessageBundleDeclaration
+        return registerMessages(api, MessageBundleDeclaration
                 .files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl", "zh")
-                .withDefaultLang(getConfig().getString("language", "fr"))
-                .inProject(project));
+                .withDefaultLang(getConfig().getString("language", "fr")), getLogger());
+    }
+
+    /** The lands are protected whatever happens to the project: without it, the jar's messages. */
+    static MessageBundle registerMessages(ArtisanAPI api, MessageBundleDeclaration messages, Logger logger) {
+        try {
+            return api.getTranslations().register(messages.inProject(LandsModule.registerProject(api.getProject())));
+        } catch (RuntimeException e) {
+            logger.log(Level.WARNING, "The lands project is not available: its messages and menus are the "
+                    + "default ones until the next start", e);
+            return api.getTranslations().register(messages);
+        }
     }
 
     /** config.yml of plugins/MSLands/, copied once: same keys. The original stays for a rollback. */
