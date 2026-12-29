@@ -14,26 +14,22 @@ import net.artisanmc.modules.api.datasource.DataSourceDeclaration;
 import net.artisanmc.modules.api.datasource.DataSourceField;
 import net.artisanmc.modules.api.model.ModelField;
 import net.artisanmc.modules.api.model.ModelFieldType;
+import net.artisanmc.modules.api.project.ProjectContentApi;
 import net.artisanmc.modules.api.template.TemplateDeclaration;
 
-import java.io.File;
-import java.io.IOException;
 import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.StandardCopyOption;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
  * ArtisanLands inside Artisan:
  * <ul>
- *   <li>the folder {@code plugins/Artisan/modules/installed/lands/}, with its {@code artisan-module.yml}
- *       (written when absent: without it Artisan does not read the folder as a project), its
- *       {@code lang/} (the messages, {@code LandsPlugin#registerMessages}) and the menus below;</li>
+ *   <li>the lands project, registered before translations and commands;</li>
  *   <li>the system menus and dialogs, kept there by Artisan and opened by id ({@link LandMenus}):
  *       {@code lands:main} (from {@code /lands}), {@code manage}, {@code claims}, {@code chunks},
  *       {@code trusts}, {@code trust_edit}, {@code bans}, {@code unban_confirm}, {@code settings},
@@ -113,8 +109,12 @@ public final class LandsModule implements ArtisanModule {
     }
 
     @Override
+    public int getCommandTemplateVersion() {
+        return 3;
+    }
+
+    @Override
     public void onEnable(ArtisanAPI api) {
-        claimFolder(api);
         // Registered from here, the commands belong to the module: their file goes in its folder.
         commands.forEach(api.getPlayerCommands()::register);
         registerSystemFiles(api);
@@ -127,20 +127,9 @@ public final class LandsModule implements ArtisanModule {
         // Artisan removes what this module registered.
     }
 
-    /** Before the system files: Artisan writes them into the module's folder. */
-    private void claimFolder(ArtisanAPI api) {
-        try {
-            File folder = api.getProjectRoots().moduleFolder(FOLDER, ID, null);
-            if (writeModuleFile(folder)) logger.info("Wrote " + MODULE_FILE_NAMES.getFirst() + " in " + folder.getPath()
-                    + ": Artisan now reads the land menus there.");
-        } catch (IllegalArgumentException | IllegalStateException | UnsupportedOperationException | IOException e) {
-            logger.log(Level.WARNING, "The folder plugins/Artisan/modules/installed/" + FOLDER + " is not available: "
-                    + "the land menus will not open", e);
-        }
+    public static String registerProject(ProjectContentApi projects) {
+        return projects.registerModuleProject(FOLDER, ID, Map.of("artisan-module.yml", MODULE_FILE.getBytes(StandardCharsets.UTF_8)));
     }
-
-    /** The module file under each name Artisan reads, the one it looks for first first. */
-    static final List<String> MODULE_FILE_NAMES = List.of("artisan-module.yml", "manifest.yml", "manifest.yaml");
 
     static final String MODULE_FILE = """
             schema: module/v1
@@ -149,19 +138,6 @@ public final class LandsModule implements ArtisanModule {
               - fr
               - en
             """;
-
-    /** Writes the folder's {@code artisan-module.yml} when it has none under any name; the admin's is never touched. */
-    static boolean writeModuleFile(File folder) throws IOException {
-        for (String name : MODULE_FILE_NAMES) {
-            if (new File(folder, name).exists()) return false;
-        }
-        Files.createDirectories(folder.toPath());
-        File target = new File(folder, MODULE_FILE_NAMES.getFirst());
-        File tmp = new File(folder, "." + target.getName() + ".tmp");
-        Files.writeString(tmp.toPath(), MODULE_FILE, StandardCharsets.UTF_8);
-        Files.move(tmp.toPath(), target.toPath(), StandardCopyOption.ATOMIC_MOVE);
-        return true;
-    }
 
     private void registerSystemFiles(ArtisanAPI api) {
         try {

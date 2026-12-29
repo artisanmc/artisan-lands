@@ -32,6 +32,7 @@ import fr.iban.lands.utils.ChatInputs;
 import fr.iban.lands.utils.CuboidSelectionPreview;
 import fr.iban.lands.utils.LandMap;
 import fr.iban.lands.utils.SeeClaims;
+import net.artisanmc.modules.api.Artisan;
 import net.artisanmc.modules.api.ArtisanAPI;
 import net.artisanmc.modules.api.playercommand.PlayerCommandDeclaration;
 import net.artisanmc.modules.api.translation.MessageBundle;
@@ -46,7 +47,6 @@ import org.bukkit.plugin.java.JavaPlugin;
 import org.jetbrains.annotations.Nullable;
 
 import javax.sql.DataSource;
-import java.io.File;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -56,6 +56,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
 import java.util.logging.Level;
+import java.util.logging.Logger;
 
 /**
  * ArtisanLands (formerly MSLands). Artisan is required: it lends the database, the server's name,
@@ -67,8 +68,8 @@ import java.util.logging.Level;
  */
 public final class LandsPlugin extends JavaPlugin {
 
-    public static final String MIN_API_VERSION = "1.0.0";
-    public static final String MIN_ARTISAN_VERSION = "1.1.0";
+    public static final String MIN_API_VERSION = "2.0.0";
+    public static final String MIN_ARTISAN_VERSION = "2.0.0";
 
     /** The namespace of the tables ({@code artisan_lands_*} by default) and of the messages. */
     public static final String NAMESPACE = "lands";
@@ -292,21 +293,21 @@ public final class LandsPlugin extends JavaPlugin {
         return commands;
     }
 
-    /**
-     * The messages, in plugins/Artisan/modules/installed/lands/lang/ beside the menus (edited in the editor),
-     * else in this plugin's folder when Artisan gives no module folder.
-     */
     private MessageBundle registerMessages(ArtisanAPI api) {
-        MessageBundleDeclaration files = MessageBundleDeclaration.files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl", "zh")
-                .withDefaultLang(getConfig().getString("language", "fr"));
-        File folder = null;
+        return registerMessages(api, MessageBundleDeclaration
+                .files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl", "zh")
+                .withDefaultLang(getConfig().getString("language", "fr")), getLogger());
+    }
+
+    /** The lands are protected whatever happens to the project: without it, the jar's messages. */
+    static MessageBundle registerMessages(ArtisanAPI api, MessageBundleDeclaration messages, Logger logger) {
         try {
-            folder = api.getProjectRoots().moduleFolder(LandsModule.FOLDER, LandsModule.ID, null);
+            return api.getTranslations().register(messages.inProject(LandsModule.registerProject(api.getProject())));
         } catch (RuntimeException e) {
-            getLogger().log(Level.WARNING, "No folder plugins/Artisan/modules/installed/" + LandsModule.FOLDER
-                    + ": the messages stay in plugins/" + getName() + "/lang/", e);
+            logger.log(Level.WARNING, "The lands project is not available: its messages and menus are the "
+                    + "default ones until the next start", e);
+            return api.getTranslations().register(messages);
         }
-        return api.getTranslations().register(folder != null ? files.inFolder(folder) : files);
     }
 
     /** config.yml of plugins/MSLands/, copied once: same keys. The original stays for a rollback. */
@@ -370,18 +371,7 @@ public final class LandsPlugin extends JavaPlugin {
 
     private @Nullable ArtisanAPI resolveArtisan() {
         try {
-            ArtisanAPI found = getServer().getServicesManager().load(ArtisanAPI.class);
-            if (found == null) {
-                getLogger().severe("Artisan is unavailable. ArtisanLands needs Artisan "
-                        + MIN_ARTISAN_VERSION + " or later.");
-                return null;
-            }
-            if (!found.isCompatibleWith(MIN_API_VERSION)) {
-                getLogger().severe("Update Artisan. ArtisanLands needs Artisan "
-                        + MIN_ARTISAN_VERSION + " or later.");
-                return null;
-            }
-            return found;
+            return Artisan.require(this, MIN_API_VERSION);
         } catch (LinkageError e) {
             getLogger().log(Level.SEVERE, "Installed Artisan is incompatible. ArtisanLands needs Artisan "
                     + MIN_ARTISAN_VERSION + " or later.", e);
