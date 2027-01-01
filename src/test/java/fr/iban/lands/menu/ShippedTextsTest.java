@@ -38,15 +38,23 @@ class ShippedTextsTest {
     }
 
     @Test
+    void aNewServersProjectReceivesTheTextsItsMenusName() {
+        TemplateDeclaration template = LandsModule.systemFiles();
+        for (String lang : LANGUAGES) {
+            Map<String, Object> received = new Yaml().load(new String(template.getFile("lang/" + lang + ".yml"), StandardCharsets.UTF_8));
+            for (String key : shippedKeys()) assertTrue(valueAt(received, key) instanceof String, lang + " " + key);
+        }
+    }
+
+    @Test
     void theShippedTextsAreTheModulesOwnKeys() {
         for (String key : shippedKeys()) assertTrue(key.startsWith("lands."), key);
     }
 
     private static Set<String> shippedKeys() {
-        TemplateDeclaration files = TemplateDeclaration.fromResources(ShippedTextsTest.class.getClassLoader(),
-                LandsModule.SYSTEM_ROOT, LandsModule.SYSTEM, LandsModule.SYSTEM_VERSION, LandsModule.SYSTEM_FILES).build();
+        TemplateDeclaration files = LandsModule.systemFiles();
         Set<String> keys = new TreeSet<>();
-        for (String path : files.getPaths()) {
+        for (String path : LandsModule.SYSTEM_FILES) {
             Matcher m = KEY.matcher(new String(files.getFile(path), StandardCharsets.UTF_8));
             while (m.find()) keys.add(m.group(1).trim());
         }

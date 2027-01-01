@@ -295,7 +295,7 @@ public final class LandsPlugin extends JavaPlugin {
 
     private MessageBundle registerMessages(ArtisanAPI api) {
         return registerMessages(api, MessageBundleDeclaration
-                .files(this, NAMESPACE, "fr", "en", "es", "pt", "de", "ru", "pl", "zh")
+                .files(this, NAMESPACE, LandsModule.LANGUAGES.toArray(String[]::new))
                 .withDefaultLang(getConfig().getString("language", "fr")), getLogger());
     }
 
