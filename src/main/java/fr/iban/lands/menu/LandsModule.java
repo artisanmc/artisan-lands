@@ -17,6 +17,9 @@ import net.artisanmc.modules.api.model.ModelFieldType;
 import net.artisanmc.modules.api.project.ProjectContentApi;
 import net.artisanmc.modules.api.template.TemplateDeclaration;
 
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.UncheckedIOException;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -45,9 +48,11 @@ public final class LandsModule implements ArtisanModule {
     /** The module's folder: the {@code lands} of {@code lands:main}. */
     public static final String FOLDER = "lands";
 
-    /** The shipped menus and dialogs: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
+    public static final List<String> LANGUAGES = List.of("fr", "en", "es", "pt", "de", "ru", "pl", "zh");
+
+    /** The shipped menus, dialogs and languages: raise {@link #SYSTEM_VERSION} whenever one of them changes. */
     static final String SYSTEM = "lands_menus";
-    static final int SYSTEM_VERSION = 5;
+    static final int SYSTEM_VERSION = 6;
     static final String SYSTEM_ROOT = "artisan-system/lands";
     static final List<String> SYSTEM_FILES = List.of(
             "menus/main.yaml",
@@ -141,13 +146,29 @@ public final class LandsModule implements ArtisanModule {
 
     private void registerSystemFiles(ArtisanAPI api) {
         try {
-            api.getTemplates().register(TemplateDeclaration
-                    .fromResources(getClass().getClassLoader(), SYSTEM_ROOT, SYSTEM, SYSTEM_VERSION, SYSTEM_FILES)
-                    .title("Land menus")
-                    .system()
-                    .build());
+            api.getTemplates().register(systemFiles());
         } catch (IllegalArgumentException | IllegalStateException e) {
             logger.log(Level.WARNING, "The land menus are not available", e);
+        }
+    }
+
+    /** The menus name their texts by key: the project needs the language files beside them. */
+    static TemplateDeclaration systemFiles() {
+        ClassLoader jar = LandsModule.class.getClassLoader();
+        TemplateDeclaration.Builder files = TemplateDeclaration
+                .fromResources(jar, SYSTEM_ROOT, SYSTEM, SYSTEM_VERSION, SYSTEM_FILES)
+                .title("Land menus")
+                .system();
+        for (String lang : LANGUAGES) files.file("lang/" + lang + ".yml", languageFile(jar, lang));
+        return files.build();
+    }
+
+    private static byte[] languageFile(ClassLoader jar, String lang) {
+        try (InputStream in = jar.getResourceAsStream("lang/" + lang + ".yml")) {
+            if (in == null) throw new IllegalArgumentException("No lang/" + lang + ".yml in the jar");
+            return in.readAllBytes();
+        } catch (IOException e) {
+            throw new UncheckedIOException(e);
         }
     }
 
